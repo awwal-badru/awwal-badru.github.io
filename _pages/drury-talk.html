@@ -575,12 +575,41 @@ permalink: /talks/drury-talk/
                 setTimeout(fitToScreen, 120);
             });
 
-            // Keyboard navigation - immediately dims any visible controls on move
+            // Ensure presentation window retains focus for wireless presenter / clickers
+            window.addEventListener('click', () => {
+                window.focus();
+            });
+
+            // Blank screen overlay toggle (for remote clicker "Black Screen" button 'B' or '.')
+            function toggleBlankScreen() {
+                let overlay = document.getElementById('blank-screen-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'blank-screen-overlay';
+                    overlay.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:999;display:none;cursor:none;';
+                    overlay.addEventListener('click', () => { overlay.style.display = 'none'; });
+                    document.body.appendChild(overlay);
+                }
+                overlay.style.display = (overlay.style.display === 'none') ? 'block' : 'none';
+            }
+
+            // Keyboard navigation - fully supports wireless presenters (Logitech, DinoFire, Kensington, etc.)
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                // Dismiss blank screen on any navigation key
+                const blank = document.getElementById('blank-screen-overlay');
+                if (blank && blank.style.display === 'block') {
+                    blank.style.display = 'none';
+                }
+
+                // Prevent default scrolling for standard presentation keys
+                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '].includes(e.key)) {
+                    e.preventDefault();
+                }
+
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'p' || e.key === 'P') {
                     dimUIImmediately();
                     showPrevPage();
-                } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'n' || e.key === 'N') {
                     dimUIImmediately();
                     showNextPage();
                 } else if (e.key === 'Home') {
@@ -589,8 +618,11 @@ permalink: /talks/drury-talk/
                 } else if (e.key === 'End') {
                     dimUIImmediately();
                     if (pdfViewer) pdfViewer.currentPageNumber = pdfViewer.pagesCount;
-                } else if (e.key === 'f' || e.key === 'F') {
+                } else if (e.key === 'f' || e.key === 'F' || e.key === 'F5') {
+                    if (e.key === 'F5') e.preventDefault(); // Stop F5 from reloading the page
                     toggleFullscreen();
+                } else if (e.key === 'b' || e.key === 'B' || e.key === '.') {
+                    toggleBlankScreen();
                 }
             });
 

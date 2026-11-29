@@ -622,15 +622,9 @@ permalink: /talks/franklin-teaching-demo/
         document.addEventListener('keydown', wakeUI);
         wakeUI();
 
-        // On page load: check auth immediately
-        window.addEventListener('DOMContentLoaded', async () => {
-            if (await isAuthenticated()) {
-                document.getElementById('auth-gate').style.display = 'none';
-                initPresentation();
-            } else {
-                document.getElementById('auth-gate').style.display = 'flex';
-                document.getElementById('passcode-input').focus();
-            }
+        // On page load: presentation is archived/offline during active Drury University presentation
+        window.addEventListener('DOMContentLoaded', () => {
+            window.location.replace("{{ '/talks/' | relative_url }}");
         });
     </script>
 </body>

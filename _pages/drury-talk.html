@@ -1,0 +1,637 @@
+---
+layout: none
+permalink: /talks/drury-talk/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drury University Presentation: Engineering Adaptive Systems | Awwal Badru</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0c10;
+            --fg: #e6edf3;
+            --accent: #9e1b32; /* UA Crimson */
+            --accent-hover: #b8203c;
+            --glass: rgba(18, 22, 28, 0.88);
+            --border: rgba(255, 255, 255, 0.12);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Full Screen Viewer Container */
+        #viewerContainer {
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg);
+            transition: opacity 0.15s ease-in-out;
+        }
+        .pdfViewer {
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .pdfViewer .page {
+            margin: 0 auto !important;
+            border: none !important;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7) !important;
+        }
+
+        /* Top Header Bar - Floating Overlay */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 54px;
+            background: linear-gradient(180deg, rgba(11, 12, 16, 0.95) 0%, rgba(11, 12, 16, 0) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 40;
+            transform: translateY(0);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            pointer-events: auto;
+        }
+        body:not(.ui-active) .top-bar {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+        .top-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .top-tag {
+            background: rgba(158, 27, 50, 0.35);
+            border: 1px solid rgba(158, 27, 50, 0.7);
+            color: #ff8a9e;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .top-link {
+            color: #c9d1d9;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+            transition: all 0.2s;
+        }
+        .top-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Navigation Click Zones */
+        #nav-left, #nav-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 15%;
+            z-index: 20;
+            cursor: pointer;
+        }
+        #nav-left { left: 0; }
+        #nav-right { right: 0; }
+        
+        /* Control Bar */
+        .controls {
+            position: absolute;
+            bottom: 22px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 30;
+            transition: opacity 0.35s ease;
+        }
+        body:not(.ui-active) .controls {
+            opacity: 0.25;
+        }
+        .controls:hover, body.ui-active .controls {
+            opacity: 1 !important;
+        }
+
+        .control-item {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .control-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+        }
+
+        .control-item.btn-nav {
+            padding: 8px 12px;
+        }
+
+        /* Progress Bar */
+        #progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 35;
+        }
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        /* Loading Indicator */
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1rem;
+            font-weight: 500;
+            color: #8b949e;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Password Gate Modal */
+        #auth-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 12, 16, 0.96);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-card {
+            background: #161b22;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 2.2rem 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .auth-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(158, 27, 50, 0.2);
+            color: #ff6b81;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1.25rem auto;
+        }
+        .auth-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.25rem;
+            color: #fff;
+        }
+        .auth-card p {
+            margin: 0 0 1.5rem 0;
+            font-size: 0.88rem;
+            color: #8b949e;
+            line-height: 1.4;
+        }
+        .auth-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+        .auth-input {
+            flex: 1;
+            background: #0d1117;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .auth-input:focus {
+            border-color: var(--accent);
+        }
+        .auth-btn {
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .auth-btn:hover {
+            background: var(--accent-hover);
+        }
+        .auth-error {
+            color: #ff7b72;
+            font-size: 0.82rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        .auth-back-link {
+            display: inline-block;
+            margin-top: 1.25rem;
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: color 0.2s;
+        }
+        .auth-back-link:hover {
+            color: #fff;
+        }
+    </style>
+    <!-- PDF.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
+</head>
+<body class="ui-active">
+
+    <!-- Access Gate -->
+    <div id="auth-gate">
+        <div class="auth-card">
+            <div class="auth-icon"><i class="fa fa-lock"></i></div>
+            <h3>Candidate Presentation</h3>
+            <p>This presentation deck is private. Please enter the access passcode to continue.</p>
+            <div class="auth-input-group">
+                <input type="password" id="passcode-input" class="auth-input" placeholder="Passcode" maxlength="12" autofocus>
+                <button id="auth-submit-btn" class="auth-btn" onclick="checkPasscode()">Unlock</button>
+            </div>
+            <div id="auth-error-msg" class="auth-error"><i class="fa fa-exclamation-triangle"></i> Incorrect passcode. Try again.</div>
+            <a href="{{ '/talks/' | relative_url }}" class="auth-back-link"><i class="fa fa-arrow-left"></i> Return to Talks page</a>
+        </div>
+    </div>
+
+    <!-- Top Floating Header Bar (Overlay) -->
+    <header class="top-bar" id="top-bar">
+        <div class="top-title">
+            <span class="top-tag">Drury University</span>
+            <span>Engineering Adaptive Systems: Explainable AI and Scalable Infrastructure for Computing Education</span>
+        </div>
+        <div class="top-actions">
+            <a href="{{ '/assets/files/Drury_Talk.pdf' | relative_url }}" download class="top-link" title="Download PDF">
+                <i class="fa fa-download"></i> Download PDF
+            </a>
+            <a href="{{ '/talks/' | relative_url }}" class="top-link" title="Back to Talks">
+                <i class="fa fa-arrow-left"></i> Talks
+            </a>
+        </div>
+    </header>
+
+    <div id="loading">
+        <div class="spinner"></div>
+        <span>Loading presentation slides...</span>
+    </div>
+
+    <!-- Left & Right Click Navigation Zones -->
+    <div id="nav-left" title="Previous Slide (Arrow Left)"></div>
+    <div id="nav-right" title="Next Slide (Arrow Right / Space)"></div>
+    
+    <!-- 100vw x 100vh Viewer Container -->
+    <div id="viewerContainer">
+        <div id="viewer" class="pdfViewer"></div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="controls">
+        <div class="control-item btn-nav" id="btn-prev" title="Previous Slide (←)"><i class="fa fa-chevron-left"></i></div>
+        <div class="control-item" id="slide-counter">
+            <span id="page_num">1</span> / <span id="page_count">-</span>
+        </div>
+        <div class="control-item btn-nav" id="btn-next" title="Next Slide (→)"><i class="fa fa-chevron-right"></i></div>
+        <div class="control-item" id="fullscreen-btn" title="Toggle Fullscreen (F)">
+            <i class="fa fa-expand"></i> Fullscreen
+        </div>
+    </div>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <script>
+        const AUTH_HASH = "a3ee76bc34cc901c001c6d6ca332c0eb14d6ad825ebe529a531482859344d885";
+        const pdfUrl = '{{ "/assets/files/Drury_Talk.pdf" | relative_url }}?v={{ site.time | date: "%s" }}';
+
+        async function computeHash(str) {
+            const buffer = new TextEncoder().encode(str);
+            const digest = await crypto.subtle.digest('SHA-256', buffer);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Check authentication
+        async function isAuthenticated() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const keyParam = urlParams.get('key') || urlParams.get('auth') || urlParams.get('passcode');
+            if (keyParam) {
+                const h = await computeHash(keyParam);
+                if (h === AUTH_HASH) {
+                    localStorage.setItem('talks_auth_hash', AUTH_HASH);
+                    return true;
+                }
+            }
+            return localStorage.getItem('talks_auth_hash') === AUTH_HASH;
+        }
+
+        async function checkPasscode() {
+            const inputVal = document.getElementById('passcode-input').value.trim();
+            const errorMsg = document.getElementById('auth-error-msg');
+            if (inputVal) {
+                const h = await computeHash(inputVal);
+                if (h === AUTH_HASH) {
+                    localStorage.setItem('talks_auth_hash', AUTH_HASH);
+                    document.getElementById('auth-gate').style.display = 'none';
+                    initPresentation();
+                    return;
+                }
+            }
+            errorMsg.style.display = 'block';
+            document.getElementById('passcode-input').value = '';
+            document.getElementById('passcode-input').focus();
+        }
+
+        document.getElementById('passcode-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                checkPasscode();
+            }
+        });
+
+        // Presentation controller
+        let presentationLoaded = false;
+        let pdfViewer = null;
+
+        function fitToScreen() {
+            if (!pdfViewer) return;
+            pdfViewer.currentScaleValue = 'page-fit';
+        }
+
+        function initPresentation() {
+            if (presentationLoaded) return;
+            presentationLoaded = true;
+
+            // Configure PDF.js worker
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+            const container = document.getElementById('viewerContainer');
+            const loading = document.getElementById('loading');
+            const progressBar = document.getElementById('progress-bar');
+            
+            const eventBus = new pdfjsViewer.EventBus();
+
+            const pdfLinkService = new pdfjsViewer.PDFLinkService({
+                eventBus: eventBus
+            });
+
+            pdfViewer = new pdfjsViewer.PDFSinglePageViewer({
+                container: container,
+                eventBus: eventBus,
+                linkService: pdfLinkService,
+                removePageBorders: true
+            });
+
+            pdfLinkService.setViewer(pdfViewer);
+
+            eventBus.on('pagesinit', function () {
+                fitToScreen();
+            });
+
+            eventBus.on('pagechanging', function (evt) {
+                document.getElementById('page_num').textContent = evt.pageNumber;
+                
+                // Update progress bar
+                if (pdfViewer.pagesCount) {
+                    const progress = (evt.pageNumber / pdfViewer.pagesCount) * 100;
+                    progressBar.style.width = `${progress}%`;
+                }
+
+                // Smooth fade transition
+                container.style.opacity = '0.5';
+                setTimeout(() => {
+                    container.style.opacity = '1';
+                }, 70);
+            });
+
+            // Load Document
+            pdfjsLib.getDocument(pdfUrl).promise.then(function(pdfDocument) {
+                const pageCount = pdfDocument.numPages;
+                document.getElementById('page_count').textContent = pageCount;
+                pdfViewer.setDocument(pdfDocument);
+                pdfLinkService.setDocument(pdfDocument, null);
+                loading.style.display = 'none';
+                
+                // Initial progress
+                progressBar.style.width = `${(1 / pageCount) * 100}%`;
+                setTimeout(fitToScreen, 80);
+            }).catch(err => {
+                loading.innerHTML = '<span style="color:#ff7b72;"><i class="fa fa-exclamation-circle"></i> Error loading slides: ' + err.message + '</span>';
+            });
+
+            // Navigation functions
+            const showPrevPage = () => {
+                if (!pdfViewer || pdfViewer.currentPageNumber <= 1) return;
+                pdfViewer.currentPageNumber--;
+            };
+
+            const showNextPage = () => {
+                if (!pdfViewer || pdfViewer.currentPageNumber >= pdfViewer.pagesCount) return;
+                pdfViewer.currentPageNumber++;
+            };
+
+            // Fullscreen logic
+            const toggleFullscreen = () => {
+                if (!document.fullscreenElement) {
+                    if (document.documentElement.requestFullscreen) {
+                        document.documentElement.requestFullscreen();
+                    } else if (document.documentElement.webkitRequestFullscreen) {
+                        document.documentElement.webkitRequestFullscreen();
+                    } else if (document.documentElement.msRequestFullscreen) {
+                        document.documentElement.msRequestFullscreen();
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                }
+            };
+
+            // Event Listeners
+            document.getElementById('nav-left').addEventListener('click', showPrevPage);
+            document.getElementById('nav-right').addEventListener('click', showNextPage);
+            document.getElementById('btn-prev').addEventListener('click', showPrevPage);
+            document.getElementById('btn-next').addEventListener('click', showNextPage);
+            document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+            
+            // Recalculate slide scale on window resize
+            window.addEventListener('resize', () => {
+                fitToScreen();
+            });
+
+            // Update fullscreen button & recalibrate scale
+            document.addEventListener('fullscreenchange', () => {
+                const isFs = !!document.fullscreenElement;
+                document.getElementById('fullscreen-btn').innerHTML = isFs ? 
+                    '<i class="fa fa-compress"></i> Exit' : 
+                    '<i class="fa fa-expand"></i> Fullscreen';
+                setTimeout(fitToScreen, 120);
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    showPrevPage();
+                } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    showNextPage();
+                } else if (e.key === 'Home') {
+                    if (pdfViewer) pdfViewer.currentPageNumber = 1;
+                } else if (e.key === 'End') {
+                    if (pdfViewer) pdfViewer.currentPageNumber = pdfViewer.pagesCount;
+                } else if (e.key === 'f' || e.key === 'F') {
+                    toggleFullscreen();
+                }
+            });
+
+            // Touch swipe gesture support for tablets & touchscreen devices
+            let touchStartX = 0;
+            let touchStartY = 0;
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+                wakeUI();
+            }, { passive: true });
+
+            document.addEventListener('touchend', (e) => {
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                const diffY = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX < 0) showNextPage();
+                    else showPrevPage();
+                }
+            }, { passive: true });
+        }
+
+        // Auto-dim UI during presentation mode for distraction-free viewing
+        let uiTimer = null;
+        function wakeUI() {
+            document.body.classList.add('ui-active');
+            clearTimeout(uiTimer);
+            uiTimer = setTimeout(() => {
+                document.body.classList.remove('ui-active');
+            }, 3000);
+        }
+        document.addEventListener('mousemove', wakeUI);
+        document.addEventListener('keydown', wakeUI);
+        wakeUI();
+
+        // On page load: check auth immediately
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (await isAuthenticated()) {
+                document.getElementById('auth-gate').style.display = 'none';
+                initPresentation();
+            } else {
+                document.getElementById('auth-gate').style.display = 'flex';
+                document.getElementById('passcode-input').focus();
+            }
+        });
+    </script>
+</body>
+</html>

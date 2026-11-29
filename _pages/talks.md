@@ -18,6 +18,7 @@ permalink: /talks/
   </div>
   <p class="private-note">Confidential candidate presentations and teaching demonstrations.</p>
 
+  <!-- Franklin College Teaching Demo (Commented out during Drury University visit)
   <div class="interview-talk-card">
     <div class="talk-meta">
       <span class="talk-institution"><i class="fa fa-university mr-1"></i> Franklin College</span>
@@ -36,8 +37,27 @@ permalink: /talks/
       </a>
     </div>
   </div>
+  -->
 
-  <!-- Drury University presentation will be added here upon slide upload -->
+  <!-- Drury University Presentation -->
+  <div class="interview-talk-card">
+    <div class="talk-meta">
+      <span class="talk-institution"><i class="fa fa-university mr-1"></i> Drury University</span>
+      <span class="talk-category">Faculty Candidate Presentation</span>
+    </div>
+    <h4 class="talk-title">Engineering Adaptive Systems: Explainable AI and Scalable Infrastructure for Computing Education</h4>
+    <p class="talk-desc">
+      A comprehensive 30-slide faculty interview presentation covering explainable adaptive systems, contextual multi-armed bandit recommendation algorithms, scalable computing education technology, empirical findings, and a 4-phase undergraduate research rollout tailored to Drury University's student-centered mission.
+    </p>
+    <div class="talk-actions">
+      <a href="{{ '/talks/drury-talk/' | relative_url }}" target="_blank" class="talk-btn-primary">
+        <i class="fa fa-play-circle mr-1"></i> Launch Interactive Presentation
+      </a>
+      <a href="{{ '/assets/files/Drury_Talk.pdf' | relative_url }}" target="_blank" class="talk-btn-secondary">
+        <i class="fa fa-file-pdf-o mr-1"></i> Download PDF (30 Slides)
+      </a>
+    </div>
+  </div>
 </div>
 
 <!-- Public: Invited Talks -->

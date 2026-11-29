@@ -127,11 +127,11 @@ permalink: /talks/
     if (key) {
       const h = await computeHash(key);
       if (h === AUTH_HASH) {
-        localStorage.setItem('talks_auth_hash', AUTH_HASH);
+        sessionStorage.setItem('talks_auth_hash', AUTH_HASH);
         return true;
       }
     }
-    return localStorage.getItem('talks_auth_hash') === AUTH_HASH;
+    return sessionStorage.getItem('talks_auth_hash') === AUTH_HASH;
   }
 
   function showPrivateSection() {
@@ -149,6 +149,7 @@ permalink: /talks/
   }
 
   function lockPrivateSection() {
+    sessionStorage.removeItem('talks_auth_hash');
     localStorage.removeItem('talks_auth_hash');
     localStorage.removeItem('talks_auth');
     const section = document.getElementById('private-talks-section');
@@ -185,7 +186,7 @@ permalink: /talks/
     if (val) {
       const h = await computeHash(val);
       if (h === AUTH_HASH) {
-        localStorage.setItem('talks_auth_hash', AUTH_HASH);
+        sessionStorage.setItem('talks_auth_hash', AUTH_HASH);
         closePasscodeModal();
         showPrivateSection();
         return;

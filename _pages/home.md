@@ -17,11 +17,8 @@ My research focuses on developing and evaluating personalized, adaptive delivery
 
 This work brings together machine learning, human–computer interaction, and education research to create equitable, data‑driven learning experiences that improve retention, confidence, and performance in software engineering courses.
 
-<div class="container mt-4 mb-5" markdown="0">
-  <div class="row justify-content-center">
-    <div class="col-md-10">
-      
-      <div id="platformCarousel" class="carousel slide modern-carousel" data-bs-ride="carousel" data-bs-interval="15000">
+<div class="platform-walkthrough-section mt-4 mb-5" markdown="0">
+  <div id="platformCarousel" class="carousel slide modern-carousel" data-bs-ride="carousel" data-bs-interval="15000">
         
         <!-- Indicators -->
         <ol class="carousel-indicators">
@@ -113,29 +110,27 @@ This work brings together machine learning, human–computer interaction, and ed
         </a>
       </div>
       
-      <div class="text-center mt-3 mb-5" style="color: #666; font-size: 0.95rem;">
-        <em>Learning Platform Walkthrough</em><br/>
-      </div>
+  <div class="text-center mt-3 mb-5" style="color: #666; font-size: 0.95rem;">
+    <em>Learning Platform Walkthrough</em><br/>
+  </div>
 
-      <div class="modern-sidebar-card mt-4" markdown="0">
-        <h4 class="sidebar-heading"><i class="fa fa-newspaper-o mr-2"></i>Latest News</h4>
-        {% include news-alert.html %}
+  <div class="modern-sidebar-card mt-4" markdown="0">
+    <h4 class="sidebar-heading"><i class="fa fa-newspaper-o mr-2"></i>Latest News</h4>
+    {% include news-alert.html %}
 
-        <div class="news-list mt-3">
-          {% for article in site.data.news limit:3 %}
-            <a href="{{ site.url }}{{ site.baseurl }}/allnews.html" class="news-item">
-              <div class="news-date"><i class="fa fa-calendar mr-1"></i> {{ article.date }}</div>
-              <div class="news-headline" title="{{ article.headline | escape }}">{{ article.headline }}</div>
-            </a>
-          {% endfor %}
-        </div>
+    <div class="news-list mt-3">
+      {% for article in site.data.news limit:3 %}
+        <a href="{{ site.url }}{{ site.baseurl }}/allnews.html" class="news-item">
+          <div class="news-date"><i class="fa fa-calendar mr-1"></i> {{ article.date }}</div>
+          <div class="news-headline" title="{{ article.headline | escape }}">{{ article.headline }}</div>
+        </a>
+      {% endfor %}
+    </div>
 
-        <div class="text-center mt-4">
-          <a href="{{ site.url }}{{ site.baseurl }}/allnews.html" class="news-see-all">View All News &rarr;</a>
-        </div>
-      </div>
-
+    <div class="text-center mt-4">
+      <a href="{{ site.url }}{{ site.baseurl }}/allnews.html" class="news-see-all">View All News &rarr;</a>
     </div>
   </div>
+
 </div>
 

@@ -39,8 +39,9 @@ permalink: /talks/drury-talk/
             justify-content: center;
         }
 
-        /* Full Screen Viewer Container */
+        /* Full Screen Viewer Container - Hidden by default until passcode is verified */
         #viewerContainer {
+            display: none !important;
             width: 100vw;
             height: 100vh;
             margin: 0;
@@ -49,11 +50,13 @@ permalink: /talks/drury-talk/
             top: 0;
             left: 0;
             overflow: hidden;
-            display: flex;
             align-items: center;
             justify-content: center;
             background-color: var(--bg);
             transition: opacity 0.15s ease-in-out;
+        }
+        #viewerContainer.unlocked {
+            display: flex !important;
         }
         .pdfViewer {
             margin: 0 !important;
@@ -417,18 +420,18 @@ permalink: /talks/drury-talk/
             return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        // Check authentication
+        // Check authentication (Strict session check or explicit URL auth param)
         async function isAuthenticated() {
             const urlParams = new URLSearchParams(window.location.search);
             const keyParam = urlParams.get('key') || urlParams.get('auth') || urlParams.get('passcode');
             if (keyParam) {
                 const h = await computeHash(keyParam);
                 if (h === AUTH_HASH) {
-                    localStorage.setItem('talks_auth_hash', AUTH_HASH);
+                    sessionStorage.setItem('drury_auth_hash', AUTH_HASH);
                     return true;
                 }
             }
-            return localStorage.getItem('talks_auth_hash') === AUTH_HASH;
+            return sessionStorage.getItem('drury_auth_hash') === AUTH_HASH;
         }
 
         async function checkPasscode() {
@@ -437,7 +440,7 @@ permalink: /talks/drury-talk/
             if (inputVal) {
                 const h = await computeHash(inputVal);
                 if (h === AUTH_HASH) {
-                    localStorage.setItem('talks_auth_hash', AUTH_HASH);
+                    sessionStorage.setItem('drury_auth_hash', AUTH_HASH);
                     document.getElementById('auth-gate').style.display = 'none';
                     initPresentation();
                     return;
@@ -471,6 +474,8 @@ permalink: /talks/drury-talk/
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
             const container = document.getElementById('viewerContainer');
+            if (container) container.classList.add('unlocked');
+            document.body.classList.add('unlocked');
             const loading = document.getElementById('loading');
             const progressBar = document.getElementById('progress-bar');
             

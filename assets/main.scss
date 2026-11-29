@@ -1088,17 +1088,38 @@ iframe {
 .home-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: 2rem 1.5rem;
+  gap: 1.5rem;
+  padding: 1.25rem 1rem;
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   align-items: start;
 }
 
-/* Desktop: main left (60%), sidebar right (40%) */
+/* Tablet & iPad (Portrait & Landscape: 768px to 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .home-layout {
+    grid-template-columns: 1fr 310px;
+    gap: 1.75rem;
+    padding: 1.75rem 1.25rem;
+  }
+  .home-sidebar {
+    order: 2;
+    position: sticky;
+    top: 80px;
+    width: 100%;
+  }
+  .home-main {
+    order: 1;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Desktop: main left (65%), sidebar right (35%) */
 @media (min-width: 992px) {
   .home-layout {
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: 1fr 370px;
     gap: 2.5rem;
     padding: 2.5rem 2rem;
   }
@@ -1110,14 +1131,14 @@ iframe {
 /* Large desktops */
 @media (min-width: 1400px) {
   .home-layout {
-    grid-template-columns: 1fr 420px;
+    grid-template-columns: 1fr 410px;
     gap: 3rem;
     padding: 3rem 2rem;
   }
 }
 
-/* On mobile, sidebar comes first (profile on top) */
-@media (max-width: 991px) {
+/* On mobile phones (<768px), sidebar comes first (profile on top) */
+@media (max-width: 767px) {
   .home-sidebar { order: -1; }
   .home-main    { order: 1; }
 }
@@ -1192,7 +1213,7 @@ iframe {
   min-width: 0;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 767px) {
   .home-sidebar {
     position: static;
   }
@@ -1227,15 +1248,32 @@ iframe {
 }
 
 /* --- Carousel Responsive Tweaks for Home --- */
+.platform-walkthrough-section {
+  width: 100%;
+}
+
 .home-main .modern-carousel {
   margin-top: 1.5rem;
+  width: 100%;
+}
+
+.home-main .modern-carousel .carousel-item img,
+.home-main .modern-carousel .carousel-item canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 440px;
+  object-fit: contain;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 0 0 12px 12px;
 }
 
 @media (max-width: 575px) {
   .home-main .modern-carousel .carousel-item img,
   .home-main .modern-carousel .carousel-item canvas {
-    height: 180px;
-    padding: 0.5rem;
+    max-height: 220px;
+    padding: 0.25rem;
   }
   .slide-text-top h5 {
     font-size: 0.95rem;
@@ -1255,24 +1293,27 @@ iframe {
 @media (min-width: 576px) and (max-width: 991px) {
   .home-main .modern-carousel .carousel-item img,
   .home-main .modern-carousel .carousel-item canvas {
-    height: 320px;
+    max-height: 380px;
+    padding: 0.5rem;
   }
 }
 
 /* Neutralize the Bootstrap container-fluid > row wrapper from default.html
-   so the CSS Grid layout works without interference */
+   so the CSS Grid layout works cleanly on every browser, iPad, and desktop */
+.home-container-fluid,
 .container-fluid:has(.home-layout) {
-  padding: 0;
-  max-width: 100%;
+  padding: 0 !important;
+  max-width: 100% !important;
 }
+.home-row,
 .container-fluid > .row:has(.home-layout) {
-  display: block; /* override Bootstrap row flexbox */
-  margin: 0;
+  display: block !important; /* override Bootstrap row flexbox */
+  margin: 0 !important;
 }
-/* Fallback for browsers without :has() support */
-.home-layout .container {
-  padding-left: 0;
-  padding-right: 0;
+.home-layout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 /* Verified Badge styles */

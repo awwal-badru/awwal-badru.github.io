@@ -152,7 +152,7 @@ permalink: /talks/drury-talk/
         #nav-left { left: 0; }
         #nav-right { right: 0; }
         
-        /* Control Bar */
+        /* Control Bar - Completely invisible by default */
         .controls {
             position: absolute;
             bottom: 22px;
@@ -161,13 +161,21 @@ permalink: /talks/drury-talk/
             align-items: center;
             gap: 10px;
             z-index: 30;
-            transition: opacity 0.35s ease;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
         }
         body:not(.ui-active) .controls {
-            opacity: 0.25;
+            opacity: 0 !important;
+            pointer-events: none !important;
         }
-        .controls:hover, body.ui-active .controls {
+        body.ui-active .controls {
+            opacity: 0.9;
+            pointer-events: auto;
+        }
+        .controls:hover {
             opacity: 1 !important;
+            pointer-events: auto !important;
         }
 
         .control-item {
@@ -394,20 +402,13 @@ permalink: /talks/drury-talk/
         <div id="viewer" class="pdfViewer"></div>
     </div>
 
-    <!-- Bottom Controls -->
+    <!-- Bottom Controls (No slide numbers shown to audience; auto-dims immediately on slide move) -->
     <div class="controls">
         <div class="control-item btn-nav" id="btn-prev" title="Previous Slide (←)"><i class="fa fa-chevron-left"></i></div>
-        <div class="control-item" id="slide-counter">
-            <span id="page_num">1</span> / <span id="page_count">-</span>
-        </div>
         <div class="control-item btn-nav" id="btn-next" title="Next Slide (→)"><i class="fa fa-chevron-right"></i></div>
         <div class="control-item" id="fullscreen-btn" title="Toggle Fullscreen (F)">
             <i class="fa fa-expand"></i> Fullscreen
         </div>
-    </div>
-
-    <div id="progress-container">
-        <div id="progress-bar"></div>
     </div>
 
     <script>
@@ -477,7 +478,6 @@ permalink: /talks/drury-talk/
             if (container) container.classList.add('unlocked');
             document.body.classList.add('unlocked');
             const loading = document.getElementById('loading');
-            const progressBar = document.getElementById('progress-bar');
             
             const eventBus = new pdfjsViewer.EventBus();
 
@@ -499,13 +499,11 @@ permalink: /talks/drury-talk/
             });
 
             eventBus.on('pagechanging', function (evt) {
-                document.getElementById('page_num').textContent = evt.pageNumber;
-                
-                // Update progress bar
-                if (pdfViewer.pagesCount) {
-                    const progress = (evt.pageNumber / pdfViewer.pagesCount) * 100;
-                    progressBar.style.width = `${progress}%`;
-                }
+                // Immediately dim any UI controls on slide transition
+                dimUIImmediately();
+
+                // Discreet tab title for presenter reference only (not visible on slide deck)
+                document.title = "Drury Presentation (Slide " + evt.pageNumber + ") | Awwal Badru";
 
                 // Smooth fade transition
                 container.style.opacity = '0.5';
@@ -516,26 +514,23 @@ permalink: /talks/drury-talk/
 
             // Load Document
             pdfjsLib.getDocument(pdfUrl).promise.then(function(pdfDocument) {
-                const pageCount = pdfDocument.numPages;
-                document.getElementById('page_count').textContent = pageCount;
                 pdfViewer.setDocument(pdfDocument);
                 pdfLinkService.setDocument(pdfDocument, null);
                 loading.style.display = 'none';
-                
-                // Initial progress
-                progressBar.style.width = `${(1 / pageCount) * 100}%`;
                 setTimeout(fitToScreen, 80);
             }).catch(err => {
                 loading.innerHTML = '<span style="color:#ff7b72;"><i class="fa fa-exclamation-circle"></i> Error loading slides: ' + err.message + '</span>';
             });
 
-            // Navigation functions
+            // Navigation functions - always immediately dims any UI controls
             const showPrevPage = () => {
+                dimUIImmediately();
                 if (!pdfViewer || pdfViewer.currentPageNumber <= 1) return;
                 pdfViewer.currentPageNumber--;
             };
 
             const showNextPage = () => {
+                dimUIImmediately();
                 if (!pdfViewer || pdfViewer.currentPageNumber >= pdfViewer.pagesCount) return;
                 pdfViewer.currentPageNumber++;
             };
@@ -580,15 +575,19 @@ permalink: /talks/drury-talk/
                 setTimeout(fitToScreen, 120);
             });
 
-            // Keyboard navigation
+            // Keyboard navigation - immediately dims any visible controls on move
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    dimUIImmediately();
                     showPrevPage();
                 } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    dimUIImmediately();
                     showNextPage();
                 } else if (e.key === 'Home') {
+                    dimUIImmediately();
                     if (pdfViewer) pdfViewer.currentPageNumber = 1;
                 } else if (e.key === 'End') {
+                    dimUIImmediately();
                     if (pdfViewer) pdfViewer.currentPageNumber = pdfViewer.pagesCount;
                 } else if (e.key === 'f' || e.key === 'F') {
                     toggleFullscreen();
@@ -601,13 +600,13 @@ permalink: /talks/drury-talk/
             document.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].screenX;
                 touchStartY = e.changedTouches[0].screenY;
-                wakeUI();
             }, { passive: true });
 
             document.addEventListener('touchend', (e) => {
                 const diffX = e.changedTouches[0].screenX - touchStartX;
                 const diffY = e.changedTouches[0].screenY - touchStartY;
                 if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+                    dimUIImmediately();
                     if (diffX < 0) showNextPage();
                     else showPrevPage();
                 }
@@ -620,12 +619,17 @@ permalink: /talks/drury-talk/
             document.body.classList.add('ui-active');
             clearTimeout(uiTimer);
             uiTimer = setTimeout(() => {
-                document.body.classList.remove('ui-active');
-            }, 3000);
+                dimUIImmediately();
+            }, 1600);
         }
+
+        function dimUIImmediately() {
+            clearTimeout(uiTimer);
+            document.body.classList.remove('ui-active');
+        }
+
+        // Only wake UI on mouse movement, never on slide advance keys
         document.addEventListener('mousemove', wakeUI);
-        document.addEventListener('keydown', wakeUI);
-        wakeUI();
 
         // On page load: check auth immediately
         window.addEventListener('DOMContentLoaded', async () => {

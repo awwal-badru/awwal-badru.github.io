@@ -149,7 +149,7 @@ permalink: /talks/franklin-teaching-demo/
         #nav-left { left: 0; }
         #nav-right { right: 0; }
         
-        /* Control Bar */
+        /* Control Bar - Completely invisible by default */
         .controls {
             position: absolute;
             bottom: 22px;
@@ -158,13 +158,21 @@ permalink: /talks/franklin-teaching-demo/
             align-items: center;
             gap: 10px;
             z-index: 30;
-            transition: opacity 0.35s ease;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
         }
         body:not(.ui-active) .controls {
-            opacity: 0.25;
+            opacity: 0 !important;
+            pointer-events: none !important;
         }
-        .controls:hover, body.ui-active .controls {
+        body.ui-active .controls {
+            opacity: 0.9;
+            pointer-events: auto;
+        }
+        .controls:hover {
             opacity: 1 !important;
+            pointer-events: auto !important;
         }
 
         .control-item {
@@ -391,20 +399,13 @@ permalink: /talks/franklin-teaching-demo/
         <div id="viewer" class="pdfViewer"></div>
     </div>
 
-    <!-- Bottom Controls -->
+    <!-- Bottom Controls (No slide numbers shown to audience; auto-dims immediately on slide move) -->
     <div class="controls">
         <div class="control-item btn-nav" id="btn-prev" title="Previous Slide (←)"><i class="fa fa-chevron-left"></i></div>
-        <div class="control-item" id="slide-counter">
-            <span id="page_num">1</span> / <span id="page_count">-</span>
-        </div>
         <div class="control-item btn-nav" id="btn-next" title="Next Slide (→)"><i class="fa fa-chevron-right"></i></div>
         <div class="control-item" id="fullscreen-btn" title="Toggle Fullscreen (F)">
             <i class="fa fa-expand"></i> Fullscreen
         </div>
-    </div>
-
-    <div id="progress-container">
-        <div id="progress-bar"></div>
     </div>
 
     <script>
@@ -472,7 +473,6 @@ permalink: /talks/franklin-teaching-demo/
 
             const container = document.getElementById('viewerContainer');
             const loading = document.getElementById('loading');
-            const progressBar = document.getElementById('progress-bar');
             
             const eventBus = new pdfjsViewer.EventBus();
 

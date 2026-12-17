@@ -135,7 +135,11 @@ Teaching experience placed directly below Employment History
       </li>
     {% endfor %}
   </ul>
-  <p style="margin-bottom: 0;"><a href="{{ '/team/' | relative_url }}">Visit ASPECT-AI Lab &amp; Team &rarr;</a></p>
+  <p style="margin-bottom: 0;">
+    <a href="{{ '/team/members/' | relative_url }}">View Current Students &amp; Alumni &rarr;</a>
+    &nbsp;&bull;&nbsp;
+    <a href="{{ '/team/' | relative_url }}">Explore ASPECT-AI Lab Opportunities &rarr;</a>
+  </p>
 </div>
 {% endif %}
 

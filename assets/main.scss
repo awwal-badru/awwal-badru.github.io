@@ -3439,6 +3439,63 @@ html[data-theme="dark"] body {
   }
 }
 
+.lab-student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.lab-detail-line {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.lab-detail-label {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-right: 0.25rem;
+}
+
+.lab-approved-badge {
+  background: rgba(25, 135, 84, 0.12);
+  color: #146c43;
+  border: 1px solid rgba(25, 135, 84, 0.28);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.lab-board-loading {
+  font-size: 0.88rem;
+  color: var(--muted-text);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[data-theme="dark"] {
+  .lab-detail-line {
+    color: var(--text-secondary) !important;
+  }
+
+  .lab-detail-label {
+    color: var(--text-primary) !important;
+  }
+
+  .lab-approved-badge {
+    background: rgba(25, 135, 84, 0.22) !important;
+    color: #75b798 !important;
+    border-color: rgba(117, 183, 152, 0.35) !important;
+  }
+}
+
 
 
 

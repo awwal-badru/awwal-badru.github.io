@@ -7,12 +7,13 @@
 #
 # - name: "Student Full Name"
 #   role: "Undergraduate Researcher"
+#   department: "Mathematics & Computer Science"
 #   degree: "B.S. Computer Science"
-#   year: "Junior (Expected 2027)"
+#   year: "Junior"
+#   interests: "Software Engineering, Learning Analytics"
 #   project: "Adaptive Learning Dashboard"
 #   info: "Developing interactive learning analytics and visualization modules for ALP."
 #   photo: "student_photo.jpg"   # Place image in /images/ (optional; icon shown if omitted)
-#   email: "student@university.edu"
 #   github: "https://github.com/username"
 #   linkedin: "https://www.linkedin.com/in/username"
 #   website: "https://example.com"

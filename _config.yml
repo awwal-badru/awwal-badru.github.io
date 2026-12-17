@@ -22,6 +22,10 @@ contact: >
   <a href="https://www.researchgate.net/profile/Awwal-Badru" target="_blank"><i class="ai ai-researchgate ai-1x"></i> ResearchGate</a> <br/>
   <a href="https://scholar.google.com/citations?user=DW7LA8sAAAAJ&hl" target="_blank"><i class="ai ai-google-scholar ai-1x"></i> Google Scholar</a>
 
+# Google Apps Script Web App URL for ASPECT-AI Lab Undergraduate Application Form
+# Deploy scripts/google_sheets_form.gs as a Web App and paste the /exec URL below:
+aspect_ai_form_endpoint: "https://script.google.com/macros/s/AKfycbzYhoUPHd7U_CD36kvsdcn4r8g8CuZHbCqx4T48ur2dq2P-WDtvdeZYRzO4KNvHlfK2uA/exec"
+
 # Pages shown in navbar
 nav_pages:
   - name: about
@@ -29,7 +33,7 @@ nav_pages:
   - name: talks
   - name: research
   - name: software
-  #- name: team
+  - name: team
   - name: teaching
   - name: blogs
 
@@ -83,3 +87,4 @@ exclude:
   - switch_theme.sh
   - tags
   - Rakefile
+  - scripts

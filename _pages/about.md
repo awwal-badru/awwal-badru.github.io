@@ -127,12 +127,15 @@ Teaching experience placed directly below Employment History
 {% if site.data.people %}
 
 <div class="jumbotron">
-  <h3>Students and Mentoring</h3>
+  <h3>Students and Mentoring (ASPECT-AI Lab)</h3>
   <ul>
     {% for student in site.data.people %}
-      <li>{{ student.name }}, {{ student.location }} ({{ student.degree }}, {{ student.year }})</li>
+      <li>
+        <strong>{{ student.name }}</strong>{% if student.role %} — {{ student.role }}{% endif %}{% if student.location %}, {{ student.location }}{% endif %}{% if student.degree or student.year %} ({% if student.degree %}{{ student.degree }}{% endif %}{% if student.degree and student.year %}, {% endif %}{% if student.year %}{{ student.year }}{% endif %}){% endif %}
+      </li>
     {% endfor %}
   </ul>
+  <p style="margin-bottom: 0;"><a href="{{ '/team/' | relative_url }}">Visit ASPECT-AI Lab &amp; Team &rarr;</a></p>
 </div>
 {% endif %}
 

@@ -2382,3 +2382,895 @@ html[data-theme="dark"] body {
   }
 }
 
+/* ==========================================================================
+   ASPECT-AI Lab & Team Page Styling
+   ========================================================================== */
+
+.lab-hero-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.14);
+  border-left: 5px solid var(--ua-crimson);
+  border-radius: 12px;
+  padding: 1.75rem 1.75rem;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 26px rgba(158, 27, 50, 0.06);
+}
+
+.lab-acronym-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--entry-period-bg);
+  color: var(--badge-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.75rem;
+}
+
+.lab-hero-title {
+  font-size: 1.85rem !important;
+  font-weight: 800 !important;
+  color: var(--ua-crimson) !important;
+  margin: 0 0 0.3rem 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1.2;
+
+  &::after {
+    display: none !important;
+  }
+}
+
+.lab-hero-subtitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.lab-hero-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.lab-pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lab-pillar-tag {
+  background: rgba(158, 27, 50, 0.06);
+  color: var(--ua-crimson);
+  border: 1px solid rgba(158, 27, 50, 0.14);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* PI / Lab Director Card */
+.lab-pi-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.12);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.lab-pi-avatar {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 22px rgba(158, 27, 50, 0.16);
+  flex-shrink: 0;
+}
+
+.lab-pi-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-pi-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.lab-pi-role {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ua-crimson);
+  margin-bottom: 0.65rem;
+}
+
+.lab-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+
+  @media (max-width: 767px) {
+    justify-content: center;
+  }
+
+  a {
+    color: var(--ua-crimson);
+    font-size: 1.45rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+    text-decoration: none !important;
+
+    &:hover {
+      color: #680b1b;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.lab-pi-edu {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+
+  @media (max-width: 767px) {
+    text-align: left;
+  }
+}
+
+/* Undergraduate Researchers & Alumni Grid */
+.lab-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 1.75rem 0;
+}
+
+.lab-member-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.12);
+  border-top: 4px solid var(--ua-crimson);
+  border-radius: 12px;
+  padding: 1.35rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(158, 27, 50, 0.1);
+  }
+}
+
+.lab-member-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.lab-member-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(158, 27, 50, 0.15);
+  flex-shrink: 0;
+}
+
+.lab-avatar-placeholder {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--entry-period-bg);
+  color: var(--ua-crimson);
+  border: 1px solid rgba(158, 27, 50, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.lab-member-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.lab-member-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.2rem 0;
+  line-height: 1.3;
+}
+
+.lab-member-role {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ua-crimson);
+  line-height: 1.3;
+}
+
+.lab-member-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.lab-meta-badge {
+  background: rgba(158, 27, 50, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid rgba(158, 27, 50, 0.12);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+}
+
+.lab-status-badge {
+  background: var(--entry-period-bg);
+  color: var(--badge-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.lab-member-project {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.lab-member-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.lab-member-footer {
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-dashed);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lab-apply-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--ua-crimson);
+  color: #fff !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 20px;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #821024;
+    transform: translateY(-1px);
+  }
+}
+
+/* Mentoring & Join Callout Cards */
+.lab-mentoring-card,
+.lab-empty-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.12);
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.lab-mentoring-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lab-mentoring-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed var(--border-dashed);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.lab-mentoring-main {
+  flex: 1;
+  min-width: 240px;
+}
+
+.lab-mentoring-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lab-mentoring-meta {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.lab-join-banner {
+  background: rgba(158, 27, 50, 0.04);
+  border: 1px solid rgba(158, 27, 50, 0.15);
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.lab-join-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ua-crimson);
+  margin: 0 0 0.25rem 0;
+}
+
+.lab-join-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Dark Mode Overrides for ASPECT-AI Lab */
+[data-theme="dark"] {
+  .lab-hero-card,
+  .lab-pi-card,
+  .lab-member-card,
+  .lab-mentoring-card,
+  .lab-empty-card {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    box-shadow: 0 8px 24px var(--jumbotron-shadow) !important;
+  }
+
+  .lab-hero-card {
+    border-left-color: #ff6b81 !important;
+  }
+
+  .lab-member-card {
+    border-top-color: #ff6b81 !important;
+  }
+
+  .lab-hero-title {
+    color: var(--card-heading-text) !important;
+  }
+
+  .lab-hero-subtitle,
+  .lab-pi-name,
+  .lab-member-name,
+  .lab-member-project,
+  .lab-mentoring-name {
+    color: var(--text-primary) !important;
+  }
+
+  .lab-hero-desc,
+  .lab-pi-edu,
+  .lab-member-desc,
+  .lab-mentoring-meta,
+  .lab-join-desc {
+    color: var(--text-secondary) !important;
+  }
+
+  .lab-pi-role,
+  .lab-member-role,
+  .lab-join-title,
+  .lab-avatar-placeholder {
+    color: var(--card-heading-text) !important;
+  }
+
+  .lab-pillar-tag,
+  .lab-meta-badge {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--card-border) !important;
+  }
+
+  .lab-pillar-tag {
+    color: var(--badge-text) !important;
+  }
+
+  .lab-social-row a {
+    color: var(--body-link-color) !important;
+    &:hover {
+      color: var(--body-link-hover) !important;
+    }
+  }
+
+  .lab-join-banner {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: var(--card-border) !important;
+  }
+}
+
+/* ==========================================================================
+   ASPECT-AI Lab — Student Projects, Pathways & Application Form
+   ========================================================================== */
+
+/* 6-Project Grid */
+.lab-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 2rem 0;
+}
+
+.lab-project-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.12);
+  border-top: 4px solid var(--ua-crimson);
+  border-radius: 12px;
+  padding: 1.3rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(158, 27, 50, 0.1);
+  }
+}
+
+.lab-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.lab-project-num {
+  display: inline-block;
+  background: var(--entry-period-bg);
+  color: var(--badge-text);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.lab-project-tags {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ua-crimson);
+}
+
+.lab-project-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.45rem 0;
+  line-height: 1.3;
+}
+
+.lab-project-desc {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.lab-project-skills {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  background: rgba(158, 27, 50, 0.04);
+  border: 1px solid rgba(158, 27, 50, 0.1);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+/* 5-Step Pathway Timeline */
+.lab-pathway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 2rem 0;
+}
+
+.lab-pathway-step {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.12);
+  border-left: 4px solid var(--ua-crimson);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.lab-pathway-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ua-crimson);
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.lab-pathway-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.lab-pathway-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Application Form */
+.lab-form-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(158, 27, 50, 0.14);
+  border-left: 5px solid var(--ua-crimson);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin: 1.25rem 0 2rem 0;
+  box-shadow: 0 8px 26px rgba(158, 27, 50, 0.06);
+}
+
+.lab-form-intro {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.35rem;
+  line-height: 1.6;
+}
+
+.lab-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.25rem;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lab-form-group--full {
+  grid-column: 1 / -1;
+}
+
+.lab-form-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+
+  .req {
+    color: var(--ua-crimson);
+    margin-left: 2px;
+  }
+}
+
+.lab-form-hint {
+  font-size: 0.78rem;
+  color: var(--muted-text);
+}
+
+.lab-form-control {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--ua-crimson);
+    box-shadow: 0 0 0 3px rgba(158, 27, 50, 0.12);
+  }
+}
+
+.lab-skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lab-skill-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.72rem;
+    border-radius: 20px;
+    border: 1px solid rgba(158, 27, 50, 0.22);
+    background: rgba(158, 27, 50, 0.04);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  input[type="checkbox"]:checked + span {
+    background: var(--ua-crimson);
+    border-color: var(--ua-crimson);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(158, 27, 50, 0.22);
+  }
+
+  input[type="checkbox"]:focus-visible + span {
+    outline: 2px solid var(--ua-crimson);
+    outline-offset: 2px;
+  }
+}
+
+.lab-form-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.lab-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ua-crimson);
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  padding: 0.65rem 1.55rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(158, 27, 50, 0.22);
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #821024;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(158, 27, 50, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.lab-form-feedback {
+  margin-top: 1rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  display: none;
+
+  &.is-visible {
+    display: block;
+  }
+
+  &.is-success {
+    background: rgba(25, 135, 84, 0.1);
+    border: 1px solid rgba(25, 135, 84, 0.3);
+    color: #146c43;
+  }
+
+  &.is-error {
+    background: rgba(220, 38, 38, 0.08);
+    border: 1px solid rgba(220, 38, 38, 0.28);
+    color: #b91c1c;
+  }
+}
+
+/* Dark Mode Overrides for Projects, Pathways & Form */
+[data-theme="dark"] {
+  .lab-project-card,
+  .lab-pathway-step,
+  .lab-form-card {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    box-shadow: 0 8px 24px var(--jumbotron-shadow) !important;
+  }
+
+  .lab-project-card {
+    border-top-color: #ff6b81 !important;
+  }
+
+  .lab-pathway-step,
+  .lab-form-card {
+    border-left-color: #ff6b81 !important;
+  }
+
+  .lab-project-tags,
+  .lab-pathway-num,
+  .lab-form-label .req {
+    color: var(--card-heading-text) !important;
+  }
+
+  .lab-project-title,
+  .lab-pathway-title,
+  .lab-form-label {
+    color: var(--text-primary) !important;
+  }
+
+  .lab-project-desc,
+  .lab-pathway-desc,
+  .lab-form-intro {
+    color: var(--text-secondary) !important;
+  }
+
+  .lab-project-skills {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text-tertiary) !important;
+  }
+
+  .lab-form-control {
+    background: #141414 !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f0f0f0 !important;
+
+    &:focus {
+      border-color: #ff6b81 !important;
+      box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.18) !important;
+    }
+  }
+
+  .lab-skill-option span {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: var(--text-secondary) !important;
+  }
+
+  .lab-skill-option input[type="checkbox"]:checked + span {
+    background: var(--ua-crimson) !important;
+    border-color: var(--ua-crimson) !important;
+    color: #ffffff !important;
+  }
+
+  .lab-form-feedback.is-success {
+    background: rgba(25, 135, 84, 0.18);
+    color: #75b798;
+  }
+
+  .lab-form-feedback.is-error {
+    background: rgba(220, 38, 38, 0.18);
+    color: #f87171;
+  }
+
+  .lab-char-counter,
+  .lab-role-counter {
+    color: var(--muted-text) !important;
+  }
+
+  .lab-char-counter.is-limit,
+  .lab-role-counter.is-limit {
+    color: #ff6b81 !important;
+  }
+}
+
+.lab-form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lab-char-counter,
+.lab-role-counter {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-text);
+
+  &.is-limit {
+    color: var(--ua-crimson);
+  }
+}
+
+.lab-skill-option input[type="checkbox"]:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lab-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lab-apply-section {
+  animation: fadeInDown 0.25s ease;
+  margin-top: 1.5rem;
+}
+
+.lab-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  h3 {
+    margin-top: 0 !important;
+  }
+}
+
+
+
+

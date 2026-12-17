@@ -1,0 +1,41 @@
+# ==============================================================================
+# ASPECT-AI Lab — Student Project Opportunities Across CS Fields (_data/lab_projects.yml)
+# Six hands-on projects in software engineering, cloud, security, and EdTech.
+# Used for both project cards and the Student Application Form dropdown on /team/.
+# ==============================================================================
+
+- number: "01"
+  title: "Adaptive Learning Dashboard"
+  tags: "Software Eng. · Data Viz"
+  description: "Build interactive web dashboards visualizing student learning trajectories, resource usefulness ratings, and engagement trends."
+  skills: "Full-Stack Web, Data Viz, REST APIs"
+
+- number: "02"
+  title: "Privacy & Security Prototype"
+  tags: "Security · Cloud APIs"
+  description: "Design role-based access control, differential privacy safeguards, and encrypted data flows for cross-course educational telemetry."
+  skills: "Security, Cloud APIs, Access Control"
+
+- number: "03"
+  title: "Educational Analytics Platform"
+  tags: "Software Eng. · Databases"
+  description: "Architect relational schemas, query optimization, and scalable APIs for storing and analyzing classroom interaction logs."
+  skills: "Databases, SQL, Python / Node.js, Testing"
+
+- number: "04"
+  title: "Quizzes Feedback & Codebook"
+  tags: "EdTech · Supporting AI"
+  description: "Create formative assessment modules, qualitative coding workflows, and AI-assisted diagnostic feedback for computing learners."
+  skills: "Python, Supporting AI, EdTech Tooling"
+
+- number: "05"
+  title: "Learning Resource Eval Tool"
+  tags: "Software Eng. · HCI"
+  description: "Enhance the Pedagogical Resource Analyzer (PRA) web interface to evaluate videos, slides, and articles for clarity and alignment."
+  skills: "Software Eng., HCI / UX, Evaluation"
+
+- number: "06"
+  title: "Personalized Study Companion"
+  tags: "Full-Stack · UX & Mobile"
+  description: "Develop responsive web and mobile study workflows delivering tailored conceptual explanations based on learner context."
+  skills: "Full-Stack, UX & Mobile, REST APIs"

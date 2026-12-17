@@ -1,9 +1,60 @@
-- name: Example student name
-  photo: rock.jpg
-  info: Postdoc, started Oct 2040
-  email: exampleemail@gmail.com
-  website: https://website.com
+# ==============================================================================
+# ASPECT-AI Lab — Undergraduate Research Opportunities & Members (_data/team_members.yml)
+# Adaptive Software & Pedagogical Computing Technologies in AI
+# Aligned with the 4 Undergraduate Research Opportunity tracks from presentation slides.
+# ==============================================================================
+# To add an individual undergraduate student, copy and uncomment the template:
+#
+# - name: "Student Full Name"
+#   role: "Undergraduate Researcher"
+#   degree: "B.S. Computer Science"
+#   year: "Junior (Expected 2027)"
+#   project: "Adaptive Learning Dashboard"
+#   info: "Developing interactive learning analytics and visualization modules for ALP."
+#   photo: "student_photo.jpg"   # Place image in /images/ (optional; icon shown if omitted)
+#   email: "student@university.edu"
+#   github: "https://github.com/username"
+#   linkedin: "https://www.linkedin.com/in/username"
+#   website: "https://example.com"
+#   status: "active"
+# ==============================================================================
 
-- name: "This could be you !"
-  photo: rock.jpg
-  info: See <a href="www">openings</a> for more info
+- name: "Educational Research"
+  role: "Undergraduate Researcher (Open Track)"
+  degree: "B.S. Computer Science / EdTech"
+  year: "Sophomore – Senior"
+  project: "Resource Curation & Student UX Studies"
+  info: "Curate supplementary computing resources, design pre/post learning assessments, and evaluate student experience across courses."
+  icon: "fa-book"
+  email: "lobadru@crimson.ua.edu"
+  status: "open"
+
+- name: "Software Engineering"
+  role: "Undergraduate Researcher (Open Track)"
+  degree: "B.S. Computer Science / Software Engineering"
+  year: "Sophomore – Senior"
+  project: "Scalable REST APIs & Cloud Deployment"
+  info: "Build maintainable full-stack web interfaces, REST APIs, databases, automated CI/CD pipelines, and cloud-hosted deployments for ALP."
+  icon: "fa-code"
+  email: "lobadru@crimson.ua.edu"
+  status: "open"
+
+- name: "Learning Analytics"
+  role: "Undergraduate Researcher (Open Track)"
+  degree: "B.S. Computer Science / Data Analytics"
+  year: "Sophomore – Senior"
+  project: "Assessments & Empirical Learning Gains"
+  info: "Design formative assessment pipelines, model classroom telemetry, and quantify student comprehension and engagement gains."
+  icon: "fa-bar-chart"
+  email: "lobadru@crimson.ua.edu"
+  status: "open"
+
+- name: "Recommendation Engine"
+  role: "Undergraduate Researcher (Open Track)"
+  degree: "B.S. Computer Science / AI"
+  year: "Sophomore – Senior"
+  project: "Personalization Logic & Explainable UI"
+  info: "Develop contextual multi-armed bandit personalization logic and transparent, human-centered explainable AI (XAI) interfaces."
+  icon: "fa-cogs"
+  email: "lobadru@crimson.ua.edu"
+  status: "open"

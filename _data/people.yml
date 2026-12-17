@@ -1,25 +1,31 @@
-# File commented out per request
-# - name: Student Here
-#   location: University Here
-#   degree: Ph.D.
-#   year: 2022
+# ==============================================================================
+# ASPECT-AI Lab — Undergraduate Student Mentoring & Pathways (_data/people.yml)
+# Adaptive Software & Pedagogical Computing Technologies in AI
+# Rendered on both /team/ (ASPECT-AI Lab) and /about/ (Students and Mentoring).
+# ==============================================================================
+# To add an individual mentored undergraduate student, copy and uncomment:
 #
-# - name: Student Here
-#   location: University Here
-#   degree: Ph.D.
-#   year: 2021
-#
-# - name: Student Here
-#   location: University Here
-#   degree: Ph.D.
-#   year: 2020
-#
-# - name: Student Here
-#   location: University Here
-#   degree: M.S.
-#   year: 2020
-#
-# - name: Student Here
-#   location: University Here
-#   degree: B.S.
-#   year: 2020
+# - name: "Student Full Name"
+#   role: "Undergraduate Research Assistant"
+#   location: "ASPECT-AI Lab"
+#   degree: "B.S. Computer Science"
+#   year: "2026–2027"
+#   project: "Adaptive Learning Dashboard"
+#   status: "Active"
+# ==============================================================================
+
+- name: "Undergraduate Research Assistants (Sophomore – Senior)"
+  role: "Educational Research, Software Engineering, Analytics & AI"
+  location: "ASPECT-AI Lab"
+  degree: "B.S. Computer Science"
+  year: "Recruiting"
+  project: "Six Applied CS Projects (Dashboard, Security, Analytics, EdTech, PRA, Study Companion)"
+  status: "Open"
+
+- name: "Coursework-to-Conference Mentorship Pathway"
+  role: "Summer Research, Capstone & Co-Authorship Track"
+  location: "ASPECT-AI Lab"
+  degree: "B.S. Computer Science / Software Engineering"
+  year: "Ongoing"
+  project: "DevOps, Full-Stack APIs, Empirical Studies & Computing Education Publications"
+  status: "Open"

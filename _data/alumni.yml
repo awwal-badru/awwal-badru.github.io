@@ -1,5 +1,18 @@
-- name: Example Alumni Name
-  photo: rock.jpg
-  duration: In the lab 2015-18
-  info: Now at Univeristy of X
-  email: exampleemail@gmail.com
+# ==============================================================================
+# ASPECT-AI Lab — Undergraduate Alumni (_data/alumni.yml)
+# Adaptive Software & Pedagogical Computing Technologies in AI
+# ==============================================================================
+# When undergraduate researchers graduate or transition from the lab, uncomment
+# and fill in an entry below to showcase them on /team/:
+#
+# - name: "Alumni Full Name"
+#   role: "Undergraduate Researcher"
+#   degree: "B.S. Computer Science"
+#   duration: "In ASPECT-AI Lab: 2026–2027"
+#   project: "ALP Telemetry & Analytics Dashboard"
+#   info: "Now Software Engineer at Company / Graduate Student at University"
+#   photo: "alumni_photo.jpg"    # Place image in /images/ (optional; icon shown if omitted)
+#   email: "alumni@example.com"
+#   linkedin: "https://www.linkedin.com/in/username"
+#   github: "https://github.com/username"
+# ==============================================================================

@@ -9,3 +9,5 @@ node_modules/
 images/extracted/
 __pycache__/
 *.pyc
+scripts/
+_config.secret.yml

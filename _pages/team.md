@@ -744,7 +744,7 @@ permalink: /team/
         submitBtn.innerHTML = '<i class="fa fa-paper-plane-o"></i> Submit Application';
         showFormFeedback(
           'error',
-          'Google Sheets endpoint is not configured yet (aspect_ai_form_endpoint in _config.yml). You can submit via email instead:',
+          'Direct submission endpoint is not configured for this build. You can submit via email instead:',
           { href: mailtoHref, label: 'Send via Email' }
         );
         return;

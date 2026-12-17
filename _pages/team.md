@@ -174,7 +174,7 @@ permalink: /team/
 
   <div id="apply-form" class="lab-form-card">
   <p class="lab-form-intro">
-    Interested in joining <strong>ASPECT-AI Lab</strong>? Complete the form below with your valid 6-digit Student ID, verify your <strong>@drury.edu</strong> email address, select up to <strong>2 research roles</strong>, choose a department &amp; project, and share your current and expected skills (150 characters max per text field). One application per Student ID.
+    Interested in joining <strong>ASPECT-AI Lab</strong>? Verify your <strong>@drury.edu</strong> email address, select your department and up to <strong>2 research roles</strong>, choose a project, and share your current and expected skills (150 characters max per text field). One application per student email.
   </p>
 
   <form id="aspect-ai-application-form" novalidate autocomplete="off">
@@ -185,23 +185,6 @@ permalink: /team/
     </div>
 
     <div class="lab-form-grid">
-      <div class="lab-form-group">
-        <div class="lab-form-label-row">
-          <label class="lab-form-label" for="lab-student-id">Student ID <span class="req">*</span></label>
-          <span class="lab-char-counter" id="counter-student-id">0 / 6 digits</span>
-        </div>
-        <input type="text" id="lab-student-id" name="student_id" class="lab-form-control" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit Student ID" required />
-        <div class="lab-form-hint">Must be your valid 6-digit numeric Student ID.</div>
-      </div>
-
-      <div class="lab-form-group">
-        <div class="lab-form-label-row">
-          <label class="lab-form-label" for="lab-full-name">Full Name <span class="req">*</span></label>
-          <span class="lab-char-counter" id="counter-full-name">0 / 150</span>
-        </div>
-        <input type="text" id="lab-full-name" name="full_name" class="lab-form-control" maxlength="150" placeholder="Enter your full name" required />
-      </div>
-
       <div class="lab-form-group">
         <label class="lab-form-label" for="lab-student-email">University Email (@drury.edu) <span class="req">*</span></label>
         <div class="lab-otp-row">
@@ -223,15 +206,11 @@ permalink: /team/
       </div>
 
       <div class="lab-form-group">
-        <label class="lab-form-label" for="lab-gender">Gender <span class="req">*</span></label>
-        <select id="lab-gender" name="gender" class="lab-form-control" required>
-          <option value="" disabled selected>Select gender...</option>
-          <option value="Female">Female</option>
-          <option value="Male">Male</option>
-          <option value="Non-binary">Non-binary</option>
-          <option value="Prefer not to say">Prefer not to say</option>
-          <option value="Self-describe">Other / Self-describe</option>
-        </select>
+        <div class="lab-form-label-row">
+          <label class="lab-form-label" for="lab-full-name">Full Name <span class="req">*</span></label>
+          <span class="lab-char-counter" id="counter-full-name">0 / 150</span>
+        </div>
+        <input type="text" id="lab-full-name" name="full_name" class="lab-form-control" maxlength="150" placeholder="Enter your full name" required />
       </div>
 
       <div class="lab-form-group">
@@ -415,9 +394,8 @@ permalink: /team/
   const MAX_CHAR_LIMIT = 150;
   const MAX_ROLES = 2;
   const MAX_BROWSER_SUBMISSIONS = 2;
-  const STORAGE_KEY_SUBMISSIONS = 'aspect_ai_submissions_v1';
+  const STORAGE_KEY_SUBMISSIONS = 'aspect_ai_email_submissions_v1';
 
-  const ALLOWED_GENDERS = ['Female', 'Male', 'Non-binary', 'Prefer not to say', 'Self-describe'];
   const ALLOWED_LEVELS = ['Sophomore', 'Junior', 'Senior'];
   const ALLOWED_DEPARTMENTS = [
     {% for dept in site.data.lab_departments %}{{ dept.name | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
@@ -429,17 +407,6 @@ permalink: /team/
     {% for proj in site.data.lab_projects %}{{ proj.title | jsonify }},{% endfor %}
     "Open to Any Available Project"
   ];
-
-  function isTrivialStudentId(id) {
-    if (!/^\d{6}$/.test(id)) return true;
-    if (/^(\d)\1{5}$/.test(id)) return true;
-    if (/^(\d{2})\1{2}$/.test(id)) return true;
-    const trivial = [
-      '012345', '123456', '234567', '345678', '456789',
-      '987654', '876543', '765432', '654321', '543210'
-    ];
-    return trivial.indexOf(id) !== -1;
-  }
 
   function isValidUniversityEmail(email) {
     if (!email || email.length > MAX_CHAR_LIMIT) return false;
@@ -601,22 +568,23 @@ permalink: /team/
   function getSubmissionRecord() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY_SUBMISSIONS);
-      if (!raw) return { ids: [], count: 0 };
+      if (!raw) return { emails: [], count: 0 };
       const parsed = JSON.parse(raw);
       return {
-        ids: Array.isArray(parsed.ids) ? parsed.ids : [],
+        emails: Array.isArray(parsed.emails) ? parsed.emails : [],
         count: typeof parsed.count === 'number' ? parsed.count : 0
       };
     } catch (e) {
-      return { ids: [], count: 0 };
+      return { emails: [], count: 0 };
     }
   }
 
-  function recordLocalSubmission(studentId) {
+  function recordLocalSubmission(email) {
     try {
       const rec = getSubmissionRecord();
-      if (rec.ids.indexOf(studentId) === -1) {
-        rec.ids.push(studentId);
+      const normEmail = email.toLowerCase();
+      if (rec.emails.indexOf(normEmail) === -1) {
+        rec.emails.push(normEmail);
       }
       rec.count += 1;
       localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(rec));
@@ -631,8 +599,6 @@ permalink: /team/
       openApplicationForm();
     }
 
-    const studentIdInput = document.getElementById('lab-student-id');
-    const studentIdCounter = document.getElementById('counter-student-id');
     const studentEmailInput = document.getElementById('lab-student-email');
     const sendOtpBtn = document.getElementById('lab-send-otp-btn');
     const otpCodeInput = document.getElementById('lab-otp-code');
@@ -641,16 +607,6 @@ permalink: /team/
     const fullNameCounter = document.getElementById('counter-full-name');
     const currentExtraInput = document.getElementById('lab-current-skills-extra');
     const expectedExtraInput = document.getElementById('lab-expectation-skills-extra');
-
-    if (studentIdInput) {
-      studentIdInput.addEventListener('input', function() {
-        this.value = this.value.replace(/\D/g, '').slice(0, 6);
-        if (studentIdCounter) {
-          studentIdCounter.textContent = this.value.length + ' / 6 digits';
-          studentIdCounter.classList.toggle('is-limit', this.value.length === 6);
-        }
-      });
-    }
 
     if (otpCodeInput) {
       otpCodeInput.addEventListener('input', function() {
@@ -664,14 +620,8 @@ permalink: /team/
 
     if (sendOtpBtn) {
       sendOtpBtn.addEventListener('click', async function() {
-        const studentId = sanitizeInput(studentIdInput.value);
         const studentEmail = sanitizeInput(studentEmailInput.value).toLowerCase();
 
-        if (isTrivialStudentId(studentId)) {
-          setOtpStatus('err', 'Enter your valid 6-digit Student ID first (sequential/repeated numbers are blocked).');
-          studentIdInput.focus();
-          return;
-        }
         if (!isValidUniversityEmail(studentEmail)) {
           setOtpStatus('err', 'Enter a valid @drury.edu email address.');
           studentEmailInput.focus();
@@ -679,8 +629,8 @@ permalink: /team/
         }
 
         const localRec = getSubmissionRecord();
-        if (localRec.ids.indexOf(studentId) !== -1) {
-          setOtpStatus('err', 'This Student ID has already registered. Contact ' + ASPECT_AI_CONTACT_EMAIL + ' for assistance.');
+        if (localRec.emails.indexOf(studentEmail) !== -1) {
+          setOtpStatus('err', 'This email has already registered. Contact ' + ASPECT_AI_CONTACT_EMAIL + ' for assistance.');
           return;
         }
 
@@ -702,7 +652,6 @@ permalink: /team/
             body: JSON.stringify({
               action: 'send_otp',
               hp: sanitizeInput(document.getElementById('lab-hp').value),
-              student_id: studentId,
               student_email: studentEmail,
               client_ip: clientIp
             })
@@ -777,23 +726,15 @@ permalink: /team/
         return;
       }
 
-      const studentId = sanitizeInput(studentIdInput.value);
       const studentEmail = sanitizeInput(studentEmailInput.value).toLowerCase();
       const otpCode = sanitizeInput(otpCodeInput.value);
       const fullName = sanitizeInput(fullNameInput.value);
-      const gender = sanitizeInput(document.getElementById('lab-gender').value);
       const level = sanitizeInput(document.getElementById('lab-level').value);
       const department = sanitizeInput(document.getElementById('lab-department').value);
       const roles = getSelectedRoles();
       const project = sanitizeInput(document.getElementById('lab-project').value);
       const currentSkills = collectSkills('current_skill_opt', 'lab-current-skills-extra');
       const expectationSkills = collectSkills('expectation_skill_opt', 'lab-expectation-skills-extra');
-
-      if (isTrivialStudentId(studentId)) {
-        showFormFeedback('error', 'Please enter your valid 6-digit Student ID (sequential or repeated numbers are not allowed).');
-        studentIdInput.focus();
-        return;
-      }
 
       if (!isValidUniversityEmail(studentEmail)) {
         showFormFeedback('error', 'Please enter a valid @drury.edu university email address.');
@@ -810,11 +751,6 @@ permalink: /team/
       if (!fullName || fullName.length < 2 || fullName.length > MAX_CHAR_LIMIT || !/^[A-Za-z\u00C0-\u024F'.,\-\s]+$/.test(fullName)) {
         showFormFeedback('error', 'Full Name must use valid letters and be at most 150 characters.');
         fullNameInput.focus();
-        return;
-      }
-
-      if (ALLOWED_GENDERS.indexOf(gender) === -1) {
-        showFormFeedback('error', 'Please select a valid Gender option.');
         return;
       }
 
@@ -849,10 +785,10 @@ permalink: /team/
       }
 
       const localRec = getSubmissionRecord();
-      if (localRec.ids.indexOf(studentId) !== -1) {
+      if (localRec.emails.indexOf(studentEmail) !== -1) {
         showFormFeedback(
           'error',
-          'Student ID ' + studentId + ' has already registered. Please contact the Lab Director:',
+          'An application for ' + studentEmail + ' has already been submitted. Please contact the Lab Director:',
           { href: 'mailto:' + ASPECT_AI_CONTACT_EMAIL, label: ASPECT_AI_CONTACT_EMAIL }
         );
         return;
@@ -875,11 +811,9 @@ permalink: /team/
       const payload = {
         action: 'submit',
         hp: '',
-        student_id: studentId,
         student_email: studentEmail,
         otp_code: otpCode,
         full_name: fullName,
-        gender: gender,
         level: level,
         department: department,
         roles: roles,
@@ -891,10 +825,8 @@ permalink: /team/
 
       if (!ASPECT_AI_SHEET_ENDPOINT) {
         const mailBody = [
-          'Student ID: ' + payload.student_id,
           'University Email: ' + payload.student_email,
           'Full Name: ' + payload.full_name,
-          'Gender: ' + payload.gender,
           'Level: ' + payload.level,
           'Department: ' + payload.department,
           'Preferred Roles: ' + payload.roles.join(', '),
@@ -938,7 +870,7 @@ permalink: /team/
           return;
         }
 
-        recordLocalSubmission(studentId);
+        recordLocalSubmission(studentEmail);
         showFormFeedback(
           'success',
           'Thank you, ' + fullName + '! Your verified application for ' + project + ' (' + roles.join(', ') + ') has been recorded.'
@@ -946,7 +878,6 @@ permalink: /team/
         form.reset();
         setOtpStatus('ok', '');
         updateRoleLimits();
-        if (studentIdCounter) studentIdCounter.textContent = '0 / 6 digits';
         if (otpCodeCounter) otpCodeCounter.textContent = '0 / 6 digits';
         if (fullNameCounter) fullNameCounter.textContent = '0 / ' + MAX_CHAR_LIMIT;
         updateSkillCounter('current_skill_opt', 'lab-current-skills-extra', 'counter-current-skills');

@@ -174,7 +174,7 @@ permalink: /team/
 
   <div id="apply-form" class="lab-form-card">
   <p class="lab-form-intro">
-    Interested in joining <strong>ASPECT-AI Lab</strong>? Complete the form below with your valid 6-digit university Student ID, select up to <strong>2 research roles</strong>, choose a project, and share your current and expected skills (150 characters max per text response). One application per Student ID.
+    Interested in joining <strong>ASPECT-AI Lab</strong>? Complete the form below with your valid 6-digit Student ID, verify your <strong>@drury.edu</strong> email address, select up to <strong>2 research roles</strong>, choose a department &amp; project, and share your current and expected skills (150 characters max per text field). One application per Student ID.
   </p>
 
   <form id="aspect-ai-application-form" novalidate autocomplete="off">
@@ -190,8 +190,8 @@ permalink: /team/
           <label class="lab-form-label" for="lab-student-id">Student ID <span class="req">*</span></label>
           <span class="lab-char-counter" id="counter-student-id">0 / 6 digits</span>
         </div>
-        <input type="text" id="lab-student-id" name="student_id" class="lab-form-control" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit university Student ID" required />
-        <div class="lab-form-hint">Must be a valid 6-digit numeric Student ID.</div>
+        <input type="text" id="lab-student-id" name="student_id" class="lab-form-control" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit Student ID" required />
+        <div class="lab-form-hint">Must be your valid 6-digit numeric Student ID.</div>
       </div>
 
       <div class="lab-form-group">
@@ -200,6 +200,26 @@ permalink: /team/
           <span class="lab-char-counter" id="counter-full-name">0 / 150</span>
         </div>
         <input type="text" id="lab-full-name" name="full_name" class="lab-form-control" maxlength="150" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="lab-form-group">
+        <label class="lab-form-label" for="lab-student-email">University Email (@drury.edu) <span class="req">*</span></label>
+        <div class="lab-otp-row">
+          <input type="email" id="lab-student-email" name="student_email" class="lab-form-control" maxlength="150" placeholder="username@drury.edu" required />
+          <button type="button" id="lab-send-otp-btn" class="lab-otp-btn">
+            <i class="fa fa-envelope-o"></i> Send Code
+          </button>
+        </div>
+        <div id="lab-otp-status" class="lab-otp-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="lab-form-group">
+        <div class="lab-form-label-row">
+          <label class="lab-form-label" for="lab-otp-code">Email Verification Code <span class="req">*</span></label>
+          <span class="lab-char-counter" id="counter-otp-code">0 / 6 digits</span>
+        </div>
+        <input type="text" id="lab-otp-code" name="otp_code" class="lab-form-control" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit code from email" required />
+        <div class="lab-form-hint">Enter the 6-digit code sent to your @drury.edu inbox.</div>
       </div>
 
       <div class="lab-form-group">
@@ -221,6 +241,16 @@ permalink: /team/
           <option value="Sophomore">Sophomore</option>
           <option value="Junior">Junior</option>
           <option value="Senior">Senior</option>
+        </select>
+      </div>
+
+      <div class="lab-form-group lab-form-group--full">
+        <label class="lab-form-label" for="lab-department">Academic Department <span class="req">*</span></label>
+        <select id="lab-department" name="department" class="lab-form-control" required>
+          <option value="" disabled selected>Select your department...</option>
+          {% for dept in site.data.lab_departments %}
+            <option value="{{ dept.name }}">{{ dept.name }}</option>
+          {% endfor %}
         </select>
       </div>
 
@@ -380,7 +410,8 @@ permalink: /team/
 
 <script>
   const ASPECT_AI_SHEET_ENDPOINT = "{{ site.aspect_ai_form_endpoint | strip }}";
-  const ASPECT_AI_CONTACT_EMAIL = "{{ site.email | strip }}";
+  const ASPECT_AI_CONTACT_EMAIL = "{% if site.aspect_ai_contact_email and site.aspect_ai_contact_email != '' %}{{ site.aspect_ai_contact_email | strip }}{% else %}{{ site.email | strip }}{% endif %}";
+  const ALLOWED_EMAIL_DOMAIN = "drury.edu";
   const MAX_CHAR_LIMIT = 150;
   const MAX_ROLES = 2;
   const MAX_BROWSER_SUBMISSIONS = 2;
@@ -388,6 +419,9 @@ permalink: /team/
 
   const ALLOWED_GENDERS = ['Female', 'Male', 'Non-binary', 'Prefer not to say', 'Self-describe'];
   const ALLOWED_LEVELS = ['Sophomore', 'Junior', 'Senior'];
+  const ALLOWED_DEPARTMENTS = [
+    {% for dept in site.data.lab_departments %}{{ dept.name | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ];
   const ALLOWED_ROLES = [
     {% for member in site.data.team_members %}{% if member.status == "open" %}{{ member.name | jsonify }}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}
   ];
@@ -395,6 +429,29 @@ permalink: /team/
     {% for proj in site.data.lab_projects %}{{ proj.title | jsonify }},{% endfor %}
     "Open to Any Available Project"
   ];
+
+  function isTrivialStudentId(id) {
+    if (!/^\d{6}$/.test(id)) return true;
+    if (/^(\d)\1{5}$/.test(id)) return true;
+    if (/^(\d{2})\1{2}$/.test(id)) return true;
+    const trivial = [
+      '012345', '123456', '234567', '345678', '456789',
+      '987654', '876543', '765432', '654321', '543210'
+    ];
+    return trivial.indexOf(id) !== -1;
+  }
+
+  function isValidUniversityEmail(email) {
+    if (!email || email.length > MAX_CHAR_LIMIT) return false;
+    return /^[a-zA-Z0-9._%+-]+@drury\.edu$/i.test(email);
+  }
+
+  function setOtpStatus(type, text) {
+    const el = document.getElementById('lab-otp-status');
+    if (!el) return;
+    el.className = 'lab-otp-status ' + (type === 'ok' ? 'is-ok' : 'is-err');
+    el.textContent = text;
+  }
 
   let resolvedClientIp = '';
 
@@ -576,6 +633,10 @@ permalink: /team/
 
     const studentIdInput = document.getElementById('lab-student-id');
     const studentIdCounter = document.getElementById('counter-student-id');
+    const studentEmailInput = document.getElementById('lab-student-email');
+    const sendOtpBtn = document.getElementById('lab-send-otp-btn');
+    const otpCodeInput = document.getElementById('lab-otp-code');
+    const otpCodeCounter = document.getElementById('counter-otp-code');
     const fullNameInput = document.getElementById('lab-full-name');
     const fullNameCounter = document.getElementById('counter-full-name');
     const currentExtraInput = document.getElementById('lab-current-skills-extra');
@@ -587,6 +648,77 @@ permalink: /team/
         if (studentIdCounter) {
           studentIdCounter.textContent = this.value.length + ' / 6 digits';
           studentIdCounter.classList.toggle('is-limit', this.value.length === 6);
+        }
+      });
+    }
+
+    if (otpCodeInput) {
+      otpCodeInput.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        if (otpCodeCounter) {
+          otpCodeCounter.textContent = this.value.length + ' / 6 digits';
+          otpCodeCounter.classList.toggle('is-limit', this.value.length === 6);
+        }
+      });
+    }
+
+    if (sendOtpBtn) {
+      sendOtpBtn.addEventListener('click', async function() {
+        const studentId = sanitizeInput(studentIdInput.value);
+        const studentEmail = sanitizeInput(studentEmailInput.value).toLowerCase();
+
+        if (isTrivialStudentId(studentId)) {
+          setOtpStatus('err', 'Enter your valid 6-digit Student ID first (sequential/repeated numbers are blocked).');
+          studentIdInput.focus();
+          return;
+        }
+        if (!isValidUniversityEmail(studentEmail)) {
+          setOtpStatus('err', 'Enter a valid @drury.edu email address.');
+          studentEmailInput.focus();
+          return;
+        }
+
+        const localRec = getSubmissionRecord();
+        if (localRec.ids.indexOf(studentId) !== -1) {
+          setOtpStatus('err', 'This Student ID has already registered. Contact ' + ASPECT_AI_CONTACT_EMAIL + ' for assistance.');
+          return;
+        }
+
+        if (!ASPECT_AI_SHEET_ENDPOINT) {
+          setOtpStatus('err', 'Verification service is not configured in this build.');
+          return;
+        }
+
+        sendOtpBtn.disabled = true;
+        sendOtpBtn.textContent = 'Sending...';
+        setOtpStatus('ok', 'Sending verification code...');
+
+        try {
+          const clientIp = await resolveClientIp();
+          const res = await fetch(ASPECT_AI_SHEET_ENDPOINT, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'send_otp',
+              hp: sanitizeInput(document.getElementById('lab-hp').value),
+              student_id: studentId,
+              student_email: studentEmail,
+              client_ip: clientIp
+            })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            setOtpStatus('ok', data.message || 'Verification code sent! Check your @drury.edu inbox.');
+            if (otpCodeInput) otpCodeInput.focus();
+          } else {
+            setOtpStatus('err', (data && data.error) ? data.error : 'Could not send verification code.');
+          }
+        } catch (err) {
+          setOtpStatus('err', 'Unable to send verification code. Please try again or contact ' + ASPECT_AI_CONTACT_EMAIL + '.');
+        } finally {
+          sendOtpBtn.disabled = false;
+          sendOtpBtn.innerHTML = '<i class="fa fa-envelope-o"></i> Send Code';
         }
       });
     }
@@ -646,17 +778,32 @@ permalink: /team/
       }
 
       const studentId = sanitizeInput(studentIdInput.value);
+      const studentEmail = sanitizeInput(studentEmailInput.value).toLowerCase();
+      const otpCode = sanitizeInput(otpCodeInput.value);
       const fullName = sanitizeInput(fullNameInput.value);
       const gender = sanitizeInput(document.getElementById('lab-gender').value);
       const level = sanitizeInput(document.getElementById('lab-level').value);
+      const department = sanitizeInput(document.getElementById('lab-department').value);
       const roles = getSelectedRoles();
       const project = sanitizeInput(document.getElementById('lab-project').value);
       const currentSkills = collectSkills('current_skill_opt', 'lab-current-skills-extra');
       const expectationSkills = collectSkills('expectation_skill_opt', 'lab-expectation-skills-extra');
 
-      if (!/^\d{6}$/.test(studentId)) {
-        showFormFeedback('error', 'Please enter a valid 6-digit numeric Student ID.');
+      if (isTrivialStudentId(studentId)) {
+        showFormFeedback('error', 'Please enter your valid 6-digit Student ID (sequential or repeated numbers are not allowed).');
         studentIdInput.focus();
+        return;
+      }
+
+      if (!isValidUniversityEmail(studentEmail)) {
+        showFormFeedback('error', 'Please enter a valid @drury.edu university email address.');
+        studentEmailInput.focus();
+        return;
+      }
+
+      if (!/^\d{6}$/.test(otpCode)) {
+        showFormFeedback('error', 'Please click "Send Code" and enter the 6-digit verification code sent to your @drury.edu email.');
+        otpCodeInput.focus();
         return;
       }
 
@@ -673,6 +820,11 @@ permalink: /team/
 
       if (ALLOWED_LEVELS.indexOf(level) === -1) {
         showFormFeedback('error', 'Academic Level must be Sophomore, Junior, or Senior.');
+        return;
+      }
+
+      if (ALLOWED_DEPARTMENTS.indexOf(department) === -1) {
+        showFormFeedback('error', 'Please select a valid Academic Department.');
         return;
       }
 
@@ -698,11 +850,19 @@ permalink: /team/
 
       const localRec = getSubmissionRecord();
       if (localRec.ids.indexOf(studentId) !== -1) {
-        showFormFeedback('error', 'An application for Student ID ' + studentId + ' has already been submitted from this browser.');
+        showFormFeedback(
+          'error',
+          'Student ID ' + studentId + ' has already registered. Please contact the Lab Director:',
+          { href: 'mailto:' + ASPECT_AI_CONTACT_EMAIL, label: ASPECT_AI_CONTACT_EMAIL }
+        );
         return;
       }
       if (localRec.count >= MAX_BROWSER_SUBMISSIONS) {
-        showFormFeedback('error', 'Registration limit reached on this device. Please contact the Lab Director if you need assistance.');
+        showFormFeedback(
+          'error',
+          'Registration limit reached on this device. Please contact the Lab Director:',
+          { href: 'mailto:' + ASPECT_AI_CONTACT_EMAIL, label: ASPECT_AI_CONTACT_EMAIL }
+        );
         return;
       }
 
@@ -713,11 +873,15 @@ permalink: /team/
       const clientIp = await resolveClientIp();
 
       const payload = {
+        action: 'submit',
         hp: '',
         student_id: studentId,
+        student_email: studentEmail,
+        otp_code: otpCode,
         full_name: fullName,
         gender: gender,
         level: level,
+        department: department,
         roles: roles,
         project: project,
         current_skills: currentSkills,
@@ -728,9 +892,11 @@ permalink: /team/
       if (!ASPECT_AI_SHEET_ENDPOINT) {
         const mailBody = [
           'Student ID: ' + payload.student_id,
+          'University Email: ' + payload.student_email,
           'Full Name: ' + payload.full_name,
           'Gender: ' + payload.gender,
           'Level: ' + payload.level,
+          'Department: ' + payload.department,
           'Preferred Roles: ' + payload.roles.join(', '),
           'Project: ' + payload.project,
           'Current Skills: ' + payload.current_skills,
@@ -775,11 +941,13 @@ permalink: /team/
         recordLocalSubmission(studentId);
         showFormFeedback(
           'success',
-          'Thank you, ' + fullName + '! Your application for ' + project + ' (' + roles.join(', ') + ') has been recorded.'
+          'Thank you, ' + fullName + '! Your verified application for ' + project + ' (' + roles.join(', ') + ') has been recorded.'
         );
         form.reset();
+        setOtpStatus('ok', '');
         updateRoleLimits();
         if (studentIdCounter) studentIdCounter.textContent = '0 / 6 digits';
+        if (otpCodeCounter) otpCodeCounter.textContent = '0 / 6 digits';
         if (fullNameCounter) fullNameCounter.textContent = '0 / ' + MAX_CHAR_LIMIT;
         updateSkillCounter('current_skill_opt', 'lab-current-skills-extra', 'counter-current-skills');
         updateSkillCounter('expectation_skill_opt', 'lab-expectation-skills-extra', 'counter-expectation-skills');

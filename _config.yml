@@ -22,9 +22,10 @@ contact: >
   <a href="https://www.researchgate.net/profile/Awwal-Badru" target="_blank"><i class="ai ai-researchgate ai-1x"></i> ResearchGate</a> <br/>
   <a href="https://scholar.google.com/citations?user=DW7LA8sAAAAJ&hl" target="_blank"><i class="ai ai-google-scholar ai-1x"></i> Google Scholar</a>
 
-# Injected at build time via GitHub Actions Secret (ASPECT_AI_FORM_ENDPOINT)
-# Keep empty in source control; configure via GitHub Repository/Environment Secrets.
+# Injected at build time via GitHub Actions Secrets (ASPECT_AI_FORM_ENDPOINT / ASPECT_AI_CONTACT_EMAIL)
+# Keep sensitive endpoints empty in source control; configure via GitHub Repository/Environment Secrets.
 aspect_ai_form_endpoint: ""
+aspect_ai_contact_email: ""
 
 # Pages shown in navbar
 nav_pages:

@@ -3271,6 +3271,81 @@ html[data-theme="dark"] body {
   }
 }
 
+.lab-otp-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+
+  @media (max-width: 575px) {
+    flex-direction: column;
+  }
+
+  .lab-form-control {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.lab-otp-btn {
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid var(--ua-crimson);
+  color: var(--ua-crimson);
+  border-radius: 8px;
+  padding: 0.55rem 0.95rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--ua-crimson);
+    color: #ffffff;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.lab-otp-status {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.2rem;
+  min-height: 1.1em;
+
+  &.is-ok {
+    color: #146c43;
+  }
+
+  &.is-err {
+    color: #b91c1c;
+  }
+}
+
+[data-theme="dark"] {
+  .lab-otp-btn {
+    border-color: #ff6b81;
+    color: #ff6b81;
+
+    &:hover:not(:disabled) {
+      background: var(--ua-crimson);
+      border-color: var(--ua-crimson);
+      color: #ffffff;
+    }
+  }
+
+  .lab-otp-status.is-ok {
+    color: #75b798;
+  }
+
+  .lab-otp-status.is-err {
+    color: #f87171;
+  }
+}
+
 
 
 

@@ -1,0 +1,20 @@
+# ==============================================================================
+# ASPECT-AI Lab — Academic Departments (_data/lab_departments.yml)
+# Used in the Undergraduate Research Application Form on /team/.
+# ==============================================================================
+
+- name: "Mathematics & Computer Science"
+- name: "Engineering (Electrical & Mechanical)"
+- name: "Biology"
+- name: "Chemistry & Physics"
+- name: "Behavioral Sciences (Psychology, Sociology, Criminology)"
+- name: "History, Philosophy & Religion"
+- name: "Languages & Literature"
+- name: "Political Science & International Affairs"
+- name: "Communication"
+- name: "Design & Visual Arts"
+- name: "Performing Arts (Music & Theatre)"
+- name: "Breech School of Business Administration"
+- name: "Hammons School of Architecture"
+- name: "School of Education & Child Development"
+- name: "Interdisciplinary / Undeclared"

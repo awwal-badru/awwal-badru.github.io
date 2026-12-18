@@ -61,16 +61,29 @@ html[data-palette="alt"] {
   --brand-rgb: 186, 12, 47;
   --brand-rgb-light: 186, 12, 47;
   --brand-dark: #BA0C2F;
-  --brand-deep: #000000;
-  --glass-bg: rgba(0, 0, 0, 0.96);
-  --mobile-nav-bg: rgba(0, 0, 0, 0.98);
-  --footer-bg: #000000;
-  --navbar-border-bottom: 3px solid #BA0C2F;
+  --brand-deep: #888B8D;
+  --glass-bg: rgba(136, 139, 141, 0.96);
+  --mobile-nav-bg: rgba(136, 139, 141, 0.98);
+  --footer-bg: #888B8D;
+  --navbar-border-bottom: 4px solid #BA0C2F;
   --footer-border-top: 4px solid #BA0C2F;
   --bg-color: #FFFFFF;
   --card-bg: #FFFFFF;
   --card-border: rgba(136, 139, 141, 0.35);
   --body-link-hover: #8F0924;
+
+  .glass-navbar .nav-link,
+  .glass-navbar .navbar-brand,
+  .modern-footer,
+  .modern-footer .footer-body,
+  .modern-footer .footer-copy {
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+
+  .preview-lock-btn {
+    color: rgba(255, 255, 255, 0.8);
+  }
 
   .preview-dock-toggle.is-off {
     background: #888B8D;
@@ -102,14 +115,17 @@ html[data-palette="alt"] {
 }
 
 html[data-theme="dark"][data-palette="alt"] {
-  --bg-color: #000000;
+  --bg-color: #161819;
+  --card-bg: #202325;
   --card-heading-text: #ff4d6d;
   --badge-text: #ff4d6d;
   --body-link-color: #ff4d6d;
   --body-link-hover: #ff758f;
   --card-border: rgba(136, 139, 141, 0.35);
-  --footer-bg: #000000;
-  --brand-deep: #000000;
+  --footer-bg: #4f5254;
+  --brand-deep: #3c3f41;
+  --glass-bg: rgba(79, 82, 84, 0.96);
+  --mobile-nav-bg: rgba(79, 82, 84, 0.98);
 }
 
 /* -------------------------------------

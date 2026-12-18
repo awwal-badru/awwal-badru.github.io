@@ -214,7 +214,7 @@ permalink: /team/
           <span class="lab-char-counter" id="counter-otp-code">0 / 6 digits</span>
         </div>
         <input type="text" id="lab-otp-code" name="otp_code" class="lab-form-control" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit code from email" required />
-        <div class="lab-form-hint">Enter the 6-digit code sent to your @drury.edu inbox.</div>
+        <div class="lab-form-hint">Enter the 6-digit code sent to your @drury.edu inbox (your form draft stays saved if you switch apps to check email).</div>
       </div>
 
       <div class="lab-form-group">
@@ -344,6 +344,9 @@ permalink: /team/
   const MAX_ROLES = 2;
   const MAX_BROWSER_SUBMISSIONS = 2;
   const STORAGE_KEY_SUBMISSIONS = 'aspect_ai_email_submissions_v1';
+  const STORAGE_KEY_DRAFT = 'aspect_ai_application_draft_v1';
+  const DRAFT_TTL_MS = 30 * 60 * 1000;
+  const OTP_STATUS_TTL_MS = 10 * 60 * 1000;
 
   const ALLOWED_LEVELS = ['Sophomore', 'Junior', 'Senior'];
   const ALLOWED_DEPARTMENTS = [
@@ -362,11 +365,20 @@ permalink: /team/
     return /^[a-zA-Z0-9._%+-]+@drury\.edu$/i.test(email);
   }
 
-  function setOtpStatus(type, text) {
+  let isFormOpen = false;
+  let lastOtpStatus = { type: '', text: '', updatedAt: 0 };
+
+  function setOtpStatus(type, text, skipSave) {
     const el = document.getElementById('lab-otp-status');
     if (!el) return;
     el.className = 'lab-otp-status ' + (type === 'ok' ? 'is-ok' : 'is-err');
     el.textContent = text;
+    lastOtpStatus = {
+      type: type || '',
+      text: text || '',
+      updatedAt: text ? Date.now() : 0
+    };
+    if (!skipSave) saveFormDraft();
   }
 
   let resolvedClientIp = '';
@@ -452,17 +464,21 @@ permalink: /team/
 
   function openApplicationForm() {
     const section = document.getElementById('apply-section');
+    isFormOpen = true;
     if (section) {
       section.style.display = 'block';
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    saveFormDraft();
   }
 
   function closeApplicationForm() {
     const section = document.getElementById('apply-section');
+    isFormOpen = false;
     if (section) {
       section.style.display = 'none';
     }
+    saveFormDraft();
   }
 
   function selectLabRole(roleName) {
@@ -474,6 +490,7 @@ permalink: /team/
       if (selected.length < MAX_ROLES) {
         targetCheckbox.checked = true;
         updateRoleLimits();
+        saveFormDraft();
       } else {
         showFormFeedback('error', 'You can select up to ' + MAX_ROLES + ' roles maximum. Uncheck one role before selecting another.');
       }
@@ -485,6 +502,7 @@ permalink: /team/
     const projectSelect = document.getElementById('lab-project');
     if (projectSelect && ALLOWED_PROJECTS.indexOf(projectTitle) !== -1) {
       projectSelect.value = projectTitle;
+      saveFormDraft();
     }
   }
 
@@ -542,9 +560,154 @@ permalink: /team/
     }
   }
 
+  function saveFormDraft() {
+    try {
+      const emailEl = document.getElementById('lab-student-email');
+      const otpEl = document.getElementById('lab-otp-code');
+      const nameEl = document.getElementById('lab-full-name');
+      const levelEl = document.getElementById('lab-level');
+      const deptEl = document.getElementById('lab-department');
+      const projEl = document.getElementById('lab-project');
+      const curExtraEl = document.getElementById('lab-current-skills-extra');
+      const expExtraEl = document.getElementById('lab-expectation-skills-extra');
+      if (!emailEl || !nameEl) return;
+
+      const draft = {
+        savedAt: Date.now(),
+        isOpen: isFormOpen,
+        student_email: emailEl.value || '',
+        otp_code: otpEl ? (otpEl.value || '') : '',
+        full_name: nameEl.value || '',
+        level: levelEl ? (levelEl.value || '') : '',
+        department: deptEl ? (deptEl.value || '') : '',
+        roles: getSelectedRoles(),
+        project: projEl ? (projEl.value || '') : '',
+        current_skill_opts: Array.from(document.querySelectorAll('input[name="current_skill_opt"]:checked')).map(function(el) { return el.value; }),
+        current_skills_extra: curExtraEl ? (curExtraEl.value || '') : '',
+        expectation_skill_opts: Array.from(document.querySelectorAll('input[name="expectation_skill_opt"]:checked')).map(function(el) { return el.value; }),
+        expectation_skills_extra: expExtraEl ? (expExtraEl.value || '') : '',
+        otpStatus: lastOtpStatus
+      };
+      localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(draft));
+    } catch (e) {
+      // Ignore storage errors in private browsing
+    }
+  }
+
+  function clearFormDraft() {
+    try {
+      localStorage.removeItem(STORAGE_KEY_DRAFT);
+      lastOtpStatus = { type: '', text: '', updatedAt: 0 };
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function restoreFormDraft() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+      if (!raw) return false;
+      const draft = JSON.parse(raw);
+      if (!draft || typeof draft.savedAt !== 'number' || (Date.now() - draft.savedAt) > DRAFT_TTL_MS) {
+        localStorage.removeItem(STORAGE_KEY_DRAFT);
+        return false;
+      }
+
+      const emailEl = document.getElementById('lab-student-email');
+      const otpEl = document.getElementById('lab-otp-code');
+      const nameEl = document.getElementById('lab-full-name');
+      const levelEl = document.getElementById('lab-level');
+      const deptEl = document.getElementById('lab-department');
+      const projEl = document.getElementById('lab-project');
+      const curExtraEl = document.getElementById('lab-current-skills-extra');
+      const expExtraEl = document.getElementById('lab-expectation-skills-extra');
+
+      if (emailEl && typeof draft.student_email === 'string') {
+        emailEl.value = draft.student_email.slice(0, MAX_CHAR_LIMIT);
+      }
+      if (otpEl && typeof draft.otp_code === 'string') {
+        otpEl.value = draft.otp_code.replace(/\D/g, '').slice(0, 6);
+        const otpCounter = document.getElementById('counter-otp-code');
+        if (otpCounter) {
+          otpCounter.textContent = otpEl.value.length + ' / 6 digits';
+          otpCounter.classList.toggle('is-limit', otpEl.value.length === 6);
+        }
+      }
+      if (nameEl && typeof draft.full_name === 'string') {
+        nameEl.value = draft.full_name.slice(0, MAX_CHAR_LIMIT);
+        const nameCounter = document.getElementById('counter-full-name');
+        if (nameCounter) {
+          nameCounter.textContent = nameEl.value.length + ' / ' + MAX_CHAR_LIMIT;
+          nameCounter.classList.toggle('is-limit', nameEl.value.length >= MAX_CHAR_LIMIT);
+        }
+      }
+      if (levelEl && ALLOWED_LEVELS.indexOf(draft.level) !== -1) {
+        levelEl.value = draft.level;
+      }
+      if (deptEl && ALLOWED_DEPARTMENTS.indexOf(draft.department) !== -1) {
+        deptEl.value = draft.department;
+      }
+      if (Array.isArray(draft.roles)) {
+        const validRoles = draft.roles.filter(function(r) { return ALLOWED_ROLES.indexOf(r) !== -1; }).slice(0, MAX_ROLES);
+        document.querySelectorAll('input[name="lab_role_opt"]').forEach(function(cb) {
+          cb.checked = validRoles.indexOf(cb.value) !== -1;
+        });
+        updateRoleLimits();
+      }
+      if (projEl && ALLOWED_PROJECTS.indexOf(draft.project) !== -1) {
+        projEl.value = draft.project;
+      }
+      if (Array.isArray(draft.current_skill_opts)) {
+        document.querySelectorAll('input[name="current_skill_opt"]').forEach(function(cb) {
+          cb.checked = draft.current_skill_opts.indexOf(cb.value) !== -1;
+        });
+      }
+      if (curExtraEl && typeof draft.current_skills_extra === 'string') {
+        curExtraEl.value = draft.current_skills_extra.slice(0, MAX_CHAR_LIMIT);
+      }
+      updateSkillCounter('current_skill_opt', 'lab-current-skills-extra', 'counter-current-skills');
+
+      if (Array.isArray(draft.expectation_skill_opts)) {
+        document.querySelectorAll('input[name="expectation_skill_opt"]').forEach(function(cb) {
+          cb.checked = draft.expectation_skill_opts.indexOf(cb.value) !== -1;
+        });
+      }
+      if (expExtraEl && typeof draft.expectation_skills_extra === 'string') {
+        expExtraEl.value = draft.expectation_skills_extra.slice(0, MAX_CHAR_LIMIT);
+      }
+      updateSkillCounter('expectation_skill_opt', 'lab-expectation-skills-extra', 'counter-expectation-skills');
+
+      if (
+        draft.otpStatus &&
+        draft.otpStatus.type === 'ok' &&
+        typeof draft.otpStatus.text === 'string' &&
+        draft.otpStatus.text &&
+        typeof draft.otpStatus.updatedAt === 'number' &&
+        (Date.now() - draft.otpStatus.updatedAt) <= OTP_STATUS_TTL_MS
+      ) {
+        setOtpStatus('ok', draft.otpStatus.text, true);
+        lastOtpStatus = draft.otpStatus;
+      }
+
+      if (draft.isOpen) {
+        isFormOpen = true;
+        const section = document.getElementById('apply-section');
+        if (section) {
+          section.style.display = 'block';
+          section.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        return true;
+      }
+      return false;
+    } catch (e) {
+      return false;
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     resolveClientIp();
-    if (window.location.hash === '#apply-form' || window.location.hash === '#apply-section') {
+    const wasRestoredOpen = restoreFormDraft();
+    if (!wasRestoredOpen && (window.location.hash === '#apply-form' || window.location.hash === '#apply-section')) {
       openApplicationForm();
     }
 
@@ -557,6 +720,24 @@ permalink: /team/
     const currentExtraInput = document.getElementById('lab-current-skills-extra');
     const expectedExtraInput = document.getElementById('lab-expectation-skills-extra');
 
+    const levelSelect = document.getElementById('lab-level');
+    const deptSelect = document.getElementById('lab-department');
+    const projectSelect = document.getElementById('lab-project');
+
+    if (studentEmailInput) {
+      studentEmailInput.addEventListener('input', saveFormDraft);
+    }
+
+    if (levelSelect) {
+      levelSelect.addEventListener('change', saveFormDraft);
+    }
+    if (deptSelect) {
+      deptSelect.addEventListener('change', saveFormDraft);
+    }
+    if (projectSelect) {
+      projectSelect.addEventListener('change', saveFormDraft);
+    }
+
     if (otpCodeInput) {
       otpCodeInput.addEventListener('input', function() {
         this.value = this.value.replace(/\D/g, '').slice(0, 6);
@@ -564,6 +745,7 @@ permalink: /team/
           otpCodeCounter.textContent = this.value.length + ' / 6 digits';
           otpCodeCounter.classList.toggle('is-limit', this.value.length === 6);
         }
+        saveFormDraft();
       });
     }
 
@@ -630,16 +812,21 @@ permalink: /team/
           fullNameCounter.textContent = this.value.length + ' / ' + MAX_CHAR_LIMIT;
           fullNameCounter.classList.toggle('is-limit', this.value.length >= MAX_CHAR_LIMIT);
         }
+        saveFormDraft();
       });
     }
 
     document.querySelectorAll('input[name="lab_role_opt"]').forEach(function(cb) {
-      cb.addEventListener('change', updateRoleLimits);
+      cb.addEventListener('change', function() {
+        updateRoleLimits();
+        saveFormDraft();
+      });
     });
 
     document.querySelectorAll('input[name="current_skill_opt"]').forEach(function(cb) {
       cb.addEventListener('change', function() {
         updateSkillCounter('current_skill_opt', 'lab-current-skills-extra', 'counter-current-skills');
+        saveFormDraft();
       });
     });
 
@@ -647,12 +834,14 @@ permalink: /team/
       currentExtraInput.addEventListener('input', function() {
         if (this.value.length > MAX_CHAR_LIMIT) this.value = this.value.slice(0, MAX_CHAR_LIMIT);
         updateSkillCounter('current_skill_opt', 'lab-current-skills-extra', 'counter-current-skills');
+        saveFormDraft();
       });
     }
 
     document.querySelectorAll('input[name="expectation_skill_opt"]').forEach(function(cb) {
       cb.addEventListener('change', function() {
         updateSkillCounter('expectation_skill_opt', 'lab-expectation-skills-extra', 'counter-expectation-skills');
+        saveFormDraft();
       });
     });
 
@@ -660,8 +849,16 @@ permalink: /team/
       expectedExtraInput.addEventListener('input', function() {
         if (this.value.length > MAX_CHAR_LIMIT) this.value = this.value.slice(0, MAX_CHAR_LIMIT);
         updateSkillCounter('expectation_skill_opt', 'lab-expectation-skills-extra', 'counter-expectation-skills');
+        saveFormDraft();
       });
     }
+
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden') {
+        saveFormDraft();
+      }
+    });
+    window.addEventListener('pagehide', saveFormDraft);
 
     const form = document.getElementById('aspect-ai-application-form');
     if (!form) return;
@@ -820,12 +1017,13 @@ permalink: /team/
         }
 
         recordLocalSubmission(studentEmail);
+        clearFormDraft();
         showFormFeedback(
           'success',
           'Thank you, ' + fullName + '! Your verified application for ' + project + ' (' + roles.join(', ') + ') has been recorded.'
         );
         form.reset();
-        setOtpStatus('ok', '');
+        setOtpStatus('ok', '', true);
         updateRoleLimits();
         if (otpCodeCounter) otpCodeCounter.textContent = '0 / 6 digits';
         if (fullNameCounter) fullNameCounter.textContent = '0 / ' + MAX_CHAR_LIMIT;

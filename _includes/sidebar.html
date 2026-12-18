@@ -19,7 +19,7 @@
 
    <ul class="profile-education group">
      {% for education in member.educationshort %}
-       <li>{{ education | replace: "-","&#8211;" }}</li>
+       <li{% if forloop.first %} data-preview-slot="pi-edu-short-first"{% endif %}>{{ education | replace: "-","&#8211;" }}</li>
      {% endfor %}
    </ul>
 </div>

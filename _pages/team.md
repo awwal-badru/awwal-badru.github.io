@@ -56,7 +56,7 @@ permalink: /team/
     </div>
     <ul class="lab-pi-edu">
       {% for edu in member.education limit:2 %}
-        <li>{{ edu | replace: "--", "&#8211;" }}</li>
+        <li{% if forloop.first %} data-preview-slot="pi-edu-first"{% endif %}>{{ edu | replace: "--", "&#8211;" }}</li>
       {% endfor %}
     </ul>
   </div>

@@ -28,6 +28,7 @@ html, body {
   --brand-dark: #821024;
   --brand-deep: #680b1b;
   --glass-bg: rgba(158, 27, 50, 0.92); /* Rich crimson with slight transparency */
+  --mobile-nav-bg: rgba(158, 27, 50, 0.98);
   --footer-bg: #821024;
   --navbar-border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   --footer-border-top: none;
@@ -56,17 +57,18 @@ html, body {
 }
 
 html[data-palette="alt"] {
-  --ua-crimson: #BA0C2F;
-  --brand-rgb: 186, 12, 47;
-  --brand-rgb-light: 214, 28, 63;
-  --brand-dark: #8F0924;
-  --brand-deep: #272B2E;
-  --glass-bg: linear-gradient(90deg, rgba(186, 12, 47, 0.97) 0%, rgba(154, 10, 39, 0.96) 66%, rgba(74, 79, 84, 0.96) 100%);
-  --footer-bg: #3D4246;
-  --navbar-border-bottom: 3px solid #888B8D;
-  --footer-border-top: 4px solid #BA0C2F;
-  --card-border: rgba(99, 105, 110, 0.18);
-  --body-link-hover: #8F0924;
+  --ua-crimson: #D50032;
+  --brand-rgb: 213, 0, 50;
+  --brand-rgb-light: 226, 39, 57;
+  --brand-dark: #BA0C2F;
+  --brand-deep: #000000;
+  --glass-bg: rgba(17, 17, 17, 0.96);
+  --mobile-nav-bg: rgba(17, 17, 17, 0.98);
+  --footer-bg: #111111;
+  --navbar-border-bottom: 3px solid #E22739;
+  --footer-border-top: 4px solid #E22739;
+  --card-border: rgba(136, 139, 141, 0.28);
+  --body-link-hover: #9E0A27;
 }
 
 [data-theme="dark"] {
@@ -94,13 +96,13 @@ html[data-palette="alt"] {
 }
 
 html[data-theme="dark"][data-palette="alt"] {
-  --card-heading-text: #ff4d6d;
-  --badge-text: #ff4d6d;
-  --body-link-color: #ff4d6d;
-  --body-link-hover: #ff758f;
-  --card-border: rgba(136, 139, 141, 0.24);
-  --footer-bg: #262A2D;
-  --brand-deep: #181A1C;
+  --card-heading-text: #ff4d5e;
+  --badge-text: #ff4d5e;
+  --body-link-color: #ff4d5e;
+  --body-link-hover: #ff7584;
+  --card-border: rgba(136, 139, 141, 0.28);
+  --footer-bg: #0c0c0c;
+  --brand-deep: #000000;
 }
 
 /* -------------------------------------
@@ -192,7 +194,7 @@ html[data-theme="dark"][data-palette="alt"] {
 /* Mobile Collapse Styling */
 @media (max-width: 767px) {
   .navbar-collapse {
-    background: rgba(var(--brand-rgb), 0.98);
+    background: var(--mobile-nav-bg);
     border-radius: 12px;
     padding: 1rem;
     box-shadow: 0 12px 35px rgba(0,0,0,0.2);

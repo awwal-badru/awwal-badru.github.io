@@ -166,6 +166,10 @@
           el.textContent = payload.piRole;
         } else if (slot === 'team-pi-role' && payload.teamPiRole) {
           el.textContent = payload.teamPiRole;
+        } else if (slot === 'pi-edu-first' && payload.eduFirst) {
+          el.textContent = payload.eduFirst;
+        } else if (slot === 'pi-edu-short-first' && payload.eduShortFirst) {
+          el.textContent = payload.eduShortFirst;
         } else if (slot === 'footer-copy-name' && payload.footerTitle) {
           el.textContent = payload.footerTitle;
         } else if (slot === 'office-location' && Array.isArray(payload.officeLines)) {

@@ -25,7 +25,7 @@ permalink: /about/
 
   <ul style="overflow: hidden">
     {% for education in member.education %}
-      <li>{{ education | replace: "-","&#8211;" }}</li>
+      <li{% if forloop.first %} data-preview-slot="pi-edu-first"{% endif %}>{{ education | replace: "-","&#8211;" }}</li>
     {% endfor %}
   </ul>
 

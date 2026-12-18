@@ -15,19 +15,6 @@ permalink: /team/members/
   </a>
 </div>
 
-<div class="lab-hero-card" markdown="0">
-  <span class="lab-acronym-pill"><i class="fa fa-users"></i> ASPECT-AI Lab People</span>
-  <h1 class="lab-hero-title">Current Students &amp; Lab Alumni</h1>
-  <div class="lab-hero-subtitle">Adaptive Software &amp; Pedagogical Computing Technologies in AI</div>
-  <p class="lab-hero-desc">
-    Meet the approved undergraduate researchers, mentored student contributors, and graduating alumni of <strong>ASPECT-AI Lab</strong> who design, build, and evaluate adaptive educational software and computing education research tools.
-  </p>
-  <div class="lab-hero-actions">
-    <a href="{{ '/team/#apply-form' | relative_url }}" class="lab-apply-link"><i class="fa fa-pencil-square-o"></i> Apply to Join ASPECT-AI Lab</a>
-    <a href="{{ '/team/' | relative_url }}" class="lab-outline-btn"><i class="fa fa-arrow-left"></i> Back to Research Opportunities</a>
-  </div>
-</div>
-
 ### Current Lab Students
 
 {% assign active_students = site.data.team_members | where_exp: "m", "m.status != 'open'" %}

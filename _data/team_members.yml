@@ -59,3 +59,13 @@
   icon: "fa-cogs"
   email: "lobadru@crimson.ua.edu"
   status: "open"
+
+- name: "Security and Privacy"
+  role: "Undergraduate Researcher (Open Track)"
+  degree: "B.S. Computer Science / Cybersecurity"
+  year: "Sophomore – Senior"
+  project: "Cryptography, Software, Supply Chain & Web Security"
+  info: "Learn and apply cryptography, software security, software supply chain security, and web security to protect educational platforms and learner data."
+  icon: "fa-shield"
+  email: "lobadru@crimson.ua.edu"
+  status: "open"

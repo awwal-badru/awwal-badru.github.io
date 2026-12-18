@@ -98,6 +98,7 @@ permalink: /team/members/
   </a>
 </div>
 
+{% comment %}
 {% if site.data.people and site.data.people.size > 0 %}
 ### Mentored Undergraduate Students &amp; Tracks
 
@@ -121,6 +122,7 @@ permalink: /team/members/
   </ul>
 </div>
 {% endif %}
+{% endcomment %}
 
 ### Lab Alumni
 

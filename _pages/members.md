@@ -126,8 +126,7 @@ permalink: /team/members/
 
 ### Lab Alumni
 
-{% if site.data.alumni and site.data.alumni.size > 0 %}
-<div class="lab-team-grid" markdown="0">
+<div id="lab-alumni-board" class="lab-team-grid" {% unless site.data.alumni and site.data.alumni.size > 0 %}style="display: none;"{% endunless %} markdown="0">
 {% for member in site.data.alumni %}
   <div class="lab-member-card">
     <div>
@@ -143,20 +142,31 @@ permalink: /team/members/
         </div>
       </div>
       <div class="lab-member-badges">
+        <span class="lab-alumni-badge"><i class="fa fa-graduation-cap"></i> Alumni</span>
         {% if member.degree %}<span class="lab-meta-badge">{{ member.degree }}</span>{% endif %}
         {% if member.duration %}<span class="lab-status-badge">{{ member.duration }}</span>{% endif %}
       </div>
-      {% if member.project %}
-        <div class="lab-member-project"><i class="fa fa-folder-open-o mr-1"></i> {{ member.project }}</div>
+      {% if member.placement or member.info %}
+        <div class="lab-placement-box">
+          <span class="lab-placement-title"><i class="fa fa-briefcase mr-1"></i> Next Destination</span>
+          {{ member.placement | default: member.info }}
+        </div>
       {% endif %}
-      {% if member.info %}
-        <p class="lab-member-desc">{{ member.info }}</p>
-      {% endif %}
+      <div class="lab-student-details">
+        {% if member.department %}
+          <div class="lab-detail-line"><span class="lab-detail-label">Department:</span> {{ member.department }}</div>
+        {% endif %}
+        {% if member.interests %}
+          <div class="lab-detail-line"><span class="lab-detail-label">Area of Interest:</span> {{ member.interests }}</div>
+        {% endif %}
+        {% if member.project %}
+          <div class="lab-detail-line"><span class="lab-detail-label">Lab Project:</span> {{ member.project }}</div>
+        {% endif %}
+      </div>
     </div>
-    {% if member.email or member.linkedin or member.github %}
+    {% if member.linkedin or member.github %}
     <div class="lab-member-footer">
       <div class="lab-social-row" style="margin-bottom: 0;">
-        {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank" title="Email"><i class="fa fa-envelope-square"></i></a>{% endif %}
         {% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank" title="LinkedIn"><i class="fa fa-linkedin-square"></i></a>{% endif %}
         {% if member.github %}<a href="{{ member.github }}" target="_blank" title="GitHub"><i class="fa fa-github-square"></i></a>{% endif %}
       </div>
@@ -165,13 +175,12 @@ permalink: /team/members/
   </div>
 {% endfor %}
 </div>
-{% else %}
-<div class="lab-empty-card" markdown="0">
+
+<div id="alumni-empty-state" class="lab-empty-card" {% if site.data.alumni and site.data.alumni.size > 0 %}style="display: none;"{% endif %} markdown="0">
   <p class="lab-member-desc" style="margin-bottom: 0;">
     <strong>ASPECT-AI Lab</strong> is actively building its undergraduate research cohort. Graduating undergraduate researchers and their placements in graduate programs and software engineering roles will be featured here.
   </p>
 </div>
-{% endif %}
 
 <script>
   const MEMBERS_SHEET_ENDPOINT = "{{ site.aspect_ai_form_endpoint | strip }}";
@@ -265,13 +274,101 @@ permalink: /team/members/
     return card;
   }
 
+  function buildAlumniCard(alum) {
+    const card = document.createElement('div');
+    card.className = 'lab-member-card';
+
+    const top = document.createElement('div');
+
+    const header = document.createElement('div');
+    header.className = 'lab-member-header';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'lab-avatar-placeholder';
+    const icon = document.createElement('i');
+    icon.className = 'fa fa-graduation-cap';
+    avatar.appendChild(icon);
+
+    const meta = document.createElement('div');
+    meta.className = 'lab-member-meta';
+
+    const nameEl = document.createElement('h4');
+    nameEl.className = 'lab-member-name';
+    nameEl.textContent = alum.full_name || 'Lab Alumni';
+
+    const roleEl = document.createElement('div');
+    roleEl.className = 'lab-member-role';
+    roleEl.textContent = 'Undergraduate Alumni';
+
+    meta.appendChild(nameEl);
+    meta.appendChild(roleEl);
+    header.appendChild(avatar);
+    header.appendChild(meta);
+
+    const badges = document.createElement('div');
+    badges.className = 'lab-member-badges';
+
+    const alumniBadge = document.createElement('span');
+    alumniBadge.className = 'lab-alumni-badge';
+    const capIcon = document.createElement('i');
+    capIcon.className = 'fa fa-graduation-cap';
+    capIcon.style.marginRight = '0.25rem';
+    alumniBadge.appendChild(capIcon);
+    alumniBadge.appendChild(document.createTextNode(alum.status_label || 'Alumni'));
+    badges.appendChild(alumniBadge);
+
+    if (alum.level) {
+      const levelBadge = document.createElement('span');
+      levelBadge.className = 'lab-meta-badge';
+      levelBadge.textContent = alum.level;
+      badges.appendChild(levelBadge);
+    }
+
+    top.appendChild(header);
+    top.appendChild(badges);
+
+    if (alum.placement) {
+      const placementBox = document.createElement('div');
+      placementBox.className = 'lab-placement-box';
+
+      const pTitle = document.createElement('span');
+      pTitle.className = 'lab-placement-title';
+      const briefIcon = document.createElement('i');
+      briefIcon.className = 'fa fa-briefcase';
+      briefIcon.style.marginRight = '0.3rem';
+      pTitle.appendChild(briefIcon);
+      pTitle.appendChild(document.createTextNode('Next Destination'));
+
+      placementBox.appendChild(pTitle);
+      placementBox.appendChild(document.createTextNode(alum.placement));
+      top.appendChild(placementBox);
+    }
+
+    const details = document.createElement('div');
+    details.className = 'lab-student-details';
+
+    const deptLine = createDetailLine('Department', alum.department);
+    const interestLine = createDetailLine('Area of Interest', alum.roles);
+    const projectLine = createDetailLine('Lab Project', alum.project);
+
+    if (deptLine) details.appendChild(deptLine);
+    if (interestLine) details.appendChild(interestLine);
+    if (projectLine) details.appendChild(projectLine);
+
+    top.appendChild(details);
+    card.appendChild(top);
+    return card;
+  }
+
   document.addEventListener('DOMContentLoaded', async function() {
     if (!MEMBERS_SHEET_ENDPOINT) return;
 
     const board = document.getElementById('current-students-board');
     const emptyState = document.getElementById('students-empty-state');
+    const alumniBoard = document.getElementById('lab-alumni-board');
+    const alumniEmptyState = document.getElementById('alumni-empty-state');
     const loadingEl = document.getElementById('lab-board-loading');
-    if (!board) return;
+    if (!board && !alumniBoard) return;
 
     if (loadingEl) loadingEl.style.display = 'flex';
 
@@ -284,14 +381,26 @@ permalink: /team/members/
       if (!res.ok) return;
 
       const data = await res.json();
-      if (data && data.ok && Array.isArray(data.students) && data.students.length > 0) {
-        data.students.forEach(function(student) {
-          if (student && student.full_name) {
-            board.appendChild(buildApprovedStudentCard(student));
-          }
-        });
-        board.style.display = 'grid';
-        if (emptyState) emptyState.style.display = 'none';
+      if (data && data.ok) {
+        if (board && Array.isArray(data.students) && data.students.length > 0) {
+          data.students.forEach(function(student) {
+            if (student && student.full_name) {
+              board.appendChild(buildApprovedStudentCard(student));
+            }
+          });
+          board.style.display = 'grid';
+          if (emptyState) emptyState.style.display = 'none';
+        }
+
+        if (alumniBoard && Array.isArray(data.alumni) && data.alumni.length > 0) {
+          data.alumni.forEach(function(alum) {
+            if (alum && alum.full_name) {
+              alumniBoard.appendChild(buildAlumniCard(alum));
+            }
+          });
+          alumniBoard.style.display = 'grid';
+          if (alumniEmptyState) alumniEmptyState.style.display = 'none';
+        }
       }
     } catch (err) {
       // Keep static fallback cleanly on network error

@@ -2,17 +2,19 @@
 # ASPECT-AI Lab — Undergraduate Alumni (_data/alumni.yml)
 # Adaptive Software & Pedagogical Computing Technologies in AI
 # ==============================================================================
-# When undergraduate researchers graduate or transition from the lab, uncomment
-# and fill in an entry below to showcase them on /team/:
+# Note: Students marked "Graduate" or "Alumni" in your Google Sheet automatically
+# appear on /team/members/#lab-alumni with their Alumni Placement.
+# You can also manually add alumni entries below by uncommenting this template:
 #
 # - name: "Alumni Full Name"
 #   role: "Undergraduate Researcher"
+#   department: "Mathematics & Computer Science"
 #   degree: "B.S. Computer Science"
 #   duration: "In ASPECT-AI Lab: 2026–2027"
-#   project: "ALP Telemetry & Analytics Dashboard"
-#   info: "Now Software Engineer at Company / Graduate Student at University"
+#   interests: "Software Engineering, Learning Analytics"
+#   project: "Adaptive Learning Dashboard"
+#   placement: "Software Engineer at Company / Ph.D. in CS, University"
 #   photo: "alumni_photo.jpg"    # Place image in /images/ (optional; icon shown if omitted)
-#   email: "alumni@example.com"
 #   linkedin: "https://www.linkedin.com/in/username"
 #   github: "https://github.com/username"
 # ==============================================================================

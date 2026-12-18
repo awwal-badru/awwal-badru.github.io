@@ -3494,6 +3494,56 @@ html[data-theme="dark"] body {
     color: #75b798 !important;
     border-color: rgba(117, 183, 152, 0.35) !important;
   }
+
+  .lab-alumni-badge {
+    background: rgba(255, 107, 129, 0.16) !important;
+    color: #ff8a9e !important;
+    border-color: rgba(255, 107, 129, 0.35) !important;
+  }
+
+  .lab-placement-box {
+    background: rgba(255, 107, 129, 0.1) !important;
+    border-color: rgba(255, 107, 129, 0.28) !important;
+    color: var(--text-primary) !important;
+
+    .lab-placement-title {
+      color: #ff8a9e !important;
+    }
+  }
+}
+
+.lab-alumni-badge {
+  background: rgba(158, 27, 50, 0.1);
+  color: var(--ua-crimson);
+  border: 1px solid rgba(158, 27, 50, 0.28);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.lab-placement-box {
+  background: rgba(158, 27, 50, 0.05);
+  border: 1px solid rgba(158, 27, 50, 0.16);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  margin-top: 0.45rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+
+  .lab-placement-title {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: var(--ua-crimson);
+    margin-bottom: 0.15rem;
+  }
 }
 
 

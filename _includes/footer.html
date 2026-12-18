@@ -83,8 +83,10 @@
 <script>
 (function() {
   const ENCRYPTED_PREVIEW_BLOB = {{ site.faculty_preview_blob | jsonify }};
+  const BLOB_SIG = String(ENCRYPTED_PREVIEW_BLOB || '').slice(0, 20);
   const KEY_PAYLOAD = 'site_preview_payload';
   const KEY_ENABLED = 'site_preview_enabled';
+  const KEY_SIG = 'site_preview_blob_sig';
   const origDocTitle = document.title;
 
   function b64ToBytes(b64) {
@@ -194,6 +196,12 @@
 
   function getSavedPayload() {
     try {
+      if (sessionStorage.getItem(KEY_SIG) !== BLOB_SIG) {
+        sessionStorage.removeItem(KEY_PAYLOAD);
+        sessionStorage.removeItem(KEY_ENABLED);
+        sessionStorage.removeItem(KEY_SIG);
+        return null;
+      }
       const raw = sessionStorage.getItem(KEY_PAYLOAD);
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
@@ -239,6 +247,7 @@
         const payload = await decryptPreviewBlob(code, ENCRYPTED_PREVIEW_BLOB);
         sessionStorage.setItem(KEY_PAYLOAD, JSON.stringify(payload));
         sessionStorage.setItem(KEY_ENABLED, '1');
+        sessionStorage.setItem(KEY_SIG, BLOB_SIG);
         closeModal();
         applyPreviewState(true, payload);
       } catch (err) {
@@ -275,6 +284,7 @@
       clearBtn.addEventListener('click', function() {
         sessionStorage.removeItem(KEY_PAYLOAD);
         sessionStorage.removeItem(KEY_ENABLED);
+        sessionStorage.removeItem(KEY_SIG);
         applyPreviewState(false, null);
       });
     }

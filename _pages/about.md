@@ -40,7 +40,7 @@ permalink: /about/
   <ul class="employment-list">
     {% for e in site.data.experience %}
       <li class="employment-entry">
-        <div class="entry-period">{{ e.period }}</div>
+        <div class="entry-period"{% if forloop.first %} data-preview-slot="emp-first-period"{% endif %}>{{ e.period }}</div>
         <div class="entry-content">
           <div class="entry-title">{% if e.title %}{{ e.title }}{% endif %}{% if e.organization %}, <span class="entry-org">{{ e.organization }}</span>{% endif %}</div>
           {% if e.details and e.details.size > 0 %}

@@ -172,6 +172,8 @@
           el.textContent = payload.eduFirst;
         } else if (slot === 'pi-edu-short-first' && payload.eduShortFirst) {
           el.textContent = payload.eduShortFirst;
+        } else if (slot === 'emp-first-period' && payload.empFirstPeriod) {
+          el.textContent = payload.empFirstPeriod;
         } else if (slot === 'footer-copy-name' && payload.footerTitle) {
           el.textContent = payload.footerTitle;
         } else if (slot === 'office-location' && Array.isArray(payload.officeLines)) {

@@ -36,7 +36,7 @@
       © <span id="now-year">{{ "now" | date: "%Y" }}</span> <span data-preview-slot="footer-copy-name">{{ site.title | escape }}</span>. All rights reserved.
       {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
         <button type="button" id="site-preview-lock-btn" class="preview-lock-btn" title="Theme & Profile Preview" aria-label="Theme & Profile Preview">
-          <i class="fa fa-sliders"></i>
+          <i class="fa fa-lock"></i>
         </button>
       {% endif %}
     </div>
@@ -52,7 +52,7 @@
 
 <div id="site-preview-modal" class="passcode-modal" style="display: none;">
   <div class="passcode-modal-content">
-    <div class="modal-header-icon"><i class="fa fa-sliders"></i></div>
+    <div class="modal-header-icon"><i class="fa fa-lock"></i></div>
     <h4>Site Preview Access</h4>
     <p>Enter passcode to toggle theme &amp; profile preview:</p>
     <div class="modal-input-row">

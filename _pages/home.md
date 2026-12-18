@@ -5,6 +5,8 @@ sitemap: false
 permalink: /
 ---
 
+<div data-preview-slot="home-welcome" markdown="1">
+
 ### Welcome
 
 My research focuses on developing and evaluating personalized, adaptive delivery systems for supplementary learning materials to support diverse student knowledge levels and preferences in Software Engineering Education, a method termed the real time data-driven Adaptive Learning Platform.
@@ -16,6 +18,8 @@ My research focuses on developing and evaluating personalized, adaptive delivery
 - Integrate with software engineering curricula and tooling to measure real learning outcomes.
 
 This work brings together machine learning, human–computer interaction, and education research to create equitable, data‑driven learning experiences that improve retention, confidence, and performance in software engineering courses.
+
+</div>
 
 <div class="platform-walkthrough-section mt-4 mb-5" markdown="0">
   <div id="platformCarousel" class="carousel slide modern-carousel" data-bs-ride="carousel" data-bs-interval="15000">

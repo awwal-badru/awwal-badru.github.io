@@ -180,6 +180,53 @@
             if (i > 0) el.appendChild(document.createElement('br'));
             el.appendChild(document.createTextNode(String(line)));
           });
+        } else if (slot === 'home-welcome' && payload.homeWelcome) {
+          const hw = payload.homeWelcome;
+          el.textContent = '';
+          if (hw.heading) {
+            const h3 = document.createElement('h3');
+            h3.textContent = hw.heading;
+            el.appendChild(h3);
+          }
+          if (hw.intro) {
+            const pIntro = document.createElement('p');
+            pIntro.textContent = hw.intro;
+            el.appendChild(pIntro);
+          }
+          if (hw.focusHeading) {
+            const h4Focus = document.createElement('h4');
+            h4Focus.textContent = hw.focusHeading;
+            el.appendChild(h4Focus);
+          }
+          if (Array.isArray(hw.focusBullets) && hw.focusBullets.length) {
+            const ul = document.createElement('ul');
+            hw.focusBullets.forEach(function(b) {
+              const li = document.createElement('li');
+              li.textContent = b;
+              ul.appendChild(li);
+            });
+            el.appendChild(ul);
+          }
+          if (hw.interestsHeading && Array.isArray(hw.interests) && hw.interests.length) {
+            const h4Int = document.createElement('h4');
+            h4Int.textContent = hw.interestsHeading;
+            el.appendChild(h4Int);
+            const tagsWrap = document.createElement('div');
+            tagsWrap.className = 'lab-pillar-tags';
+            tagsWrap.style.marginBottom = '1rem';
+            hw.interests.forEach(function(item) {
+              const span = document.createElement('span');
+              span.className = 'lab-pillar-tag';
+              span.textContent = item;
+              tagsWrap.appendChild(span);
+            });
+            el.appendChild(tagsWrap);
+          }
+          if (hw.closing) {
+            const pClosing = document.createElement('p');
+            pClosing.textContent = hw.closing;
+            el.appendChild(pClosing);
+          }
         }
       });
     } else {

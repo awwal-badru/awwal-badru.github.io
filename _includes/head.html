@@ -11,6 +11,11 @@
       } else {
         document.documentElement.setAttribute('data-theme', 'light');
       }
+      try {
+        if (sessionStorage.getItem('site_preview_enabled') === '1' && sessionStorage.getItem('site_preview_payload')) {
+          document.documentElement.setAttribute('data-palette', 'alt');
+        }
+      } catch (e) {}
     })();
   </script>
 

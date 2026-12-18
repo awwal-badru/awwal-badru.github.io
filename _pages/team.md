@@ -43,8 +43,8 @@ permalink: /team/
 <div class="lab-pi-card" markdown="0">
   <img src="{{ site.url }}{{ site.baseurl }}/images/{{ member.photo }}" alt="{{ member.name }}" class="lab-pi-avatar" />
   <div class="lab-pi-body">
-    <h4 class="lab-pi-name">{{ member.name }}</h4>
-    <div class="lab-pi-role">Lab Director &bull; {{ member.info }}</div>
+    <h4 class="lab-pi-name" data-preview-slot="pi-name">{{ member.name }}</h4>
+    <div class="lab-pi-role" data-preview-slot="team-pi-role">Lab Director &bull; {{ member.info }}</div>
     <div class="lab-social-row">
       {% if member.website %}<a href="{{ member.website }}" target="_blank" title="Website"><i class="fa fa-home"></i></a>{% endif %}
       {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank" title="Email"><i class="fa fa-envelope-square"></i></a>{% endif %}

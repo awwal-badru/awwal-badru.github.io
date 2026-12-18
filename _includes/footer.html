@@ -4,7 +4,7 @@
       <!-- Contact & Office -->
       <div class="col-12 col-md-5 mb-5 mb-md-0 text-md-left">
         <h5 class="footer-heading">Office Address</h5>
-        <div class="footer-body mb-4">
+        <div class="footer-body mb-4" data-preview-slot="office-location">
           {{ site.location }}
         </div>
 
@@ -33,10 +33,39 @@
     <div class="footer-divider"></div>
     
     <div class="footer-copy">
-      © <span id="now-year">{{ "now" | date: "%Y" }}</span> {{ site.title | escape }}. All rights reserved.
+      © <span id="now-year">{{ "now" | date: "%Y" }}</span> <span data-preview-slot="footer-copy-name">{{ site.title | escape }}</span>. All rights reserved.
+      {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
+        <button type="button" id="site-preview-lock-btn" class="preview-lock-btn" title="Theme & Profile Preview" aria-label="Theme & Profile Preview">
+          <i class="fa fa-sliders"></i>
+        </button>
+      {% endif %}
     </div>
   </div>
 </footer>
+
+{% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
+<div id="site-preview-dock" class="preview-dock" style="display: none;">
+  <span id="site-preview-dock-label">Preview</span>
+  <button type="button" id="site-preview-toggle-btn" class="preview-dock-toggle">ON</button>
+  <button type="button" id="site-preview-lock-clear-btn" class="preview-dock-lock" title="Lock & Clear Preview"><i class="fa fa-lock"></i></button>
+</div>
+
+<div id="site-preview-modal" class="passcode-modal" style="display: none;">
+  <div class="passcode-modal-content">
+    <div class="modal-header-icon"><i class="fa fa-sliders"></i></div>
+    <h4>Site Preview Access</h4>
+    <p>Enter passcode to toggle theme &amp; profile preview:</p>
+    <div class="modal-input-row">
+      <input type="password" id="site-preview-passcode-input" class="modal-input" placeholder="Passcode" maxlength="32" />
+      <button type="button" id="site-preview-unlock-btn" class="modal-unlock-btn">Unlock</button>
+    </div>
+    <div id="site-preview-error" class="modal-error-msg" style="display: none;">
+      <i class="fa fa-exclamation-circle"></i> Incorrect passcode. Try again.
+    </div>
+    <button type="button" id="site-preview-cancel-btn" class="modal-close-btn">Cancel</button>
+  </div>
+</div>
+{% endif %}
 
 <!-- jQuery is absolutely required for Bootstrap 4 interactive components -->
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
@@ -49,3 +78,217 @@
     if (el) el.textContent = new Date().getFullYear();
   })();
 </script>
+
+{% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
+<script>
+(function() {
+  const ENCRYPTED_PREVIEW_BLOB = {{ site.faculty_preview_blob | jsonify }};
+  const KEY_PAYLOAD = 'site_preview_payload';
+  const KEY_ENABLED = 'site_preview_enabled';
+  const origDocTitle = document.title;
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function decryptPreviewBlob(passcode, blobStr) {
+    const parts = String(blobStr || '').split('.');
+    if (parts.length !== 3) throw new Error('Invalid preview payload');
+    const salt = b64ToBytes(parts[0]);
+    const iv = b64ToBytes(parts[1]);
+    const cipher = b64ToBytes(parts[2]);
+
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(passcode),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' },
+      keyMaterial,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, aesKey, cipher);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+
+  function snapshotOriginalSlots() {
+    document.querySelectorAll('[data-preview-slot]').forEach(function(el) {
+      if (el.dataset.origHtml === undefined) {
+        el.dataset.origHtml = el.innerHTML;
+      }
+      if (el.dataset.origDisplay === undefined) {
+        el.dataset.origDisplay = el.style.display || '';
+      }
+    });
+  }
+
+  function applyPreviewState(enabled, payload) {
+    snapshotOriginalSlots();
+    const dock = document.getElementById('site-preview-dock');
+    const toggleBtn = document.getElementById('site-preview-toggle-btn');
+
+    if (payload) {
+      if (dock) dock.style.display = 'inline-flex';
+      if (toggleBtn) {
+        toggleBtn.textContent = enabled ? 'ON' : 'OFF';
+        toggleBtn.classList.toggle('is-off', !enabled);
+      }
+    } else if (dock) {
+      dock.style.display = 'none';
+    }
+
+    if (enabled && payload) {
+      document.documentElement.setAttribute('data-palette', 'alt');
+      if (payload.docTitlePrefix) {
+        const idx = origDocTitle.indexOf(' - ');
+        document.title = idx !== -1
+          ? origDocTitle.slice(0, idx + 3) + payload.docTitlePrefix
+          : payload.docTitlePrefix;
+      }
+      document.querySelectorAll('[data-preview-slot]').forEach(function(el) {
+        const slot = el.getAttribute('data-preview-slot');
+        if (slot === 'brand-title' && payload.brandTitle) {
+          el.textContent = payload.brandTitle;
+        } else if (slot === 'pi-name' && payload.piName) {
+          el.textContent = payload.piName;
+        } else if (slot === 'pi-subtitle' && payload.piRole) {
+          el.textContent = payload.piRole;
+          el.style.display = 'block';
+        } else if (slot === 'pi-role' && payload.piRole) {
+          el.textContent = payload.piRole;
+        } else if (slot === 'team-pi-role' && payload.teamPiRole) {
+          el.textContent = payload.teamPiRole;
+        } else if (slot === 'footer-copy-name' && payload.footerTitle) {
+          el.textContent = payload.footerTitle;
+        } else if (slot === 'office-location' && Array.isArray(payload.officeLines)) {
+          el.textContent = '';
+          payload.officeLines.forEach(function(line, i) {
+            if (i > 0) el.appendChild(document.createElement('br'));
+            el.appendChild(document.createTextNode(String(line)));
+          });
+        }
+      });
+    } else {
+      document.documentElement.removeAttribute('data-palette');
+      document.title = origDocTitle;
+      document.querySelectorAll('[data-preview-slot]').forEach(function(el) {
+        if (el.dataset.origHtml !== undefined) {
+          el.innerHTML = el.dataset.origHtml;
+        }
+        el.style.display = el.dataset.origDisplay || '';
+      });
+    }
+  }
+
+  function getSavedPayload() {
+    try {
+      const raw = sessionStorage.getItem(KEY_PAYLOAD);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const lockBtn = document.getElementById('site-preview-lock-btn');
+    const modal = document.getElementById('site-preview-modal');
+    const passInput = document.getElementById('site-preview-passcode-input');
+    const unlockBtn = document.getElementById('site-preview-unlock-btn');
+    const cancelBtn = document.getElementById('site-preview-cancel-btn');
+    const errEl = document.getElementById('site-preview-error');
+    const toggleBtn = document.getElementById('site-preview-toggle-btn');
+    const clearBtn = document.getElementById('site-preview-lock-clear-btn');
+
+    const savedPayload = getSavedPayload();
+    const isEnabled = sessionStorage.getItem(KEY_ENABLED) === '1';
+    if (savedPayload) {
+      applyPreviewState(isEnabled, savedPayload);
+    }
+
+    function openModal() {
+      if (!modal) return;
+      modal.style.display = 'flex';
+      if (errEl) errEl.style.display = 'none';
+      if (passInput) {
+        passInput.value = '';
+        setTimeout(function() { passInput.focus(); }, 60);
+      }
+    }
+
+    function closeModal() {
+      if (modal) modal.style.display = 'none';
+    }
+
+    async function tryUnlock() {
+      if (!passInput) return;
+      const code = passInput.value.trim();
+      if (!code) return;
+      try {
+        const payload = await decryptPreviewBlob(code, ENCRYPTED_PREVIEW_BLOB);
+        sessionStorage.setItem(KEY_PAYLOAD, JSON.stringify(payload));
+        sessionStorage.setItem(KEY_ENABLED, '1');
+        closeModal();
+        applyPreviewState(true, payload);
+      } catch (err) {
+        if (errEl) errEl.style.display = 'block';
+        passInput.value = '';
+        passInput.focus();
+      }
+    }
+
+    if (lockBtn) {
+      lockBtn.addEventListener('click', function() {
+        const current = getSavedPayload();
+        if (current) {
+          const next = sessionStorage.getItem(KEY_ENABLED) !== '1';
+          sessionStorage.setItem(KEY_ENABLED, next ? '1' : '0');
+          applyPreviewState(next, current);
+        } else {
+          openModal();
+        }
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function() {
+        const current = getSavedPayload();
+        if (!current) { openModal(); return; }
+        const next = sessionStorage.getItem(KEY_ENABLED) !== '1';
+        sessionStorage.setItem(KEY_ENABLED, next ? '1' : '0');
+        applyPreviewState(next, current);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function() {
+        sessionStorage.removeItem(KEY_PAYLOAD);
+        sessionStorage.removeItem(KEY_ENABLED);
+        applyPreviewState(false, null);
+      });
+    }
+
+    if (unlockBtn) unlockBtn.addEventListener('click', tryUnlock);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (passInput) {
+      passInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
+        if (e.key === 'Escape') { closeModal(); }
+      });
+    }
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+  });
+})();
+</script>
+{% endif %}

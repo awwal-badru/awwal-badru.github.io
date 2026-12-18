@@ -49,9 +49,11 @@ jobs:
         run: |
           printf 'aspect_ai_form_endpoint: "%s"\n' "$ASPECT_AI_FORM_ENDPOINT" > _config.secret.yml
           printf 'aspect_ai_contact_email: "%s"\n' "$ASPECT_AI_CONTACT_EMAIL" >> _config.secret.yml
+          printf 'faculty_preview_blob: "%s"\n' "$FACULTY_PREVIEW_BLOB" >> _config.secret.yml
         env:
           ASPECT_AI_FORM_ENDPOINT: ${{ secrets.ASPECT_AI_FORM_ENDPOINT }}
           ASPECT_AI_CONTACT_EMAIL: ${{ secrets.ASPECT_AI_CONTACT_EMAIL }}
+          FACULTY_PREVIEW_BLOB: ${{ secrets.FACULTY_PREVIEW_BLOB }}
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: |

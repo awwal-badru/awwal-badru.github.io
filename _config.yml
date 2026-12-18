@@ -26,6 +26,7 @@ contact: >
 # Keep sensitive endpoints empty in source control; configure via GitHub Repository/Environment Secrets.
 aspect_ai_form_endpoint: ""
 aspect_ai_contact_email: ""
+faculty_preview_blob: ""
 
 # Pages shown in navbar
 nav_pages:

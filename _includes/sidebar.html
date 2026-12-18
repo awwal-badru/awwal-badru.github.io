@@ -5,7 +5,8 @@
      <a href="{{site.url}}{{site.baseurl}}/about">
        <img src="{{site.url}}{{site.baseurl}}/images/{{ member.photo }}" class="profile-img" alt="Profile Photo"/>
      </a>
-     <h4 class="profile-name">{{ member.name }}</h4>
+     <h4 class="profile-name" data-preview-slot="pi-name">{{ member.name }}</h4>
+     <div class="profile-preview-subtitle" data-preview-slot="pi-subtitle" style="display: none;"></div>
      <div class="profile-socials">
        {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank"><i class="fa fa-envelope-square"></i></a>{% endif %}
        {% if member.cv %} <a href="{{ member.cv | relative_url }}" target="_blank"><i class="ai ai-cv-square"></i></a>{% endif %}

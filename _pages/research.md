@@ -1,12 +1,11 @@
 ---
 title: "Research"
 layout: gridlay
-wide: true
 sitemap: false
 permalink: /research/
 ---
 
-<div data-preview-slot="research-vision" markdown="1">
+<div class="about-section jumbotron" data-preview-slot="research-vision" markdown="1">
 
 ### Overview & Research Vision
 
@@ -16,6 +15,8 @@ My overarching goal is to design, deploy, and evaluate human-centered learning s
 
 </div>
 
+<div class="about-section jumbotron" markdown="1">
+
 ### Interdisciplinary Methodology
 
 My work bridges **empirical software engineering**, **applied artificial intelligence**, and **human-centered computing**. Grounded in computing education research (CER), I employ rigorous mixed methods:
@@ -24,12 +25,20 @@ My work bridges **empirical software engineering**, **applied artificial intelli
 - **Behavioral & Interaction Analytics:** Analyzing how students navigate digital materials, where misconceptions arise, and how pacing affects outcomes.
 - **Surveys & Qualitative Inquiries:** Capturing student perceptions, self-reported learning preferences, cognitive load, and preference dynamics.
 
+</div>
+
+<div class="about-section jumbotron" markdown="1">
+
 ### Core Systems & Pedagogical Platforms
 
 A central component of my research is translating empirical insights into practical, instructor-friendly software tools:
 
 - **ALP (Adaptive Learning Platform):** A lightweight adaptive platform that uses **contextual Thompson sampling** to personalize explanation selection in real time. Rather than relying on black-box generative models that risk hallucinations and algorithmic bias, ALP curates from vetted, high-quality material pools using live student feedback to match individual preferences, prior knowledge, and topic difficulty.
 - **GenAI Pedagogical Analyzer:** An automated evaluation tool that evaluates learning materials across essential educational dimensions, including clarity, cognitive load, prerequisite alignment, and conceptual coherence. This system provides actionable diagnostics to help instructors refine materials and guide students more effectively.
+
+</div>
+
+<div class="about-section jumbotron" markdown="1">
 
 ### Student Research Integration & Mentorship
 
@@ -39,6 +48,8 @@ I view research as a natural extension of computing education. My projects provi
 - **Algorithmic Evaluation:** Benchmarking recommendation and bandit algorithms with simulated and real classroom telemetry.
 - **User Studies & Empirical Evaluation:** Involving students in protocol design, IRB preparation, data collection, usability testing, and qualitative analysis.
 - **Applied System Development:** Mentoring student researchers in full-stack engineering, cloud architecture, software engineering best practices, and open-source software development.
+
+</div>
 
 {% comment %}
 ### 10-Year Strategic Research & Student Mentorship Roadmap

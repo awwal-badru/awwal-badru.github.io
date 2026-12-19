@@ -1,7 +1,6 @@
 ---
 title: "Current Students & Alumni | ASPECT-AI Lab"
 layout: gridlay
-wide: true
 sitemap: false
 permalink: /team/members/
 ---

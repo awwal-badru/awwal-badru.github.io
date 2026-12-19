@@ -1,7 +1,6 @@
 ---
 title: "ASPECT-AI Lab"
 layout: gridlay
-wide: true
 sitemap: false
 permalink: /team/
 ---
@@ -66,54 +65,27 @@ permalink: /team/
 ### Where Students Can Participate: Research Roles
 
 {% if site.data.team_members and site.data.team_members.size > 0 %}
-<div class="lab-team-grid" markdown="0">
+<div class="lab-role-grid" markdown="0">
 {% for member in site.data.team_members %}
-  <div class="lab-member-card">
-    <div>
-      <div class="lab-member-header">
-        {% if member.photo %}
-          <img src="{{ site.url }}{{ site.baseurl }}/images/{{ member.photo }}" alt="{{ member.name }}" class="lab-member-avatar" />
-        {% else %}
-          <div class="lab-avatar-placeholder"><i class="fa {{ member.icon | default: 'fa-graduation-cap' }}"></i></div>
-        {% endif %}
-        <div class="lab-member-meta">
-          <h4 class="lab-member-name">{{ member.name }}</h4>
-          <div class="lab-member-role">{{ member.role | default: "Undergraduate Researcher" }}</div>
+  <div class="lab-role-card">
+    <div class="lab-role-card-body">
+      <div class="lab-role-head">
+        <div class="lab-role-icon"><i class="fa {{ member.icon | default: 'fa-graduation-cap' }}" aria-hidden="true"></i></div>
+        <div class="lab-role-titles">
+          <h4 class="lab-role-name">{{ member.name }}</h4>
+          {% if member.project %}<div class="lab-role-focus">{{ member.project }}</div>{% endif %}
         </div>
       </div>
-
-      <div class="lab-member-badges">
-        {% if member.status == "open" %}
-          <span class="lab-status-badge">Open Role</span>
-        {% elsif member.status %}
-          <span class="lab-status-badge">{{ member.status }}</span>
-        {% endif %}
-        {% if member.degree %}<span class="lab-meta-badge">{{ member.degree }}</span>{% endif %}
-        {% if member.year %}<span class="lab-meta-badge">{{ member.year }}</span>{% endif %}
-      </div>
-
-      {% if member.project %}
-        <div class="lab-member-project"><i class="fa fa-folder-open-o mr-1"></i> Focus: {{ member.project }}</div>
-      {% endif %}
-      {% if member.info %}
-        <p class="lab-member-desc">{{ member.info }}</p>
-      {% endif %}
+      {% if member.info %}<p class="lab-role-desc">{{ member.info }}</p>{% endif %}
     </div>
-
-    <div class="lab-member-footer">
-      <div class="lab-social-row" style="margin-bottom: 0;">
-        {% if member.website %}<a href="{{ member.website }}" target="_blank" title="Website"><i class="fa fa-home"></i></a>{% endif %}
-        {% if member.github %}<a href="{{ member.github }}" target="_blank" title="GitHub"><i class="fa fa-github-square"></i></a>{% endif %}
-        {% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank" title="LinkedIn"><i class="fa fa-linkedin-square"></i></a>{% endif %}
-        {% if member.scholar %}<a href="{{ member.scholar }}" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar-square"></i></a>{% endif %}
-        {% if member.email and member.status != "open" %}<a href="mailto:{{ member.email }}" target="_blank" title="Email"><i class="fa fa-envelope-square"></i></a>{% endif %}
-      </div>
-      {% if member.status == "open" %}
-        <button type="button" class="lab-apply-link" style="border: none; cursor: pointer;" onclick="selectLabRole('{{ member.name | escape }}')">
-          <i class="fa fa-pencil-square-o"></i> Select Role &amp; Apply
-        </button>
-      {% endif %}
+    {% if member.status == "open" %}
+    <div class="lab-role-footer">
+      <span class="lab-role-meta">{{ member.year | default: "All Levels" }}</span>
+      <button type="button" class="lab-apply-compact-btn" onclick="selectLabRole('{{ member.name | escape }}')">
+        Select &amp; Apply &rarr;
+      </button>
     </div>
+    {% endif %}
   </div>
 {% endfor %}
 </div>
@@ -132,13 +104,13 @@ permalink: /team/
       </div>
       <h4 class="lab-project-title">{{ proj.title }}</h4>
       <p class="lab-project-desc">{{ proj.description }}</p>
-      {% if proj.skills %}
-        <div class="lab-project-skills"><i class="fa fa-wrench mr-1"></i> Skills: {{ proj.skills }}</div>
-      {% endif %}
     </div>
-    <div class="lab-member-footer">
-      <button type="button" class="lab-apply-link" style="border: none; cursor: pointer;" onclick="selectLabProject('{{ proj.title | escape }}')">
-        <i class="fa fa-check-circle-o"></i> Select &amp; Apply
+    <div class="lab-role-footer">
+      {% if proj.skills %}
+        <span class="lab-role-meta" title="{{ proj.skills | escape }}">{{ proj.skills }}</span>
+      {% endif %}
+      <button type="button" class="lab-apply-compact-btn" onclick="selectLabProject('{{ proj.title | escape }}')">
+        Select &amp; Apply &rarr;
       </button>
     </div>
   </div>

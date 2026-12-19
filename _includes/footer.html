@@ -44,7 +44,7 @@
 </footer>
 
 {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
-<div id="site-preview-dock" class="preview-dock" style="display: none;">
+<div id="site-preview-dock" class="preview-dock" style="display: none;" data-preview-blob="{{ site.faculty_preview_blob | escape }}" data-preview-endpoint="{{ site.aspect_ai_form_endpoint | strip | escape }}">
   <span id="site-preview-dock-label">Preview</span>
   <button type="button" id="site-preview-toggle-btn" class="preview-dock-toggle">ON</button>
   <button type="button" id="site-preview-lock-clear-btn" class="preview-dock-lock" title="Lock & Clear Preview"><i class="fa fa-lock"></i></button>
@@ -69,7 +69,7 @@
 
 <!-- jQuery is absolutely required for Bootstrap 4 interactive components -->
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<script src="{{ "/assets/javascript/bootstrap/bootstrap.bundle.min.js" | relative_url }}"></script>
+<script src="{{ '/assets/javascript/bootstrap/bootstrap.bundle.min.js' | relative_url }}"></script>
 
 <script>
   // ensure the year is current in the client
@@ -82,7 +82,9 @@
 {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
 <script>
 (function() {
-  const ENCRYPTED_PREVIEW_BLOB = {{ site.faculty_preview_blob | jsonify }};
+  const dockConfigEl = document.getElementById('site-preview-dock');
+  const ENCRYPTED_PREVIEW_BLOB = dockConfigEl ? (dockConfigEl.getAttribute('data-preview-blob') || '') : '';
+  const PREVIEW_BACKEND_ENDPOINT = dockConfigEl ? (dockConfigEl.getAttribute('data-preview-endpoint') || '') : '';
   const BLOB_SIG = String(ENCRYPTED_PREVIEW_BLOB || '').slice(0, 20);
   const KEY_PAYLOAD = 'site_preview_payload';
   const KEY_ENABLED = 'site_preview_enabled';
@@ -119,6 +121,565 @@
     );
     const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, aesKey, cipher);
     return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+
+  function appendSafeExternalLink(parent, text, href) {
+    if (!href || !/^https?:\/\//i.test(String(href))) {
+      parent.appendChild(document.createTextNode(String(text || '')));
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = String(text || href);
+    parent.appendChild(a);
+  }
+
+  let cachedBackendCourses = null;
+
+  function fetchBackendCourses() {
+    if (!PREVIEW_BACKEND_ENDPOINT) return Promise.resolve(null);
+    return fetch(PREVIEW_BACKEND_ENDPOINT + '?action=courses', { method: 'GET' })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && data.ok && Array.isArray(data.courses) && data.courses.length) {
+          cachedBackendCourses = data.courses;
+          return data.courses;
+        }
+        return null;
+      })
+      .catch(function() { return null; });
+  }
+
+  function renderManualCourseBoard(container, cfg) {
+    container.textContent = '';
+    container.style.display = 'block';
+    const defaults = Array.isArray(cfg.defaults) ? cfg.defaults : [];
+    const tracks = Array.isArray(cfg.tracks) && cfg.tracks.length ? cfg.tracks : ['Course'];
+    let courses = (cachedBackendCourses && cachedBackendCourses.length)
+      ? cachedBackendCourses.map(function(c) { return Object.assign({}, c); })
+      : defaults.map(function(c) { return Object.assign({}, c); });
+    let verifiedPin = '';
+    let isAdminMode = false;
+    let editingIndex = -1;
+    let statusMsg = '';
+    let statusErr = false;
+    let showAllPrevious = false;
+
+    function openPinPrompt() {
+      if (!PREVIEW_BACKEND_ENDPOINT) {
+        statusMsg = 'Backend endpoint is not configured in this build.';
+        statusErr = true;
+        draw();
+        return;
+      }
+      const existingModal = document.getElementById('course-pin-modal');
+      if (existingModal) existingModal.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'course-pin-modal';
+      modal.className = 'passcode-modal';
+      modal.style.display = 'flex';
+
+      const box = document.createElement('div');
+      box.className = 'passcode-modal-content';
+
+      const iconWrap = document.createElement('div');
+      iconWrap.className = 'modal-header-icon';
+      const iconEl = document.createElement('i');
+      iconEl.className = 'fa fa-lock';
+      iconWrap.appendChild(iconEl);
+      box.appendChild(iconWrap);
+
+      const h4 = document.createElement('h4');
+      h4.textContent = 'Course Manager Access';
+      box.appendChild(h4);
+
+      const p = document.createElement('p');
+      p.textContent = 'Enter your backend secret PIN to edit or add courses:';
+      box.appendChild(p);
+
+      const row = document.createElement('div');
+      row.className = 'modal-input-row';
+      const input = document.createElement('input');
+      input.type = 'password';
+      input.className = 'modal-input';
+      input.placeholder = 'Secret PIN';
+      input.maxLength = 32;
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'button';
+      submitBtn.className = 'modal-unlock-btn';
+      submitBtn.textContent = 'Verify';
+      row.appendChild(input);
+      row.appendChild(submitBtn);
+      box.appendChild(row);
+
+      const errEl = document.createElement('div');
+      errEl.className = 'modal-error-msg';
+      errEl.style.display = 'none';
+      box.appendChild(errEl);
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'modal-close-btn';
+      cancelBtn.textContent = 'Cancel';
+      cancelBtn.addEventListener('click', function() { modal.remove(); });
+      box.appendChild(cancelBtn);
+
+      modal.appendChild(box);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) modal.remove();
+      });
+
+      async function verifyPin() {
+        const pin = input.value.trim();
+        if (!pin) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Checking...';
+        errEl.style.display = 'none';
+        try {
+          const res = await fetch(PREVIEW_BACKEND_ENDPOINT, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'verify_teaching_pin', pin: pin })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            verifiedPin = pin;
+            isAdminMode = true;
+            if (Array.isArray(data.courses) && data.courses.length) {
+              courses = data.courses;
+              cachedBackendCourses = data.courses;
+            }
+            statusMsg = 'PIN verified. Edit courses below and click Save to Backend.';
+            statusErr = false;
+            modal.remove();
+            draw();
+          } else {
+            errEl.textContent = (data && data.error) ? data.error : 'Incorrect secret PIN.';
+            errEl.style.display = 'block';
+            input.value = '';
+            input.focus();
+          }
+        } catch (err) {
+          errEl.textContent = 'Unable to reach backend. Please try again.';
+          errEl.style.display = 'block';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Verify';
+        }
+      }
+
+      submitBtn.addEventListener('click', verifyPin);
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); verifyPin(); }
+        if (e.key === 'Escape') modal.remove();
+      });
+
+      document.body.appendChild(modal);
+      setTimeout(function() { input.focus(); }, 50);
+    }
+
+    async function persistCoursesToBackend(saveBtnEl) {
+      if (!verifiedPin || !PREVIEW_BACKEND_ENDPOINT) return;
+      if (saveBtnEl) {
+        saveBtnEl.disabled = true;
+        saveBtnEl.textContent = 'Saving...';
+      }
+      try {
+        const res = await fetch(PREVIEW_BACKEND_ENDPOINT, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save_courses',
+            pin: verifiedPin,
+            courses: courses
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.courses) && data.courses.length) {
+            courses = data.courses;
+            cachedBackendCourses = data.courses;
+          }
+          editingIndex = -1;
+          isAdminMode = false;
+          verifiedPin = '';
+          statusMsg = 'Courses saved and locked in read-only mode.';
+          statusErr = false;
+        } else {
+          statusMsg = (data && data.error) ? data.error : 'Unable to save courses.';
+          statusErr = true;
+        }
+      } catch (err) {
+        statusMsg = 'Network error while saving courses to backend.';
+        statusErr = true;
+      }
+      draw();
+    }
+
+    function draw() {
+      container.textContent = '';
+      const sectionWrap = document.createElement('div');
+      sectionWrap.className = 'jumbotron';
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'preview-courses-toolbar';
+
+      const headingWrap = document.createElement('div');
+      headingWrap.style.display = 'inline-flex';
+      headingWrap.style.alignItems = 'center';
+      headingWrap.style.gap = '0.4rem';
+
+      const h3 = document.createElement('h3');
+      h3.style.margin = '0';
+      h3.textContent = cfg.heading || 'Current Teaching';
+      headingWrap.appendChild(h3);
+
+      if (!isAdminMode) {
+        const lockTrigger = document.createElement('button');
+        lockTrigger.type = 'button';
+        lockTrigger.className = 'preview-course-pin-btn';
+        lockTrigger.title = 'Manage Courses (Secret PIN)';
+        lockTrigger.setAttribute('aria-label', 'Manage Courses with Secret PIN');
+        const lockIcon = document.createElement('i');
+        lockIcon.className = 'fa fa-lock';
+        lockTrigger.appendChild(lockIcon);
+        lockTrigger.addEventListener('click', openPinPrompt);
+        headingWrap.appendChild(lockTrigger);
+      }
+      toolbar.appendChild(headingWrap);
+
+      if (isAdminMode) {
+        const addControls = document.createElement('div');
+        addControls.className = 'preview-course-actions';
+        addControls.style.marginTop = '0';
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'preview-course-btn';
+        addBtn.textContent = '+ Add Course';
+        addBtn.addEventListener('click', function() {
+          courses.push({
+            track: tracks[0],
+            term: cfg.defaultTerm || 'Fall 2027',
+            title: tracks[0] + ' Course Code & Title',
+            description: '',
+            status: 'Current'
+          });
+          editingIndex = courses.length - 1;
+          draw();
+        });
+        addControls.appendChild(addBtn);
+
+        const saveBackendBtn = document.createElement('button');
+        saveBackendBtn.type = 'button';
+        saveBackendBtn.className = 'preview-course-btn';
+        saveBackendBtn.textContent = 'Save to Backend';
+        saveBackendBtn.addEventListener('click', function() {
+          persistCoursesToBackend(saveBackendBtn);
+        });
+        addControls.appendChild(saveBackendBtn);
+
+        const lockBtn = document.createElement('button');
+        lockBtn.type = 'button';
+        lockBtn.className = 'preview-course-btn is-secondary';
+        lockBtn.textContent = 'Lock';
+        lockBtn.addEventListener('click', function() {
+          isAdminMode = false;
+          verifiedPin = '';
+          editingIndex = -1;
+          statusMsg = '';
+          draw();
+        });
+        addControls.appendChild(lockBtn);
+
+        toolbar.appendChild(addControls);
+      }
+      sectionWrap.appendChild(toolbar);
+
+      if (cfg.intro) {
+        const pIntro = document.createElement('p');
+        pIntro.textContent = cfg.intro;
+        sectionWrap.appendChild(pIntro);
+      }
+
+      if (statusMsg) {
+        const statusDiv = document.createElement('p');
+        statusDiv.style.fontSize = '0.86rem';
+        statusDiv.style.fontWeight = '600';
+        statusDiv.style.color = statusErr ? '#c0392b' : 'var(--ua-crimson)';
+        statusDiv.textContent = statusMsg;
+        sectionWrap.appendChild(statusDiv);
+      }
+
+      function buildCourseCard(course, idx) {
+        const card = document.createElement('div');
+        card.className = 'lab-project-card';
+
+        const topWrap = document.createElement('div');
+        const topRow = document.createElement('div');
+        topRow.className = 'lab-project-top';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'lab-project-num';
+        numSpan.textContent = course.track || tracks[0] || 'Course';
+        topRow.appendChild(numSpan);
+
+        const termSpan = document.createElement('span');
+        termSpan.className = 'lab-project-tags';
+        termSpan.textContent = course.term || cfg.defaultTerm || 'Fall 2027';
+        topRow.appendChild(termSpan);
+
+        topWrap.appendChild(topRow);
+
+        if (isAdminMode && editingIndex === idx) {
+          const form = document.createElement('div');
+          form.className = 'preview-course-editor';
+
+          const trackSel = document.createElement('select');
+          tracks.forEach(function(tr) {
+            const opt = document.createElement('option');
+            opt.value = tr;
+            opt.textContent = tr;
+            if (course.track === tr) opt.selected = true;
+            trackSel.appendChild(opt);
+          });
+          form.appendChild(trackSel);
+
+          const statusSel = document.createElement('select');
+          ['Current', 'Previous'].forEach(function(st) {
+            const opt = document.createElement('option');
+            opt.value = st;
+            opt.textContent = st === 'Previous' ? 'Previous (Previously Taught)' : 'Current (Active Semester)';
+            if ((course.status || 'Current') === st) opt.selected = true;
+            statusSel.appendChild(opt);
+          });
+          form.appendChild(statusSel);
+
+          const termIn = document.createElement('input');
+          termIn.type = 'text';
+          termIn.maxLength = 60;
+          termIn.placeholder = 'Term (e.g., Fall 2027, Spring 2028)';
+          termIn.value = course.term || '';
+          form.appendChild(termIn);
+
+          const titleIn = document.createElement('input');
+          titleIn.type = 'text';
+          titleIn.maxLength = 120;
+          titleIn.placeholder = 'Course Code & Title';
+          titleIn.value = course.title || '';
+          form.appendChild(titleIn);
+
+          const descIn = document.createElement('textarea');
+          descIn.maxLength = 400;
+          descIn.placeholder = 'Course description or schedule';
+          descIn.value = course.description || '';
+          form.appendChild(descIn);
+
+          const btnRow = document.createElement('div');
+          btnRow.className = 'preview-course-actions';
+
+          const applyBtn = document.createElement('button');
+          applyBtn.type = 'button';
+          applyBtn.className = 'preview-course-btn';
+          applyBtn.textContent = 'Apply';
+          applyBtn.addEventListener('click', function() {
+            courses[idx] = {
+              track: trackSel.value,
+              term: termIn.value.trim() || (cfg.defaultTerm || 'Fall 2027'),
+              title: titleIn.value.trim() || (trackSel.value + ' Course TBD'),
+              description: descIn.value.trim(),
+              status: statusSel.value
+            };
+            editingIndex = -1;
+            draw();
+          });
+          btnRow.appendChild(applyBtn);
+
+          const cancelEditBtn = document.createElement('button');
+          cancelEditBtn.type = 'button';
+          cancelEditBtn.className = 'preview-course-btn is-secondary';
+          cancelEditBtn.textContent = 'Cancel';
+          cancelEditBtn.addEventListener('click', function() {
+            editingIndex = -1;
+            draw();
+          });
+          btnRow.appendChild(cancelEditBtn);
+
+          if (courses.length > 1) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'preview-course-btn is-secondary';
+            delBtn.textContent = 'Remove';
+            delBtn.addEventListener('click', function() {
+              courses.splice(idx, 1);
+              editingIndex = -1;
+              draw();
+            });
+            btnRow.appendChild(delBtn);
+          }
+
+          form.appendChild(btnRow);
+          topWrap.appendChild(form);
+          card.appendChild(topWrap);
+        } else {
+          const h4 = document.createElement('h4');
+          h4.className = 'lab-project-title';
+          h4.textContent = course.title || 'Course TBD';
+          topWrap.appendChild(h4);
+
+          if (course.description) {
+            const pDesc = document.createElement('p');
+            pDesc.className = 'lab-project-desc';
+            pDesc.textContent = course.description;
+            topWrap.appendChild(pDesc);
+          }
+
+          card.appendChild(topWrap);
+
+          if (isAdminMode) {
+            const footer = document.createElement('div');
+            footer.className = 'lab-member-footer';
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'preview-course-btn';
+            editBtn.textContent = 'Edit';
+            editBtn.addEventListener('click', function() {
+              editingIndex = idx;
+              draw();
+            });
+            footer.appendChild(editBtn);
+            card.appendChild(footer);
+          }
+        }
+        return card;
+      }
+
+      const currentItems = [];
+      const previousItems = [];
+      courses.forEach(function(course, idx) {
+        if ((course.status || 'Current') === 'Previous') {
+          previousItems.push({ course: course, idx: idx });
+        } else {
+          currentItems.push({ course: course, idx: idx });
+        }
+      });
+
+      const grid = document.createElement('div');
+      grid.className = 'lab-projects-grid preview-current-grid';
+      currentItems.forEach(function(entry) {
+        grid.appendChild(buildCourseCard(entry.course, entry.idx));
+      });
+      sectionWrap.appendChild(grid);
+
+      if (previousItems.length > 0) {
+        const prevWrap = document.createElement('div');
+        prevWrap.className = 'preview-prev-section';
+
+        const prevHeading = document.createElement('h4');
+        prevHeading.style.marginTop = '0';
+        prevHeading.style.marginBottom = '0.75rem';
+        prevHeading.textContent = 'Previous Semesters (' + previousItems.length + ')';
+        prevWrap.appendChild(prevHeading);
+
+        if (isAdminMode && previousItems.some(function(e) { return e.idx === editingIndex; })) {
+          const editingEntry = previousItems.find(function(e) { return e.idx === editingIndex; });
+          const editGrid = document.createElement('div');
+          editGrid.className = 'lab-projects-grid preview-current-grid';
+          editGrid.style.marginBottom = '0.85rem';
+          editGrid.appendChild(buildCourseCard(editingEntry.course, editingEntry.idx));
+          prevWrap.appendChild(editGrid);
+        }
+
+        const termGroups = [];
+        const termMap = {};
+        previousItems.forEach(function(entry) {
+          const termKey = entry.course.term || 'Past Term';
+          if (!termMap[termKey]) {
+            termMap[termKey] = { term: termKey, items: [] };
+            termGroups.push(termMap[termKey]);
+          }
+          termMap[termKey].items.push(entry);
+        });
+
+        const visibleLimit = 4;
+        const visibleGroups = showAllPrevious ? termGroups : termGroups.slice(0, visibleLimit);
+
+        const listEl = document.createElement('ul');
+        listEl.className = 'preview-prev-list';
+        visibleGroups.forEach(function(group) {
+          const li = document.createElement('li');
+          li.className = 'preview-prev-entry';
+
+          const termDiv = document.createElement('div');
+          termDiv.className = 'preview-prev-term';
+          termDiv.textContent = group.term;
+          li.appendChild(termDiv);
+
+          const contentDiv = document.createElement('div');
+          contentDiv.className = 'preview-prev-content';
+
+          const coursesUl = document.createElement('ul');
+          coursesUl.className = 'preview-prev-pills';
+          group.items.forEach(function(entry) {
+            const cLi = document.createElement('li');
+            cLi.className = 'preview-prev-pill' + (isAdminMode ? ' is-editable' : '');
+            if (entry.course.description) {
+              cLi.title = entry.course.description;
+            }
+            const trSpan = document.createElement('span');
+            trSpan.className = 'preview-prev-track';
+            trSpan.textContent = entry.course.track || tracks[0] || '';
+            cLi.appendChild(trSpan);
+            cLi.appendChild(document.createTextNode(entry.course.title || 'Course'));
+            if (isAdminMode) {
+              cLi.addEventListener('click', function() {
+                editingIndex = entry.idx;
+                draw();
+              });
+            }
+            coursesUl.appendChild(cLi);
+          });
+
+          contentDiv.appendChild(coursesUl);
+          li.appendChild(contentDiv);
+          listEl.appendChild(li);
+        });
+        prevWrap.appendChild(listEl);
+
+        if (termGroups.length > visibleLimit) {
+          const expandBtn = document.createElement('button');
+          expandBtn.type = 'button';
+          expandBtn.className = 'preview-course-btn is-secondary';
+          expandBtn.style.marginTop = '0.5rem';
+          expandBtn.textContent = showAllPrevious
+            ? 'Show Fewer Semesters'
+            : 'Show All ' + termGroups.length + ' Semesters (' + previousItems.length + ' courses)';
+          expandBtn.addEventListener('click', function() {
+            showAllPrevious = !showAllPrevious;
+            draw();
+          });
+          prevWrap.appendChild(expandBtn);
+        }
+
+        sectionWrap.appendChild(prevWrap);
+      }
+      container.appendChild(sectionWrap);
+    }
+
+    draw();
+    if (!cachedBackendCourses && PREVIEW_BACKEND_ENDPOINT) {
+      fetchBackendCourses().then(function(remoteCourses) {
+        if (remoteCourses && !isAdminMode) {
+          courses = remoteCourses.map(function(c) { return Object.assign({}, c); });
+          draw();
+        }
+      });
+    }
   }
 
   function snapshotOriginalSlots() {
@@ -228,6 +789,158 @@
             const pClosing = document.createElement('p');
             pClosing.textContent = hw.closing;
             el.appendChild(pClosing);
+          }
+        } else if (slot === 'about-bio' && payload.aboutBio) {
+          const bio = payload.aboutBio;
+          el.textContent = '';
+          el.style.display = 'block';
+          if (bio.heading) {
+            const h3 = document.createElement('h3');
+            h3.textContent = bio.heading;
+            el.appendChild(h3);
+          }
+          if (Array.isArray(bio.paragraphs)) {
+            bio.paragraphs.forEach(function(txt) {
+              const p = document.createElement('p');
+              p.textContent = txt;
+              el.appendChild(p);
+            });
+          }
+        } else if (slot === 'about-committee' && payload.aboutCommittee) {
+          const cm = payload.aboutCommittee;
+          el.textContent = '';
+          el.style.display = 'block';
+          if (cm.heading) {
+            const h3 = document.createElement('h3');
+            h3.textContent = cm.heading;
+            el.appendChild(h3);
+          }
+          if (cm.intro) {
+            const pIntro = document.createElement('p');
+            pIntro.textContent = cm.intro;
+            el.appendChild(pIntro);
+          }
+          if (Array.isArray(cm.members) && cm.members.length) {
+            const ul = document.createElement('ul');
+            ul.className = 'employment-list';
+            cm.members.forEach(function(m) {
+              const li = document.createElement('li');
+              li.className = 'employment-entry';
+              const roleDiv = document.createElement('div');
+              roleDiv.className = 'entry-period';
+              roleDiv.textContent = m.role || 'Committee';
+              const contentDiv = document.createElement('div');
+              contentDiv.className = 'entry-content';
+              const titleDiv = document.createElement('div');
+              titleDiv.className = 'entry-title';
+              appendSafeExternalLink(titleDiv, m.name, m.url);
+              if (m.affiliation) {
+                titleDiv.appendChild(document.createTextNode(', '));
+                const orgSpan = document.createElement('span');
+                orgSpan.className = 'entry-org';
+                orgSpan.textContent = m.affiliation;
+                titleDiv.appendChild(orgSpan);
+              }
+              contentDiv.appendChild(titleDiv);
+              li.appendChild(roleDiv);
+              li.appendChild(contentDiv);
+              ul.appendChild(li);
+            });
+            el.appendChild(ul);
+          }
+        } else if (slot === 'emp-prepend' && payload.empPrepend) {
+          const ep = payload.empPrepend;
+          el.textContent = '';
+          el.style.display = 'flex';
+          const per = document.createElement('div');
+          per.className = 'entry-period';
+          per.textContent = ep.period || '';
+          const cnt = document.createElement('div');
+          cnt.className = 'entry-content';
+          const ttl = document.createElement('div');
+          ttl.className = 'entry-title';
+          ttl.textContent = ep.title || '';
+          if (ep.organization) {
+            ttl.appendChild(document.createTextNode(', '));
+            const org = document.createElement('span');
+            org.className = 'entry-org';
+            org.textContent = ep.organization;
+            ttl.appendChild(org);
+          }
+          cnt.appendChild(ttl);
+          if (Array.isArray(ep.details) && ep.details.length) {
+            const detUl = document.createElement('ul');
+            detUl.className = 'entry-details';
+            ep.details.forEach(function(d) {
+              const detLi = document.createElement('li');
+              detLi.textContent = d;
+              detUl.appendChild(detLi);
+            });
+            cnt.appendChild(detUl);
+          }
+          el.appendChild(per);
+          el.appendChild(cnt);
+        } else if (slot === 'teaching-main' && payload.teachingMain) {
+          const tm = payload.teachingMain;
+          el.textContent = '';
+          const wrap = document.createElement('div');
+          wrap.className = 'jumbotron';
+          if (tm.heading) {
+            const h3 = document.createElement('h3');
+            h3.textContent = tm.heading;
+            wrap.appendChild(h3);
+          }
+          if (Array.isArray(tm.paragraphs)) {
+            tm.paragraphs.forEach(function(txt) {
+              const p = document.createElement('p');
+              p.textContent = txt;
+              wrap.appendChild(p);
+            });
+          }
+          if (Array.isArray(tm.highlights) && tm.highlights.length) {
+            const ul = document.createElement('ul');
+            tm.highlights.forEach(function(item) {
+              const li = document.createElement('li');
+              if (item && typeof item === 'object') {
+                if (item.label) {
+                  const strong = document.createElement('strong');
+                  strong.textContent = item.label + ': ';
+                  li.appendChild(strong);
+                }
+                li.appendChild(document.createTextNode(item.text || ''));
+              } else {
+                li.textContent = String(item);
+              }
+              ul.appendChild(li);
+            });
+            wrap.appendChild(ul);
+          }
+          el.appendChild(wrap);
+        } else if (slot === 'teaching-current-courses' && payload.teachingCurrentCourses) {
+          renderManualCourseBoard(el, payload.teachingCurrentCourses);
+        } else if (slot === 'show-when-faculty') {
+          el.style.display = 'block';
+        } else if (slot === 'hide-when-faculty') {
+          el.style.display = 'none';
+        } else if (slot === 'teaching-courses-heading' && payload.teachingCoursesHeading) {
+          el.textContent = payload.teachingCoursesHeading;
+        } else if (slot === 'teaching-courses-intro' && payload.teachingCoursesIntro) {
+          el.textContent = payload.teachingCoursesIntro;
+          el.style.display = 'block';
+        } else if (slot === 'research-vision' && payload.researchVision) {
+          const rv = payload.researchVision;
+          el.textContent = '';
+          if (rv.heading) {
+            const h3 = document.createElement('h3');
+            h3.textContent = rv.heading;
+            el.appendChild(h3);
+          }
+          if (Array.isArray(rv.paragraphs)) {
+            rv.paragraphs.forEach(function(txt) {
+              const p = document.createElement('p');
+              p.textContent = txt;
+              el.appendChild(p);
+            });
           }
         }
       });

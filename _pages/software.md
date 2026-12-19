@@ -14,8 +14,8 @@ iframe { width: 175px; display: inline; vertical-align: middle; }
 
 /* UA crimson before hover, keep green on hover */
 .btn-success.custom-crimson {
-  background-color: #9E1B32; /* UA crimson */
-  border-color: #9E1B32;
+  background-color: var(--ua-crimson);
+  border-color: var(--ua-crimson);
   color: #fff;
 }
 .btn-success.custom-crimson:hover,

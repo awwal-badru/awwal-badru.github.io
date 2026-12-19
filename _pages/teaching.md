@@ -5,6 +5,8 @@ sitemap: false
 permalink: /teaching/
 ---
 
+<div data-preview-slot="teaching-main" markdown="1">
+
 ### Teaching Philosophy
 
 My teaching philosophy is grounded in **clarity, patience, and a genuine commitment to helping every student grow**. I believe that computing education thrives when instruction is well-structured, expectations are transparent, and students feel supported as they tackle challenging technical concepts. My goal as an educator is to help students build strong technical foundations while fostering curiosity, confidence, and an enduring sense of belonging in computer science.
@@ -50,7 +52,8 @@ As generative AI tools reshape software engineering, I teach students to be both
 - Teaching rigorous code evaluation: verifying correctness, auditing for security vulnerabilities, identifying biases, and recognizing when AI-generated code fails.
 - Fostering ethical awareness around software reliability, data privacy, and intellectual property.
 
-### Courses Prepared to Teach
+<h3 id="courses-prepared-to-teach" data-preview-slot="teaching-courses-heading">Courses Prepared to Teach</h3>
+<p data-preview-slot="teaching-courses-intro" style="display: none;"></p>
 
 **Foundational & Core CS:**
 - CS 1 / CS 2: Introduction to Computer Science & Programming (Python, Java, C++)
@@ -67,3 +70,33 @@ As generative AI tools reshape software engineering, I teach students to be both
 **Advanced & Specialized Topics:**
 - Software Security/Cybersecurity and Defensive Coding in the AI Era
 - Human-Centered Computing & Educational Technologies
+
+</div>
+
+<div data-preview-slot="teaching-current-courses" style="display: none;" markdown="0"></div>
+
+{% if site.data.teaching_exp %}
+<div class="about-section teaching jumbotron" data-preview-slot="show-when-faculty" style="display: none;" markdown="0">
+  <h3>Previously Taught Courses</h3>
+  <ul class="teaching-list">
+    {% for t in site.data.teaching_exp %}
+      <li class="teaching-entry">
+        <div class="teaching-period">{{ t.period }}</div>
+        <div class="teaching-content">
+          <div class="teaching-title">{{ t.title }}</div>
+          {% if t.organization %}
+            <div class="teaching-org">{{ t.organization }}</div>
+          {% endif %}
+          {% if t.courses and t.courses.size > 0 %}
+            <ul class="teaching-courses" aria-label="Courses taught">
+              {% for c in t.courses %}
+                <li class="course">{{ c }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

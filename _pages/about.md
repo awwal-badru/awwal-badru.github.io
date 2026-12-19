@@ -7,37 +7,46 @@ permalink: /about/
 
 
 {% for member in site.data.pi %}
-
-<div class="jumbotron">
-<div class="row">
-<div class="col-sm-4">
-  <img src="{{ site.url }}{{ site.baseurl }}/images/{{ member.photo }}" width="100%" style="max-width:250px"/>
+{::nomarkdown}
+<div class="about-hero-card">
+  <div class="about-hero-grid">
+    <div class="about-portrait-col">
+      <div class="about-portrait-frame">
+        <img class="about-portrait" src="{{ site.url }}{{ site.baseurl }}/images/{{ member.photo }}" alt="{{ member.name }} portrait"/>
+      </div>
+    </div>
+    <div class="about-info-col">
+      <h2 class="about-name" data-preview-slot="pi-name">{{ member.name }}</h2>
+      <p class="about-role" data-preview-slot="pi-role">{{ member.info }}</p>
+      <div class="about-links" aria-label="Academic and professional links">
+        {% if member.email %}<a class="about-link-btn" href="mailto:{{ member.email }}" target="_blank" rel="noopener noreferrer"><i class="fa fa-envelope" aria-hidden="true"></i><span>Email</span></a>{% endif %}
+        {% if member.cv %}<a class="about-link-btn" href="{{ member.cv | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-cv" aria-hidden="true"></i><span>CV</span></a>{% endif %}
+        {% if member.scholar %}<a class="about-link-btn" href="{{ member.scholar }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a>{% endif %}
+        {% if member.github %}<a class="about-link-btn" href="{{ member.github }}" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
+        {% if member.linkedin %}<a class="about-link-btn" href="{{ member.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
+        {% if member.researchgate %}<a class="about-link-btn" href="{{ member.researchgate }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a>{% endif %}
+      </div>
+      <div class="about-edu-block">
+        <div class="about-edu-label">Education</div>
+        <ul class="about-edu-list">
+          {% for education in member.education %}<li{% if forloop.first %} data-preview-slot="pi-edu-first"{% endif %}>{{ education | replace: "-","&#8211;" }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="col-sm-8 col-xs-12">
-  <h3 data-preview-slot="pi-name">{{ member.name }}</h3>
-  <h4><i data-preview-slot="pi-role">{{ member.info }}</i></h4>
-  {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank"><i class="fa fa-envelope-square fa-3x"></i></a> {% endif %}
-  {% if member.cv %} <a href="{{ member.cv | relative_url }}" target="_blank"><i class="ai ai-cv-square ai-3x"></i></a> {% endif %}
-  {% if member.scholar %} <a href="{{ member.scholar }}" target="_blank"><i class="ai ai-google-scholar-square ai-3x"></i></a> {% endif %}
-  {% if member.github %} <a href="{{ member.github }}" target="_blank"><i class="fa fa-github-square fa-3x"></i></a> {% endif %}
-  {% if member.linkedin %} <a href="{{ member.linkedin }}" target="_blank"><i class="fa fa-linkedin-square fa-3x"></i></a> {% endif %}
-  {% if member.researchgate %} <a href="{{ member.researchgate }}" target="_blank"><i class="ai ai-researchgate-square ai-3x"></i></a> {% endif %}
-
-  <ul style="overflow: hidden">
-    {% for education in member.education %}
-      <li{% if forloop.first %} data-preview-slot="pi-edu-first"{% endif %}>{{ education | replace: "-","&#8211;" }}</li>
-    {% endfor %}
-  </ul>
-
-</div>
-</div>
-</div>
+{:/nomarkdown}
 {% endfor %}
+
+<div class="about-section jumbotron" data-preview-slot="about-bio" style="display: none;"></div>
+
+<div class="about-section jumbotron" data-preview-slot="about-committee" style="display: none;"></div>
 
 {% if site.data.experience %}
 <div class="about-section employment jumbotron">
   <h3>Employment History</h3>
   <ul class="employment-list">
+    <li class="employment-entry" data-preview-slot="emp-prepend" style="display: none;"></li>
     {% for e in site.data.experience %}
       <li class="employment-entry">
         <div class="entry-period"{% if forloop.first %} data-preview-slot="emp-first-period"{% endif %}>{{ e.period }}</div>
@@ -62,7 +71,7 @@ Teaching experience placed directly below Employment History
 {% endcomment %}
 
 {% if site.data.teaching_exp %}
-<div class="about-section teaching jumbotron">
+<div class="about-section teaching jumbotron" data-preview-slot="hide-when-faculty">
   <h3>Teaching Experience</h3>
   <ul class="teaching-list">
     {% for t in site.data.teaching_exp %}
@@ -126,7 +135,7 @@ Teaching experience placed directly below Employment History
 
 {% if site.data.people %}
 
-<div class="jumbotron">
+<div class="about-section jumbotron">
   <h3>Students and Mentoring (ASPECT-AI Lab)</h3>
   <ul>
     {% for student in site.data.people %}
@@ -135,19 +144,21 @@ Teaching experience placed directly below Employment History
       </li>
     {% endfor %}
   </ul>
-  <p style="margin-bottom: 0;">
+  <p class="about-section-footer-links">
     <a href="{{ '/team/members/' | relative_url }}">View Current Students &amp; Alumni &rarr;</a>
-    &nbsp;&bull;&nbsp;
+    <span class="about-dot-sep" aria-hidden="true">&bull;</span>
     <a href="{{ '/team/' | relative_url }}">Explore ASPECT-AI Lab Opportunities &rarr;</a>
   </p>
 </div>
 {% endif %}
 
-<div class="jumbotron">
-  <h4>Professional Memberships</h4>
-  <div style='display:block; text-align:center; margin-left:auto; margin-right:auto;'>
-  {% for funder in site.data.funders %}<a href="{{ funder.url }}" target="_blank"><img src='{{ site.url }}{{ site.baseurl }}/images/{{ funder.image }}' style='max-height: 80px; max-width: 200px; margin: 1%'/></a>{% endfor %}
+{::nomarkdown}
+<div class="about-section jumbotron">
+  <h3>Professional Memberships</h3>
+  <div class="about-memberships-grid">
+    {% for funder in site.data.funders %}<a class="about-membership-item" href="{{ funder.url }}" target="_blank" rel="noopener noreferrer"><img src="{{ site.url }}{{ site.baseurl }}/images/{{ funder.image }}" alt="{{ funder.name | default: 'Professional membership logo' }}"/></a>{% endfor %}
   </div>
 </div>
+{:/nomarkdown}
 
 

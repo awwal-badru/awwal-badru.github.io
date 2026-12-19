@@ -1,0 +1,11 @@
+# Add new posters here using the template below:
+# - title: "Your Poster Title"
+#   date: "2026-03-15"
+#   venue: "Conference or Symposium Name"
+#   authors: "Author One, Author Two"
+#   pdf: "/assets/files/your_poster.pdf"
+
+- title: "EASI 2025 — Poster"
+  date: "2025-07-21"
+  pdf: "/assets/files/EASI_2025.pdf"
+  post_url: "/posts/easi-2025/"

@@ -6,11 +6,15 @@ sitemap: false
 permalink: /research/
 ---
 
+<div data-preview-slot="research-vision" markdown="1">
+
 ### Overview & Research Vision
 
-My research explores how undergraduate software engineering (SE) students learn and how adaptive, evidence-based tools can support their learning across diverse classroom and project contexts. Modern software engineering curricula move rapidly, and static lectures or generic resources frequently leave students underserved when navigating complex technical concepts. I investigate how students interact with supplementary instructional materials, interpret conceptual explanations, and make decisions about self-directed study.
+My research explores how computer science and software engineering (SE) students learn and how adaptive, evidence-based tools can support their learning across diverse classroom and project contexts. Modern software engineering curricula move rapidly, and static lectures or generic resources frequently leave students underserved when navigating complex technical concepts. I investigate how students interact with supplementary instructional materials, interpret conceptual explanations, and make decisions about self-directed study.
 
 My overarching goal is to design, deploy, and evaluate human-centered learning systems that provide clearer guidance, accessible explanations, and personalized support—fostering deeper comprehension, student confidence, and self-efficacy in computing.
+
+</div>
 
 ### Interdisciplinary Methodology
 
@@ -27,19 +31,19 @@ A central component of my research is translating empirical insights into practi
 - **ALP (Adaptive Learning Platform):** A lightweight adaptive platform that uses **contextual Thompson sampling** to personalize explanation selection in real time. Rather than relying on black-box generative models that risk hallucinations and algorithmic bias, ALP curates from vetted, high-quality material pools using live student feedback to match individual preferences, prior knowledge, and topic difficulty.
 - **GenAI Pedagogical Analyzer:** An automated evaluation tool that evaluates learning materials across essential educational dimensions, including clarity, cognitive load, prerequisite alignment, and conceptual coherence. This system provides actionable diagnostics to help instructors refine materials and guide students more effectively.
 
-### Undergraduate Research Integration & Mentorship
+### Student Research Integration & Mentorship
 
-I view research as a natural extension of undergraduate education. My projects provide accessible entry points for students at all levels to engage in meaningful, publishable research:
+I view research as a natural extension of computing education. My projects provide accessible entry points for students at all levels to engage in meaningful, publishable research:
 
 - **User Interface & Interaction Design:** Designing accessible, intuitive web interfaces and dashboards for educational platforms.
 - **Algorithmic Evaluation:** Benchmarking recommendation and bandit algorithms with simulated and real classroom telemetry.
 - **User Studies & Empirical Evaluation:** Involving students in protocol design, IRB preparation, data collection, usability testing, and qualitative analysis.
-- **Applied System Development:** Mentoring undergraduates in full-stack engineering, cloud architecture, software engineering best practices, and open-source software development.
+- **Applied System Development:** Mentoring student researchers in full-stack engineering, cloud architecture, software engineering best practices, and open-source software development.
 
 {% comment %}
-### 10-Year Strategic Research & Undergraduate Mentorship Roadmap
+### 10-Year Strategic Research & Student Mentorship Roadmap
 
-My long-term research vision follows a structured 10-year trajectory designed to scale from platform deployment to nationwide dissemination, with **undergraduate researchers actively involved at every stage**:
+My long-term research vision follows a structured 10-year trajectory designed to scale from platform deployment to nationwide dissemination, with **student researchers actively involved at every stage**:
 
 <div class="roadmap-pipeline-wrapper" markdown="0">
 <div class="roadmap-pipeline">
@@ -102,7 +106,7 @@ My long-term research vision follows a structured 10-year trajectory designed to
 Architect and deploy a production-ready, cloud-hosted web version of the Adaptive Learning Platform (ALP). Deploy across foundational and advanced computing courses (including CS1/CS2, Data Structures, Software Engineering, and Database Systems) to conduct controlled adaptive experiments in live classroom environments. Simultaneously engineer dynamic arms expansion to scale candidate supplementary materials beyond small fixed sets, accommodating arbitrarily rich resource pools (more than 3 candidate explanations) per technical concept.
 </div>
 <div class="undergrad-highlight-box">
-<strong><i class="fa fa-users"></i> Undergraduate Researcher Role:</strong> Students directly engineer full-stack web interfaces, configure cloud deployment pipelines, develop REST APIs, assist in coordinating classroom adaptive experiments across diverse courses, and curate/benchmark candidate technical explanations and instructional artifacts.
+<strong><i class="fa fa-users"></i> Student Researcher Role:</strong> Students directly engineer full-stack web interfaces, configure cloud deployment pipelines, develop REST APIs, assist in coordinating classroom adaptive experiments across diverse courses, and curate/benchmark candidate technical explanations and instructional artifacts.
 </div>
 </div>
 
@@ -116,7 +120,7 @@ Architect and deploy a production-ready, cloud-hosted web version of the Adaptiv
 Integrate decentralized federated learning into the contextual Thompson sampling architecture. This allows distinct course sections and academic departments to collaboratively learn student preference patterns and material efficacy without centralizing or exposing sensitive learner telemetry or institutional data.
 </div>
 <div class="undergrad-highlight-box">
-<strong><i class="fa fa-users"></i> Undergraduate Researcher Role:</strong> Students participate in distributed algorithm prototyping, local client simulation testing, differential privacy audits, and convergence rate benchmarking across synthetic classroom datasets.
+<strong><i class="fa fa-users"></i> Student Researcher Role:</strong> Students participate in distributed algorithm prototyping, local client simulation testing, differential privacy audits, and convergence rate benchmarking across synthetic classroom datasets.
 </div>
 </div>
 
@@ -130,7 +134,7 @@ Integrate decentralized federated learning into the contextual Thompson sampling
 Scale ALP deployments to partner colleges and universities across diverse institutional classifications (community colleges, liberal arts colleges, and research universities) to rigorously assess the generalizability of adaptive material recommendations across heterogeneous student preparation levels and demographic cohorts.
 </div>
 <div class="undergrad-highlight-box">
-<strong><i class="fa fa-users"></i> Undergraduate Researcher Role:</strong> Students co-lead cross-institutional protocol execution, administer survey instruments, conduct participant usability sessions, and analyze multi-site telemetry logs.
+<strong><i class="fa fa-users"></i> Student Researcher Role:</strong> Students co-lead cross-institutional protocol execution, administer survey instruments, conduct participant usability sessions, and analyze multi-site telemetry logs.
 </div>
 </div>
 
@@ -144,7 +148,7 @@ Scale ALP deployments to partner colleges and universities across diverse instit
 Conduct multi-semester longitudinal tracking to measure how exposure to personalized supplementary materials influences long-term knowledge retention, capstone project execution, self-efficacy, and career outcomes as students advance into upper-division software engineering courses.
 </div>
 <div class="undergrad-highlight-box">
-<strong><i class="fa fa-users"></i> Undergraduate Researcher Role:</strong> Students assist with longitudinal cohort tracking, qualitative interview coding, statistical modeling of multi-term retention, and co-authoring peer-reviewed conference manuscripts.
+<strong><i class="fa fa-users"></i> Student Researcher Role:</strong> Students assist with longitudinal cohort tracking, qualitative interview coding, statistical modeling of multi-term retention, and co-authoring peer-reviewed conference manuscripts.
 </div>
 </div>
 
@@ -158,7 +162,7 @@ Conduct multi-semester longitudinal tracking to measure how exposure to personal
 Once rich, multi-institutional datasets have reached sufficient statistical power and scale, train and integrate <strong>Explainable AI (XAI)</strong> models into ALP. XAI provides transparent, human-centered rationales for why specific materials are recommended, supporting metacognitive self-regulation for students and actionable diagnostic reasoning for instructors. Release a mature, modular open-source toolkit for nationwide institutional adoption.
 </div>
 <div class="undergrad-highlight-box">
-<strong><i class="fa fa-users"></i> Undergraduate Researcher Role:</strong> Students lead algorithmic transparency evaluations, co-author peer-reviewed publications, present findings at premier venues (ACM SIGCSE, IEEE/ACM ICSE-SEET, Learning@Scale), and author developer documentation for national distribution.
+<strong><i class="fa fa-users"></i> Student Researcher Role:</strong> Students lead algorithmic transparency evaluations, co-author peer-reviewed publications, present findings at premier venues (ACM SIGCSE, IEEE/ACM ICSE-SEET, Learning@Scale), and author developer documentation for national distribution.
 </div>
 </div>
 
@@ -166,7 +170,7 @@ Once rich, multi-institutional datasets have reached sufficient statistical powe
 
 ### Funding Architecture: Federal, Industry, and Institutional Matrix
 
-A strategic, multi-tiered funding roadmap ensures the long-term sustainability of this research program while continuously supporting undergraduate research stipends, lab hardware, and conference travel:
+A strategic, multi-tiered funding roadmap ensures the long-term sustainability of this research program while continuously supporting student research stipends, lab hardware, and conference travel:
 
 <div class="funding-matrix-grid" markdown="0">
 
@@ -253,7 +257,7 @@ A strategic, multi-tiered funding roadmap ensures the long-term sustainability o
 </li>
 <li class="funding-item">
 <span class="funding-tag">Departmental Travel Matching</span>
-<span class="funding-item-desc">Institutional matching funds supporting undergraduate travel for national paper presentations.</span>
+<span class="funding-item-desc">Institutional matching funds supporting student travel for national paper presentations.</span>
 </li>
 </ul>
 <div class="funding-undergrad-footer">

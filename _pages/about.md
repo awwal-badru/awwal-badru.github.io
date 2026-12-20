@@ -32,13 +32,12 @@ permalink: /about/
           {% for education in member.education %}<li{% if forloop.first %} data-preview-slot="pi-edu-first"{% endif %}>{{ education | replace: "-","&#8211;" }}</li>{% endfor %}
         </ul>
       </div>
+      <div class="about-hero-bio-block" data-preview-slot="about-hero-bio" style="display: none;"></div>
     </div>
   </div>
 </div>
 {:/nomarkdown}
 {% endfor %}
-
-<div class="about-section jumbotron" data-preview-slot="about-bio" style="display: none;"></div>
 
 <div class="about-section jumbotron" data-preview-slot="about-committee" style="display: none;"></div>
 

@@ -19,12 +19,13 @@ permalink: /team/
   <h1 class="lab-hero-title">ASPECT-AI Lab</h1>
   <div class="lab-hero-subtitle">Adaptive Software &amp; Pedagogical Computing Technologies in AI</div>
   <p class="lab-hero-desc">
-    The ASPECT-AI Lab designs, deploys, and empirically evaluates adaptive educational software, explainable AI recommendations, and scalable cloud computing infrastructure. <strong>Undergraduate researchers</strong> participate directly across software engineering, cloud/DevOps, learning analytics, and computing education research—building industry-ready technical skills while co-authoring peer-reviewed work.
+    We design and evaluate adaptive educational software, explainable AI tools, and scalable cloud systems alongside student researchers.
   </p>
   <div class="lab-pillar-tags" style="margin-bottom: 1.1rem;">
-    <span class="lab-pillar-tag">Python &amp; Full-Stack</span>
-    <span class="lab-pillar-tag">Git &amp; GitHub Actions</span>
-    <span class="lab-pillar-tag">Docker &amp; CI/CD</span>
+    <span class="lab-pillar-tag">Python (Scripting, Analysis &amp; Adaptive Algorithms)</span>
+    <span class="lab-pillar-tag">Full-Stack Software Development</span>
+    <span class="lab-pillar-tag">Git &amp; Version Control</span>
+    <span class="lab-pillar-tag">Docker &amp; CI/CD (GitHub Actions)</span>
     <span class="lab-pillar-tag">Cloud Computing &amp; DevOps</span>
     <span class="lab-pillar-tag">REST APIs &amp; Security</span>
     <span class="lab-pillar-tag">Databases &amp; Monitoring</span>
@@ -34,64 +35,52 @@ permalink: /team/
     <button type="button" class="lab-apply-link" style="border: none; cursor: pointer;" onclick="openApplicationForm()"><i class="fa fa-pencil-square-o"></i> Apply to Participate in ASPECT-AI Lab</button>
     <a href="{{ '/team/members/' | relative_url }}" class="lab-outline-btn"><i class="fa fa-users"></i> View Current Students &amp; Alumni</a>
   </div>
-</div>
-
-### Principal Investigator
-
-{% for member in site.data.pi %}
-<div class="lab-pi-card" markdown="0">
-  <img src="{{ site.url }}{{ site.baseurl }}/images/{{ member.photo }}" alt="{{ member.name }}" class="lab-pi-avatar" />
-  <div class="lab-pi-body">
-    <h4 class="lab-pi-name" data-preview-slot="pi-name">{{ member.name }}</h4>
-    <div class="lab-pi-role" data-preview-slot="team-pi-role">Lab Director &bull; {{ member.info }}</div>
-    <div class="lab-social-row">
-      {% if member.website %}<a href="{{ member.website }}" target="_blank" title="Website"><i class="fa fa-home"></i></a>{% endif %}
-      {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank" title="Email"><i class="fa fa-envelope-square"></i></a>{% endif %}
-      {% if member.scholar %}<a href="{{ member.scholar }}" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar-square"></i></a>{% endif %}
-      {% if member.cv %}<a href="{{ member.cv | relative_url }}" target="_blank" title="CV"><i class="ai ai-cv-square"></i></a>{% endif %}
-      {% if member.github %}<a href="{{ member.github }}" target="_blank" title="GitHub"><i class="fa fa-github-square"></i></a>{% endif %}
-      {% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank" title="LinkedIn"><i class="fa fa-linkedin-square"></i></a>{% endif %}
-      {% if member.researchgate %}<a href="{{ member.researchgate }}" target="_blank" title="ResearchGate"><i class="ai ai-researchgate-square"></i></a>{% endif %}
+  {% for member in site.data.pi %}
+  <div class="lab-hero-pi-strip">
+    <div class="lab-hero-pi-label">Principal Investigator</div>
+    <div class="lab-hero-pi-header">
+      <strong class="lab-hero-pi-name" data-preview-slot="pi-name">{{ member.name }}</strong>
+      <span class="lab-hero-pi-sep" aria-hidden="true">&bull;</span>
+      <span class="lab-hero-pi-role">Lab Director</span>
     </div>
-    <ul class="lab-pi-edu">
+    <ul class="lab-hero-pi-edu">
       {% for edu in member.education limit:2 %}
         <li{% if forloop.first %} data-preview-slot="pi-edu-first"{% endif %}>{{ edu | replace: "--", "&#8211;" }}</li>
       {% endfor %}
     </ul>
   </div>
+  {% endfor %}
 </div>
-{% endfor %}
 
 ### Where Students Can Participate: Research Roles
+
+<p class="lab-section-lead">Choose 1 or 2 research tracks based on your primary focus area, then pair them with a build project below.</p>
 
 {% if site.data.team_members and site.data.team_members.size > 0 %}
 <div class="lab-role-grid" markdown="0">
 {% for member in site.data.team_members %}
   <div class="lab-role-card">
-    <div class="lab-role-card-body">
-      <div class="lab-role-head">
-        <div class="lab-role-icon"><i class="fa {{ member.icon | default: 'fa-graduation-cap' }}" aria-hidden="true"></i></div>
-        <div class="lab-role-titles">
-          <h4 class="lab-role-name">{{ member.name }}</h4>
-          {% if member.project %}<div class="lab-role-focus">{{ member.project }}</div>{% endif %}
-        </div>
+    <div class="lab-role-head">
+      <div class="lab-role-icon"><i class="fa {{ member.icon | default: 'fa-graduation-cap' }}" aria-hidden="true"></i></div>
+      <div class="lab-role-titles">
+        <h4 class="lab-role-name">{{ member.name }}</h4>
+        {% if member.project %}<div class="lab-role-focus">{{ member.project }}</div>{% endif %}
       </div>
-      {% if member.info %}<p class="lab-role-desc">{{ member.info }}</p>{% endif %}
-    </div>
-    {% if member.status == "open" %}
-    <div class="lab-role-footer">
-      <span class="lab-role-meta">{{ member.year | default: "All Levels" }}</span>
+      {% if member.status == "open" %}
       <button type="button" class="lab-apply-compact-btn" onclick="selectLabRole('{{ member.name | escape }}')">
-        Select &amp; Apply &rarr;
+        Apply &rarr;
       </button>
+      {% endif %}
     </div>
-    {% endif %}
+    {% if member.info %}<p class="lab-role-desc">{{ member.info }}</p>{% endif %}
   </div>
 {% endfor %}
 </div>
 {% endif %}
 
 ### Student Project Opportunities Across CS Fields
+
+<p class="lab-section-lead">Concrete platforms and research prototypes you can join to build portfolio-ready systems.</p>
 
 {% if site.data.lab_projects and site.data.lab_projects.size > 0 %}
 <div class="lab-projects-grid" markdown="0">
@@ -250,14 +239,14 @@ permalink: /team/
         </div>
         <div class="lab-form-hint">Select skills you currently have and/or enter additional ones (150 chars max total).</div>
         <div class="lab-skill-pills" id="current-skills-pills">
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Python" /><span>Python</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Full-Stack" /><span>Full-Stack</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Python" /><span>Python (Scripting / Analysis)</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Full-Stack Software" /><span>Full-Stack Software Dev</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="REST APIs" /><span>REST APIs</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="SQL" /><span>Databases / SQL</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Git" /><span>Git / GitHub</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Docker" /><span>Docker / CI-CD</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Cloud/DevOps" /><span>Cloud / DevOps</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Testing" /><span>Testing</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Git" /><span>Git &amp; Version Control</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Docker" /><span>Docker &amp; CI/CD (GitHub Actions)</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Cloud/DevOps" /><span>Cloud &amp; DevOps</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Testing" /><span>Software Testing</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Security" /><span>Security</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Analytics/AI" /><span>Analytics / AI</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="UI/UX" /><span>UI/UX &amp; HCI</span></label>
@@ -272,11 +261,12 @@ permalink: /team/
         </div>
         <div class="lab-form-hint">Select skills you expect to develop and/or specify others (150 chars max total).</div>
         <div class="lab-skill-pills" id="expectation-skills-pills">
-          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Python/Full-Stack" /><span>Python &amp; Full-Stack</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Python (Scripting/AI)" /><span>Python (Scripting, Analysis &amp; Algorithms)</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Full-Stack Software" /><span>Full-Stack Software Dev</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="APIs/Security" /><span>REST APIs &amp; Security</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Databases" /><span>Databases &amp; Monitoring</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Git/Actions" /><span>Git &amp; GitHub Actions</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Docker/CI-CD" /><span>Docker &amp; CI/CD</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Git" /><span>Git &amp; Version Control</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Docker/CI-CD" /><span>Docker &amp; CI/CD (GitHub Actions)</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Cloud/DevOps" /><span>Cloud &amp; DevOps</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Testing" /><span>Software Testing</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="expectation_skill_opt" value="Analytics" /><span>Learning Analytics</span></label>

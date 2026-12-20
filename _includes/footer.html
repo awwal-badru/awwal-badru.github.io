@@ -790,22 +790,25 @@
             pClosing.textContent = hw.closing;
             el.appendChild(pClosing);
           }
-        } else if (slot === 'about-bio' && payload.aboutBio) {
+        } else if (slot === 'about-hero-bio' && payload.aboutBio) {
           const bio = payload.aboutBio;
+          const firstPara = Array.isArray(bio.paragraphs) && bio.paragraphs.length ? bio.paragraphs[0] : '';
           el.textContent = '';
-          el.style.display = 'block';
-          if (bio.heading) {
-            const h3 = document.createElement('h3');
-            h3.textContent = bio.heading;
-            el.appendChild(h3);
+          if (firstPara) {
+            el.style.display = 'block';
+            const lbl = document.createElement('div');
+            lbl.className = 'about-edu-label';
+            lbl.textContent = bio.heading || 'About Me';
+            el.appendChild(lbl);
+            const p = document.createElement('p');
+            p.className = 'about-hero-bio-text';
+            p.textContent = firstPara;
+            el.appendChild(p);
+          } else {
+            el.style.display = 'none';
           }
-          if (Array.isArray(bio.paragraphs)) {
-            bio.paragraphs.forEach(function(txt) {
-              const p = document.createElement('p');
-              p.textContent = txt;
-              el.appendChild(p);
-            });
-          }
+        } else if (slot === 'about-bio') {
+          el.style.display = 'none';
         } else if (slot === 'about-committee' && payload.aboutCommittee) {
           const cm = payload.aboutCommittee;
           el.textContent = '';
@@ -817,33 +820,33 @@
           }
           if (cm.intro) {
             const pIntro = document.createElement('p');
+            pIntro.className = 'committee-intro';
             pIntro.textContent = cm.intro;
             el.appendChild(pIntro);
           }
           if (Array.isArray(cm.members) && cm.members.length) {
             const ul = document.createElement('ul');
-            ul.className = 'employment-list';
+            ul.className = 'committee-grid';
             cm.members.forEach(function(m) {
               const li = document.createElement('li');
-              li.className = 'employment-entry';
-              const roleDiv = document.createElement('div');
-              roleDiv.className = 'entry-period';
-              roleDiv.textContent = m.role || 'Committee';
-              const contentDiv = document.createElement('div');
-              contentDiv.className = 'entry-content';
-              const titleDiv = document.createElement('div');
-              titleDiv.className = 'entry-title';
-              appendSafeExternalLink(titleDiv, m.name, m.url);
+              li.className = 'committee-item' + (/advisor/i.test(m.role || '') ? ' is-advisor' : '');
+              const badge = document.createElement('span');
+              badge.className = 'committee-role-badge';
+              badge.textContent = m.role || 'Committee';
+              const body = document.createElement('div');
+              body.className = 'committee-body';
+              const nameLine = document.createElement('div');
+              nameLine.className = 'committee-name';
+              appendSafeExternalLink(nameLine, m.name, m.url);
+              body.appendChild(nameLine);
               if (m.affiliation) {
-                titleDiv.appendChild(document.createTextNode(', '));
-                const orgSpan = document.createElement('span');
-                orgSpan.className = 'entry-org';
-                orgSpan.textContent = m.affiliation;
-                titleDiv.appendChild(orgSpan);
+                const orgDiv = document.createElement('div');
+                orgDiv.className = 'committee-org';
+                orgDiv.textContent = m.affiliation;
+                body.appendChild(orgDiv);
               }
-              contentDiv.appendChild(titleDiv);
-              li.appendChild(roleDiv);
-              li.appendChild(contentDiv);
+              li.appendChild(badge);
+              li.appendChild(body);
               ul.appendChild(li);
             });
             el.appendChild(ul);

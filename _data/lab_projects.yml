@@ -12,15 +12,15 @@
 
 - number: "02"
   title: "Privacy & Security Prototype"
-  tags: "Cryptography · Access Control"
-  description: "Role-based access control, differential privacy safeguards, and encrypted telemetry pipelines across courses."
+  tags: "App Security · Access Control"
+  description: "Authentication, role-based permissions, dependency checks, and safe handling of student records across lab apps."
   skills: "Security, Access Control, Cloud APIs"
 
 - number: "03"
   title: "Educational Analytics Platform"
-  tags: "Databases · Telemetry"
-  description: "Relational schemas and indexed query pipelines for real-time classroom clickstream and assessment logs."
-  skills: "Databases, SQL, Python / Node.js"
+  tags: "Databases · SQL & NoSQL"
+  description: "SQL and NoSQL data models and queries for storing and analyzing classroom activity and assessment records."
+  skills: "SQL & NoSQL, Python / Node.js"
 
 - number: "04"
   title: "Quizzes Feedback & Codebook"
@@ -30,9 +30,9 @@
 
 - number: "05"
   title: "Learning Resource Eval Tool"
-  tags: "HCI · Pedagogical Analyzer"
-  description: "Pedagogical Resource Analyzer (PRA) workflow scoring videos, slides, and readings for prerequisite clarity."
-  skills: "HCI / UX, Evaluation, Tooling"
+  tags: "JavaScript · React / Express"
+  description: "React and Express web app for the Pedagogical Resource Analyzer (PRA) to evaluate videos, slides, and readings."
+  skills: "JavaScript (React, Express), HCI"
 
 - number: "06"
   title: "Personalized Study Companion"

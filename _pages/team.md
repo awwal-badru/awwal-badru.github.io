@@ -242,7 +242,7 @@ permalink: /team/
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Python" /><span>Python (Scripting / Analysis)</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Full-Stack Software" /><span>Full-Stack Software Dev</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="REST APIs" /><span>REST APIs</span></label>
-          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="SQL" /><span>Databases / SQL</span></label>
+          <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="SQL/NoSQL" /><span>Databases (SQL &amp; NoSQL)</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Git" /><span>Git &amp; Version Control</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Docker" /><span>Docker &amp; CI/CD (GitHub Actions)</span></label>
           <label class="lab-skill-option"><input type="checkbox" name="current_skill_opt" value="Cloud/DevOps" /><span>Cloud &amp; DevOps</span></label>

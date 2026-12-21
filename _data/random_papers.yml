@@ -1,0 +1,56 @@
+# Curated list of published and accepted papers for the "Read a Paper"
+# random paper spotlight on /research/.
+# To attach a local PDF, place it in /papers/ and set url: "/papers/filename.pdf".
+
+- title: "Personalizing Supplementary Materials in Software Engineering: Impact of Preferences, Learning Styles, and Gender"
+  authors: "Lawal Olarotimi Badru, Jeffrey C. Carver"
+  venue: "ACM Transactions on Computing Education (TOCE), Vol. 26, No. 4, Article 65"
+  year: "2026"
+  type: "Journal Article"
+  doi: "10.1145/3806053"
+  url: "https://doi.org/10.1145/3806053"
+  tags:
+    - "Contextual Thompson Sampling"
+    - "Adaptive Experiment"
+    - "SE Education"
+
+- title: "ALP: A Lightweight Adaptive Learning Platform That Helps Students Find the Right Explanation"
+  authors: "Lawal Badru, Jeffrey C. Carver"
+  venue: "Proceedings of the 58th ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027) — Accepted demonstration paper"
+  year: "2027"
+  type: "Demo Track Paper"
+  url: "/publications/"
+  tags:
+    - "Adaptive Learning Platform"
+    - "CS Education"
+
+- title: "Optimizing Learning: A Comparative Study of Adaptive Experiments and Randomization in a Software Engineering Course"
+  authors: "Lawal Badru, M. An, J. Stamper, Jeffrey C. Carver"
+  venue: "Sixth Annual Workshop on A/B Testing and Platform-Enabled Learning Engineering (PELE), Learning@Scale 2025, Palermo, Italy"
+  year: "2025"
+  type: "Workshop Paper"
+  url: "https://sites.google.com/carnegielearning.com/pele-2025/home"
+  tags:
+    - "Adaptive Experiments"
+    - "Learning@Scale"
+
+- title: "MERN stack web-based education management information systems for Pacific Island countries"
+  authors: "Lawal Badru, V. Vasudevan, M. Khan, G. Lingam"
+  venue: "SN Computer Science, Vol. 4, No. 1, Article 70"
+  year: "2022"
+  type: "Journal Article"
+  doi: "10.1007/s42979-022-01457-7"
+  url: "https://link.springer.com/article/10.1007/s42979-022-01457-7"
+  tags:
+    - "EMIS"
+    - "Full-Stack Systems"
+
+- title: "State of Education Management Information System (EMIS) in Pacific Melanesia Small Island Developing States (SIDS)"
+  authors: "Lawal Badru, V. Vasudevan, M. Khan, G. Lingam"
+  venue: "Directions: Journal of Educational Studies, Vol. 35, No. 2, pp. 107–118"
+  year: "2021"
+  type: "Journal Article"
+  url: "https://www.usp.ac.fj/discipline-of-law/wp-content/uploads/sites/126/2021/12/Directions-2021-Vol-35-Issue-2-Final.pdf#page=114"
+  tags:
+    - "EMIS"
+    - "Educational Infrastructure"

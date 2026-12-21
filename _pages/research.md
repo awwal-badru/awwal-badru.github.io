@@ -51,6 +51,183 @@ I view research as a natural extension of computing education. My projects provi
 
 </div>
 
+{::nomarkdown}
+<div class="about-section jumbotron random-paper-card" id="random-paper-card">
+  <div class="random-paper-header">
+    <h3>Read a Paper</h3>
+    <button type="button" id="load-random-paper-btn" class="random-paper-btn">
+      <i class="fa fa-refresh" aria-hidden="true"></i> Load Random Paper
+    </button>
+  </div>
+  <div id="random-paper-viewer" class="random-paper-viewer" role="region" aria-live="polite" aria-label="Selected paper spotlight" title="Click to open paper">
+    <p class="random-paper-loading">Loading paper...</p>
+  </div>
+  <div class="random-paper-footer">
+    <a id="random-paper-open-link" class="random-paper-open-link" href="{{ '/publications/' | relative_url }}" target="_blank" rel="noopener noreferrer">
+      Open Paper <i class="fa fa-external-link" aria-hidden="true"></i>
+    </a>
+    <a class="random-paper-all-link" href="{{ '/publications/' | relative_url }}">
+      View All Publications &rarr;
+    </a>
+  </div>
+</div>
+
+<script>
+(function() {
+  const PAPERS = [
+    {% for paper in site.data.random_papers %}
+    {
+      title: {{ paper.title | jsonify }},
+      authors: {{ paper.authors | jsonify }},
+      venue: {{ paper.venue | jsonify }},
+      year: {{ paper.year | jsonify }},
+      type: {{ paper.type | jsonify }},
+      doi: {{ paper.doi | default: "" | jsonify }},
+      url: {{ paper.url | relative_url | jsonify }},
+      tags: {{ paper.tags | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+
+  const ROTATE_MS = 12000;
+  let currentIdx = -1;
+  let rotateTimer = null;
+  let isPaused = false;
+
+  function isSafeHref(href) {
+    return typeof href === 'string' && (/^https?:\/\//i.test(href) || href.startsWith('/'));
+  }
+
+  function renderPaper(idx) {
+    const viewer = document.getElementById('random-paper-viewer');
+    const openLink = document.getElementById('random-paper-open-link');
+    if (!viewer || !PAPERS.length) return;
+
+    const p = PAPERS[idx] || PAPERS[0];
+    currentIdx = idx;
+
+    viewer.textContent = '';
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'random-paper-meta';
+
+    const typeSpan = document.createElement('span');
+    typeSpan.className = 'random-paper-type';
+    typeSpan.textContent = (p.type || 'Paper') + (p.year ? ' · ' + p.year : '');
+    metaRow.appendChild(typeSpan);
+
+    if (p.doi) {
+      const doiSpan = document.createElement('span');
+      doiSpan.className = 'random-paper-doi';
+      doiSpan.textContent = 'DOI: ' + p.doi;
+      metaRow.appendChild(doiSpan);
+    }
+    viewer.appendChild(metaRow);
+
+    const titleEl = document.createElement('h4');
+    titleEl.className = 'random-paper-title';
+    titleEl.textContent = p.title || '';
+    viewer.appendChild(titleEl);
+
+    if (p.authors) {
+      const authEl = document.createElement('div');
+      authEl.className = 'random-paper-authors';
+      authEl.textContent = p.authors;
+      viewer.appendChild(authEl);
+    }
+
+    if (p.venue) {
+      const venueEl = document.createElement('div');
+      venueEl.className = 'random-paper-venue';
+      venueEl.textContent = p.venue;
+      viewer.appendChild(venueEl);
+    }
+
+    if (Array.isArray(p.tags) && p.tags.length) {
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'random-paper-tags';
+      p.tags.forEach(function(tag) {
+        const span = document.createElement('span');
+        span.className = 'random-paper-tag';
+        span.textContent = tag;
+        tagsWrap.appendChild(span);
+      });
+      viewer.appendChild(tagsWrap);
+    }
+
+    if (openLink) {
+      if (isSafeHref(p.url)) {
+        openLink.href = p.url;
+        const isExternal = /^https?:\/\//i.test(p.url);
+        openLink.target = isExternal ? '_blank' : '_self';
+        openLink.rel = isExternal ? 'noopener noreferrer' : '';
+        openLink.style.display = 'inline-flex';
+      } else {
+        openLink.style.display = 'none';
+      }
+    }
+  }
+
+  function loadRandomPaper() {
+    if (!PAPERS.length) return;
+    if (PAPERS.length === 1) {
+      renderPaper(0);
+      return;
+    }
+    let nextIdx = Math.floor(Math.random() * PAPERS.length);
+    while (nextIdx === currentIdx) {
+      nextIdx = Math.floor(Math.random() * PAPERS.length);
+    }
+    renderPaper(nextIdx);
+  }
+
+  function startAutoRotate() {
+    if (rotateTimer) clearInterval(rotateTimer);
+    if (PAPERS.length <= 1) return;
+    rotateTimer = setInterval(function() {
+      if (!isPaused && !document.hidden) {
+        loadRandomPaper();
+      }
+    }, ROTATE_MS);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const card = document.getElementById('random-paper-card');
+    const btn = document.getElementById('load-random-paper-btn');
+    const viewer = document.getElementById('random-paper-viewer');
+
+    if (btn) {
+      btn.addEventListener('click', function() {
+        loadRandomPaper();
+        startAutoRotate();
+      });
+    }
+    if (viewer) {
+      viewer.addEventListener('click', function() {
+        const p = PAPERS[currentIdx];
+        if (p && isSafeHref(p.url)) {
+          if (/^https?:\/\//i.test(p.url)) {
+            window.open(p.url, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = p.url;
+          }
+        }
+      });
+    }
+    if (card) {
+      card.addEventListener('mouseenter', function() { isPaused = true; });
+      card.addEventListener('mouseleave', function() { isPaused = false; });
+      card.addEventListener('focusin', function() { isPaused = true; });
+      card.addEventListener('focusout', function() { isPaused = false; });
+    }
+
+    loadRandomPaper();
+    startAutoRotate();
+  });
+})();
+</script>
+{:/nomarkdown}
+
 {% comment %}
 ### 10-Year Strategic Research & Student Mentorship Roadmap
 

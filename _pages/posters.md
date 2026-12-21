@@ -34,15 +34,15 @@ permalink: /posters/
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
             {% if poster.pdf %}
-              <button type="button" class="btn btn-sm poster-trigger-btn" data-poster-title="{{ poster.title | escape }}" data-poster-pdf="{{ poster.pdf | relative_url }}" style="background: var(--ua-crimson); color: #fff; border: none; border-radius: 20px; padding: 4px 12px; font-weight: 600; cursor: pointer;">
+              <button type="button" class="poster-trigger-btn poster-btn-primary" data-poster-title="{{ poster.title | escape }}" data-poster-pdf="{{ poster.pdf | relative_url }}">
                 <i class="fa fa-eye mr-1"></i> View Poster
               </button>
-              <a href="{{ poster.pdf | relative_url }}" target="_blank" rel="noopener" class="btn btn-sm" style="border: 1px solid rgba(var(--brand-rgb), 0.28); color: var(--ua-crimson); border-radius: 20px; padding: 4px 12px; font-weight: 600; text-decoration: none;">
+              <a href="{{ poster.pdf | relative_url }}" target="_blank" rel="noopener" class="poster-btn-secondary">
                 <i class="fa fa-download mr-1"></i> PDF
               </a>
             {% endif %}
             {% if poster.post_url %}
-              <a href="{{ poster.post_url | relative_url }}" class="btn btn-sm" style="border: 1px solid var(--card-border); color: var(--text-secondary); border-radius: 20px; padding: 4px 12px; font-weight: 600; text-decoration: none;">
+              <a href="{{ poster.post_url | relative_url }}" class="poster-btn-secondary">
                 <i class="fa fa-external-link mr-1"></i> Page
               </a>
             {% endif %}
@@ -65,7 +65,7 @@ permalink: /posters/
             <span style="display: inline-block; background: var(--entry-period-bg); color: var(--badge-text); padding: 0.15rem 0.5rem; border-radius: 0.35rem; font-weight: 700; font-size: 0.82rem; margin-right: 0.5rem;">{{ post.date | date_to_string }}</span>
             <a href="{{ post.url | relative_url }}" style="font-weight: 700;">{{ post.title }}</a>
           </div>
-          <a href="{{ post.url | relative_url }}" class="btn btn-sm" style="background: var(--ua-crimson); color: #fff; border-radius: 20px; padding: 4px 12px; font-weight: 600; text-decoration: none;">
+          <a href="{{ post.url | relative_url }}" class="poster-btn-primary">
             <i class="fa fa-external-link mr-1"></i> Open Poster Page
           </a>
         </li>
@@ -82,7 +82,7 @@ permalink: /posters/
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
     <h3 id="poster-viewer-title" style="margin: 0;">Poster Preview</h3>
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-      <a id="poster-viewer-download" href="#" target="_blank" rel="noopener" class="btn btn-sm" style="background: var(--ua-crimson); color: #fff; border-radius: 20px; padding: 5px 14px; font-weight: 600; text-decoration: none;">
+      <a id="poster-viewer-download" href="#" target="_blank" rel="noopener" class="poster-btn-primary">
         <i class="fa fa-external-link mr-1"></i> Open in New Tab
       </a>
       <button type="button" id="poster-viewer-close" class="lock-toggle-btn">

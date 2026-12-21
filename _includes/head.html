@@ -4,13 +4,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     (function() {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
+      function getTimeBasedTheme(now) {
+        const hour = now.getHours();
+        return (hour >= 18 || hour < 6) ? 'dark' : 'light';
       }
+      const now = new Date();
+      let activeTheme = getTimeBasedTheme(now);
+      try {
+        localStorage.removeItem('theme');
+        const raw = localStorage.getItem('theme_time_override');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light') && typeof parsed.until === 'number' && now.getTime() < parsed.until) {
+            activeTheme = parsed.theme;
+          } else {
+            localStorage.removeItem('theme_time_override');
+          }
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', activeTheme);
+      window.__getTimeBasedTheme = getTimeBasedTheme;
       try {
         if (sessionStorage.getItem('site_preview_enabled') === '1' && sessionStorage.getItem('site_preview_payload')) {
           document.documentElement.setAttribute('data-palette', 'alt');

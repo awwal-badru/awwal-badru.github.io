@@ -36,29 +36,91 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 document.addEventListener('DOMContentLoaded', function() {
   const toggleBtn = document.getElementById('theme-toggle');
   const toggleIcon = document.getElementById('theme-toggle-icon');
-  
-  if (!toggleBtn || !toggleIcon) return;
-  
-  function updateToggleIcon(theme) {
-    if (theme === 'dark') {
-      toggleIcon.classList.remove('fa-moon-o');
-      toggleIcon.classList.add('fa-sun-o');
+
+  function getTimeBasedTheme(now) {
+    if (typeof window.__getTimeBasedTheme === 'function') {
+      return window.__getTimeBasedTheme(now);
+    }
+    const hour = now.getHours();
+    return (hour >= 18 || hour < 6) ? 'dark' : 'light';
+  }
+
+  function getNextShiftTimestamp(now) {
+    const next = new Date(now.getTime());
+    const hour = now.getHours();
+    if (hour < 6) {
+      next.setHours(6, 0, 0, 0);
+    } else if (hour < 18) {
+      next.setHours(18, 0, 0, 0);
     } else {
-      toggleIcon.classList.remove('fa-sun-o');
-      toggleIcon.classList.add('fa-moon-o');
+      next.setDate(next.getDate() + 1);
+      next.setHours(6, 0, 0, 0);
+    }
+    return next.getTime();
+  }
+
+  function resolveTheme(now) {
+    const autoTheme = getTimeBasedTheme(now);
+    try {
+      const raw = localStorage.getItem('theme_time_override');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light') && typeof parsed.until === 'number' && now.getTime() < parsed.until) {
+          return { theme: parsed.theme, isManual: true };
+        }
+        localStorage.removeItem('theme_time_override');
+      }
+    } catch (e) {}
+    return { theme: autoTheme, isManual: false };
+  }
+
+  function updateToggleUI(theme, isManual) {
+    if (toggleIcon) {
+      if (theme === 'dark') {
+        toggleIcon.classList.remove('fa-moon-o');
+        toggleIcon.classList.add('fa-sun-o');
+      } else {
+        toggleIcon.classList.remove('fa-sun-o');
+        toggleIcon.classList.add('fa-moon-o');
+      }
+    }
+    if (toggleBtn) {
+      const modeLabel = isManual
+        ? 'Manual (' + theme + ' until next 6 AM / 6 PM shift)'
+        : 'Auto by system time (' + theme + '; dark 6 PM–6 AM)';
+      toggleBtn.title = modeLabel;
+      toggleBtn.setAttribute('aria-label', 'Toggle theme — ' + modeLabel);
     }
   }
 
-  const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-  updateToggleIcon(currentTheme);
+  function syncThemeWithClock() {
+    const resolved = resolveTheme(new Date());
+    document.documentElement.setAttribute('data-theme', resolved.theme);
+    updateToggleUI(resolved.theme, resolved.isManual);
+  }
 
-  toggleBtn.addEventListener('click', function() {
-    const activeTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-    
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateToggleIcon(newTheme);
-  });
+  syncThemeWithClock();
+  setInterval(syncThemeWithClock, 60000);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      const now = new Date();
+      const activeTheme = document.documentElement.getAttribute('data-theme') || getTimeBasedTheme(now);
+      const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
+      const autoTheme = getTimeBasedTheme(now);
+      try {
+        if (newTheme === autoTheme) {
+          localStorage.removeItem('theme_time_override');
+        } else {
+          localStorage.setItem('theme_time_override', JSON.stringify({
+            theme: newTheme,
+            until: getNextShiftTimestamp(now)
+          }));
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', newTheme);
+      updateToggleUI(newTheme, newTheme !== autoTheme);
+    });
+  }
 });
 </script>

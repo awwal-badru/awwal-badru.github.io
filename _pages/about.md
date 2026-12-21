@@ -134,7 +134,7 @@ Teaching experience placed directly below Employment History
 
 {% if site.data.people %}
 
-<div class="about-section jumbotron">
+<div class="about-section jumbotron" data-preview-slot="show-when-faculty" style="display: none;">
   <h3>Students and Mentoring (ASPECT-AI Lab)</h3>
   <ul>
     {% for student in site.data.people %}

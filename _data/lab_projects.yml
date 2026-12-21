@@ -25,8 +25,8 @@
 - number: "04"
   title: "Quizzes Feedback & Codebook"
   tags: "Assessment · Applied AI"
-  description: "Formative quiz workflows, qualitative error codebooks, and diagnostic feedback loops for computing students."
-  skills: "Python, Applied AI, EdTech"
+  description: "Design manual and AI-generated assessment quizzes and personalize student feedback based on answer choices."
+  skills: "Python, JavaScript, Applied AI, PostgreSQL"
 
 - number: "05"
   title: "Learning Resource Eval Tool"

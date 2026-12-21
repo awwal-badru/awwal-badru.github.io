@@ -5,6 +5,14 @@ sitemap: false
 permalink: /team/members/
 ---
 
+<div class="jumbotron" data-preview-slot="hide-when-faculty" markdown="0">
+  <h3>Page Not Available</h3>
+  <p>This page is currently unavailable.</p>
+  <p style="margin-bottom: 0;"><a class="btn btn-primary" href="{{ '/' | relative_url }}">Return Home</a></p>
+</div>
+
+<div data-preview-slot="show-when-faculty" style="display: none;" markdown="1">
+
 <div class="lab-subnav" markdown="0">
   <a href="{{ '/team/' | relative_url }}" class="lab-subnav-link">
     <i class="fa fa-flask"></i> Lab Overview &amp; Opportunities
@@ -166,6 +174,8 @@ permalink: /team/members/
   <p class="lab-member-desc" style="margin-bottom: 0;">
     <strong>ASPECT-AI Lab</strong> is actively building its undergraduate research cohort. Graduating undergraduate researchers and their placements in graduate programs and software engineering roles will be featured here.
   </p>
+</div>
+
 </div>
 
 <script>

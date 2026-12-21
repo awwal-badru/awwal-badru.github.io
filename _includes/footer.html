@@ -23,7 +23,7 @@
         <nav aria-label="Footer navigation" class="quick-links d-flex flex-wrap justify-content-center justify-content-md-end" style="gap: 1rem;">
           <a class="footer-nav-link" href="{{ '/' | relative_url }}">Home</a>
           {% for p in site.nav_pages %}
-            <a class="footer-nav-link" href="{{ '/' | append: p.name | append: '/' | relative_url }}">{{ p.name | capitalize }}</a>
+            <a class="footer-nav-link" href="{{ '/' | append: p.name | append: '/' | relative_url }}"{% if p.name == 'team' %} data-preview-slot="show-when-faculty" style="display: none;"{% endif %}>{{ p.name | capitalize }}</a>
           {% endfor %}
         </nav>
       </div>
@@ -34,7 +34,11 @@
     
     <div class="footer-copy">
       © <span id="now-year">{{ "now" | date: "%Y" }}</span> <span data-preview-slot="footer-copy-name">{{ site.title | escape }}</span>. All rights reserved.
-      {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
+      <button type="button" id="back-to-top-btn" class="back-to-top-btn" title="Back to top" aria-label="Back to top" style="display: none;">
+  <i class="fa fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+{% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
         <button type="button" id="site-preview-lock-btn" class="preview-lock-btn" title="Theme & Profile Preview" aria-label="Theme & Profile Preview">
           <i class="fa fa-lock"></i>
         </button>
@@ -42,6 +46,10 @@
     </div>
   </div>
 </footer>
+
+<button type="button" id="back-to-top-btn" class="back-to-top-btn" title="Back to top" aria-label="Back to top" style="display: none;">
+  <i class="fa fa-arrow-up" aria-hidden="true"></i>
+</button>
 
 {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
 <div id="site-preview-dock" class="preview-dock" style="display: none;" data-preview-blob="{{ site.faculty_preview_blob | escape }}" data-preview-endpoint="{{ site.aspect_ai_form_endpoint | strip | escape }}">
@@ -72,12 +80,28 @@
 <script src="{{ '/assets/javascript/bootstrap/bootstrap.bundle.min.js' | relative_url }}"></script>
 
 <script>
-  // ensure the year is current in the client
+  // ensure the year is current in the client and wire Back-to-Top
   (function(){
     var el = document.getElementById('now-year');
     if (el) el.textContent = new Date().getFullYear();
+
+    var topBtn = document.getElementById('back-to-top-btn');
+    if (topBtn) {
+      function toggleTopBtn() {
+        topBtn.style.display = window.scrollY > 360 ? 'inline-flex' : 'none';
+      }
+      window.addEventListener('scroll', toggleTopBtn, { passive: true });
+      toggleTopBtn();
+      topBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   })();
 </script>
+
+<button type="button" id="back-to-top-btn" class="back-to-top-btn" title="Back to top" aria-label="Back to top" style="display: none;">
+  <i class="fa fa-arrow-up" aria-hidden="true"></i>
+</button>
 
 {% if site.faculty_preview_blob and site.faculty_preview_blob != '' %}
 <script>
@@ -324,7 +348,7 @@
     function draw() {
       container.textContent = '';
       const sectionWrap = document.createElement('div');
-      sectionWrap.className = 'jumbotron';
+      sectionWrap.className = 'about-section teaching jumbotron';
 
       const toolbar = document.createElement('div');
       toolbar.className = 'preview-courses-toolbar';
@@ -411,7 +435,7 @@
         const statusDiv = document.createElement('p');
         statusDiv.style.fontSize = '0.86rem';
         statusDiv.style.fontWeight = '600';
-        statusDiv.style.color = statusErr ? '#c0392b' : 'var(--ua-crimson)';
+        statusDiv.style.color = statusErr ? '#c0392b' : 'var(--text-primary)';
         statusDiv.textContent = statusMsg;
         sectionWrap.appendChild(statusDiv);
       }
@@ -684,7 +708,8 @@
 
   function snapshotOriginalSlots() {
     document.querySelectorAll('[data-preview-slot]').forEach(function(el) {
-      if (el.dataset.origHtml === undefined) {
+      const slot = el.getAttribute('data-preview-slot');
+      if (slot !== 'show-when-faculty' && slot !== 'hide-when-faculty' && el.dataset.origHtml === undefined) {
         el.dataset.origHtml = el.innerHTML;
       }
       if (el.dataset.origDisplay === undefined) {
@@ -988,6 +1013,8 @@
     const isEnabled = sessionStorage.getItem(KEY_ENABLED) === '1';
     if (savedPayload) {
       applyPreviewState(isEnabled, savedPayload);
+    } else {
+      document.documentElement.removeAttribute('data-palette');
     }
 
     function openModal() {

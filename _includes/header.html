@@ -3,10 +3,18 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<a class="skip-to-content" href="#main-content">Skip to content</a>
+
 <nav class="navbar sticky-top navbar-expand-lg navbar-dark glass-navbar">
   <div class="container d-flex align-items-center">
     <a class="navbar-brand d-flex align-items-center" href="{{ '/' | relative_url }}">
-      <img src="{{ '/favicon.ico' | relative_url }}" alt="" width="32" height="32" style="margin-right:.75rem;" class="brand-logo">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="11 9 4 16 11 23"></polyline>
+          <polyline points="21 9 28 16 21 23"></polyline>
+          <line x1="18.5" y1="7" x2="13.5" y2="25"></line>
+        </svg>
+      </span>
       <span class="brand-text" data-preview-slot="brand-title">{{ site.title | escape }}</span>
     </a>
 
@@ -18,9 +26,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="collapse navbar-collapse" id="mainNavbar">
       <!-- Fix: align items using ml-auto -->
       <ul class="navbar-nav ml-auto text-center mt-3 mt-lg-0 pt-2 pt-lg-0 align-items-center">
-        <li class="nav-item"><a class="nav-link" href="{{ '/' | relative_url }}">Home</a></li>
-        {% for page in site.nav_pages %}
-          <li class="nav-item"><a class="nav-link" href="{{ '/' | append: page.name | append: '/' | relative_url }}">{{ page.name | capitalize }}</a></li>
+        {% assign is_home = false %}
+        {% if page.url == '/' or page.url == '/index.html' %}{% assign is_home = true %}{% endif %}
+        <li class="nav-item{% if is_home %} active{% endif %}"><a class="nav-link" href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>Home</a></li>
+        {% for nav_page in site.nav_pages %}
+          {% assign nav_prefix = '/' | append: nav_page.name | append: '/' %}
+          {% assign is_nav_active = false %}
+          {% if page.url == nav_prefix or (nav_page.name == 'team' and page.url contains '/team/') %}{% assign is_nav_active = true %}{% endif %}
+          <li class="nav-item{% if is_nav_active %} active{% endif %}"{% if nav_page.name == 'team' %} data-preview-slot="show-when-faculty" style="display: none;"{% endif %}><a class="nav-link" href="{{ nav_prefix | relative_url }}"{% if is_nav_active %} aria-current="page"{% endif %}>{{ nav_page.name | capitalize }}</a></li>
         {% endfor %}
         <li class="nav-item d-flex align-items-center justify-content-center">
           <button id="theme-toggle" class="btn btn-link nav-link" style="border: none; padding: 0.4rem 0.65rem !important; cursor: pointer; display: flex; align-items: center; text-decoration: none;" aria-label="Toggle theme">

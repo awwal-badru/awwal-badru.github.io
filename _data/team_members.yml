@@ -45,7 +45,7 @@
   degree: "B.S. Computer Science / Data Analytics"
   year: "Sophomore – Senior"
   project: "Telemetry modeling & empirical learning gains"
-  info: "Clean classroom interaction logs, run statistical models, and measure comprehension and retention gains."
+  info: "Design and maintain codebase to analyze classroom interaction logs, run statistical models, and measure comprehension and retention gains."
   icon: "fa-bar-chart"
   email: "lobadru@crimson.ua.edu"
   status: "open"

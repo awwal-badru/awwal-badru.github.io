@@ -61,20 +61,20 @@ permalink: /talks/
 </div>
 
 <!-- Public: Invited Talks -->
-<div class="jumbotron" markdown="0">
+<div class="about-section jumbotron" markdown="0">
   <h3><i class="fa fa-microphone mr-2"></i>Invited Talks</h3>
-  
-  <div style="background: rgba(158, 27, 50, 0.03); border: 1px solid rgba(158, 27, 50, 0.12); border-radius: 8px; padding: 1.25rem; margin-top: 1rem;">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+
+  <div class="invited-talk-item">
+    <div class="invited-talk-head">
       <div>
-        <h4 style="margin: 0 0 0.35rem 0; font-size: 1.15rem; font-weight: 700;">Agentic Coding: LLM-Driven Software Engineering Workflows</h4>
-        <div style="color: #666; font-size: 0.85rem; margin-bottom: 0.75rem;">Invited Guest Lecture / Technical Presentation</div>
+        <h4 class="invited-talk-title">Agentic Coding: LLM-Driven Software Engineering Workflows</h4>
+        <div class="invited-talk-meta">Invited Guest Lecture / Technical Presentation</div>
       </div>
-      <a href="{{ '/agentic-coding-talk/' | relative_url }}" target="_blank" class="btn btn-sm btn-crimson" style="background: var(--ua-crimson); color: #fff; border-radius: 20px; padding: 5px 14px; font-weight: 600; text-decoration: none;">
-        <i class="fa fa-play-circle mr-1"></i> View Slides
+      <a href="{{ '/agentic-coding-talk/' | relative_url }}" target="_blank" rel="noopener noreferrer" class="poster-btn-primary">
+        <i class="fa fa-play-circle"></i> View Slides
       </a>
     </div>
-    <p style="margin: 0; font-size: 0.9rem; color: #444; line-height: 1.5;">
+    <p class="invited-talk-desc">
       Exploration of agentic coding architectures, LLM-based autonomous software development workflows, interactive prompt loops, and modern toolchain orchestration.
     </p>
   </div>
@@ -83,7 +83,7 @@ permalink: /talks/
 </div>
 
 <!-- Public: Regular Talks -->
-<div class="jumbotron">
+<div class="about-section jumbotron">
   <h3><i class="fa fa-bullhorn mr-2"></i>Regular &amp; Conference Talks</h3>
   {% bibliography --query @incollection[keywords != invited] %}
 </div>

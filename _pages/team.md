@@ -5,6 +5,14 @@ sitemap: false
 permalink: /team/
 ---
 
+<div class="jumbotron" data-preview-slot="hide-when-faculty" markdown="0">
+  <h3>Page Not Available</h3>
+  <p>This page is currently unavailable.</p>
+  <p style="margin-bottom: 0;"><a class="btn btn-primary" href="{{ '/' | relative_url }}">Return Home</a></p>
+</div>
+
+<div data-preview-slot="show-when-faculty" style="display: none;" markdown="1">
+
 <div class="lab-subnav" markdown="0">
   <a href="{{ '/team/' | relative_url }}" class="lab-subnav-link is-active">
     <i class="fa fa-flask"></i> Lab Overview &amp; Opportunities
@@ -54,7 +62,7 @@ permalink: /team/
 
 ### Where Students Can Participate: Research Roles
 
-<p class="lab-section-lead">Choose 1 or 2 research tracks based on your primary focus area, then pair them with a build project below.</p>
+<p class="lab-section-lead">Pick your research interest.</p>
 
 {% if site.data.team_members and site.data.team_members.size > 0 %}
 <div class="lab-role-grid" markdown="0">
@@ -296,6 +304,8 @@ permalink: /team/
   <a href="{{ '/team/members/' | relative_url }}" class="lab-apply-link">
     <i class="fa fa-arrow-right"></i> View Students &amp; Alumni
   </a>
+</div>
+
 </div>
 
 <script>

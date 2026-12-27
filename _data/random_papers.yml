@@ -19,7 +19,7 @@
   venue: "Proceedings of the 58th ACM Technical Symposium on Computer Science Education (SIGCSE TS 2027) — Accepted demonstration paper"
   year: "2027"
   type: "Demo Track Paper"
-  url: "/publications/"
+  url: "https://2027.sigcse-ts.acm.org/details/sigcse-ts-2027-demos/18/ALP-A-Lightweight-Adaptive-Learning-Platform-That-Helps-Students-Find-the-Right-Expl"
   tags:
     - "Adaptive Learning Platform"
     - "CS Education"

@@ -9,15 +9,13 @@ permalink: /
 
 ### Welcome
 
-My research focuses on developing and evaluating personalized, adaptive delivery systems for supplementary learning materials to support diverse student knowledge levels and preferences in Software Engineering Education, a method termed the real time data-driven Adaptive Learning Platform.
+My research bridges **Software Engineering Education**, **Computer Science Education**, **Empirical Software Engineering**, and **Human–Computer Interaction (HCI)**, with forward-looking work in **Explainable AI (XAI)** and **scalable educational infrastructure**. Rather than leaving students to navigate unstructured lists of supplementary resources, my work designs, builds, and empirically evaluates human-centered adaptive learning systems—including the real-time **Adaptive Learning Platform (ALP)** and the **Pedagogical Resource Analyzer (PRA)**—to connect instructors and learners with the most effective instructional materials.
 
 #### Research focus
-- Continuously assess student knowledge states and learning preferences.
-- Select and adapt content (readings, videos, exercises) to maximize engagement and mastery.
-- Provide timely feedback and scaffolding for underrepresented and novice learners.
-- Integrate with software engineering curricula and tooling to measure real learning outcomes.
-
-This work brings together machine learning, human–computer interaction, and education research to create equitable, data‑driven learning experiences that improve retention, confidence, and performance in software engineering courses.
+- **Real-Time Adaptive Delivery:** Use contextual Thompson Sampling and live student feedback to match vetted supplementary readings, videos, and exercises to learner knowledge states and preferences.
+- **Empirical Evidence & Analytics:** Conduct controlled classroom studies and mixed-methods evaluations to quantify comprehension, retention, and resource effectiveness across computing courses.
+- **Instructional Clarity & Scaffolding:** Assess pedagogical resources for clarity, cognitive load, and prerequisite alignment to better support novice and underrepresented learners.
+- **Explainable & Scalable Architecture:** Build transparent recommendation interfaces and dependable full-stack software infrastructure that integrates into software engineering and CS curricula.
 
 </div>
 
